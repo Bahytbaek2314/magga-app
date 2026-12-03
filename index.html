@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="magga-build" content="03.12 14:58">
 <title>MAGGA VPN</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -176,7 +177,7 @@ nav button.on{color:var(--acc2)}nav button.on svg{transform:translateY(-1px)}
       <div class="view" data-v="shop">
         <h1>Оформить подписку</h1>
         <div class="card">
-          <div class="gift"><div class="ic"><i data-ic="gift"></i></div><div><b class="ok">Оплата звёздами Telegram</b><div class="mut sm">Ключ приходит в чат сразу после оплаты</div></div></div>
+          <div class="gift"><div class="ic"><i data-ic="gift"></i></div><div><b class="ok">Оплата с баланса</b><div class="mut sm">Ключ приходит в чат сразу после оплаты</div></div></div>
           <div class="box" style="padding:16px">
             <b style="font-size:19px">MAGGA</b>
             <div class="feat">♾️ Безлимитный трафик<br>🌴 Быстрый сервер в Алматы</div>
@@ -196,8 +197,7 @@ nav button.on{color:var(--acc2)}nav button.on svg{transform:translateY(-1px)}
           <div class="box row" style="margin:16px 0 6px"><span class="mut" id="sumLabel"></span><span id="sumVal"></span></div>
           <div class="row" style="margin:12px 4px 16px"><b style="font-size:17px">К оплате</b><b class="acc" style="font-size:28px" id="total"></b></div>
           <button class="btn" id="buy">Купить</button>
-          <div class="warn" id="warn"><div><div class="in2"><i data-ic="info"></i><div class="t">Недостаточно средств: <b id="short"></b></div><button class="btn s" id="warnTop">Пополнить</button></div>
-            <button class="alt" id="payStars"></button></div></div>
+          <div class="warn" id="warn"><div><div class="in2"><i data-ic="info"></i><div class="t">Недостаточно средств: <b id="short"></b></div><button class="btn s" id="warnTop">Пополнить</button></div></div></div>
         </div>
       </div>
     </section>
@@ -211,19 +211,19 @@ nav button.on{color:var(--acc2)}nav button.on svg{transform:translateY(-1px)}
         <div class="card"><b>Промокод</b>
           <div class="in"><input id="promo" placeholder="Введите промокод" autocomplete="off" maxlength="32"><button class="btn s" id="promoBtn" style="background:var(--accd);box-shadow:none">Активировать</button></div></div>
         <div class="card"><b>Пополнение баланса</b>
-          <button class="method" data-to="balance/pay"><div class="mic"><i data-ic="star"></i></div><div><b>Telegram Stars</b><div class="mut sm">Оплата звёздами прямо в Telegram</div><div class="mut sm" style="opacity:.7;margin-top:6px" data-range></div></div></button></div>
+          <button class="method" data-method><div class="mic"><i data-ic="card"></i></div><div class="grow"><b>Банковская карта</b><div class="mut sm">Visa, Mastercard, Мир</div><div class="mut sm" style="opacity:.7;margin-top:6px" data-range></div></div><span class="chip" data-soon>Скоро</span></button></div>
         <div class="card"><div class="acc-h" id="accH"><b>История операций</b><i data-ic="down"></i></div><div id="histWrap" style="display:none"><ul class="list" id="hist"></ul></div></div>
       </div>
       <div class="view" data-v="method">
         <h1>Выберите способ оплаты</h1>
-        <button class="method" data-to="balance/pay" style="margin-top:0"><div class="mic"><i data-ic="star"></i></div><div class="grow"><b>Telegram Stars</b><div class="mut sm">Оплата звёздами прямо в Telegram</div><div class="mut sm" style="opacity:.7;margin-top:6px" data-range></div></div><i data-ic="chev"></i></button>
+        <button class="method" data-method style="margin-top:0"><div class="mic"><i data-ic="card"></i></div><div class="grow"><b>Банковская карта</b><div class="mut sm">Visa, Mastercard, Мир</div><div class="mut sm" style="opacity:.7;margin-top:6px" data-range></div></div><span class="chip" data-soon>Скоро</span></button>
       </div>
       <div class="view" data-v="pay">
-        <div class="row" style="justify-content:flex-start;gap:14px;margin:8px 0 18px"><div class="mic" style="width:52px;height:52px;border-radius:16px;font-size:24px"><i data-ic="star"></i></div><div><b style="font-size:20px">Telegram Stars</b><div class="mut" data-range></div></div></div>
+        <div class="row" style="justify-content:flex-start;gap:14px;margin:8px 0 18px"><div class="mic" style="width:52px;height:52px;border-radius:16px;font-size:24px"><i data-ic="card"></i></div><div><b style="font-size:20px">Банковская карта</b><div class="mut" data-range></div></div></div>
         <div class="mut" style="margin-bottom:8px">Введите сумму</div>
         <div class="amt"><label><input id="amount" type="number" inputmode="numeric" min="50" step="1"><span>₽</span></label><button class="btn" id="payBtn"><i data-ic="sparkle"></i> Пополнить</button></div>
         <div class="grid" id="presets" style="margin:12px 0"></div>
-        <div class="card"><div class="row"><span class="mut">К оплате в звёздах</span><b id="starsOut">—</b></div><hr class="hr"><div class="note">Оплата проходит звёздами Telegram прямо в этом окне. Курс: 1 ⭐ ≈ 1,5 ₽. Деньги зачисляются на баланс сразу после оплаты, с баланса можно купить подписку.</div></div>
+        <div class="card"><div class="row"><span class="mut">К оплате</span><b id="payOut">—</b></div><hr class="hr"><div class="note">Деньги зачисляются на баланс сразу после оплаты, с баланса покупается подписка.</div></div>
       </div>
     </section>
 
@@ -268,22 +268,26 @@ nav button.on{color:var(--acc2)}nav button.on svg{transform:translateY(-1px)}
 <div class="drawer" id="drawer"><div class="menu">
   <div class="row" style="margin-bottom:10px"><b id="uname">Профиль</b><button class="ib" id="closeMenu" aria-label="Закрыть">✕</button></div>
   <a data-tab="home">Главная</a><a data-tab="plans">Подписка</a><a data-tab="balance">Баланс</a><a data-tab="refs">Рефералы</a><a data-tab="support">Поддержка</a>
+  <div class="mut sm" style="position:absolute;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px))">Версия кабинета: 03.12 14:58</div>
 </div></div>
 <div class="toast" id="toast"></div>
 <template id="trialT">
   <div class="bolt"><i data-ic="bolt"></i></div>
   <b style="font-size:20px" data-trial-title>Пробная подписка</b>
-  <div class="mut" data-trial-sub>Попробуйте бесплатно</div>
-  <div class="price" data-trial-price>Бесплатно</div>
-  <div class="stats"><div><b>2</b><span class="mut sm">дня</span></div><div><b>1</b><span class="mut sm">устройство</span></div><div><b>∞</b><span class="mut sm">трафик</span></div></div>
-  <button class="btn g" data-trial-btn>Активировать бесплатно</button>
+  <div class="mut" data-trial-sub>Начните с пробной подписки</div>
+  <div class="price" data-trial-price>10<small>₽</small></div>
+  <div class="stats" data-trial-stats><div><b data-trial-days>7</b><span class="mut sm">дней</span></div><div><b>1</b><span class="mut sm">устройство</span></div><div><b>∞</b><span class="mut sm">трафик</span></div></div>
+  <div class="box" data-trial-box><div class="row"><span class="mut sm">Текущий баланс</span><b class="gold" data-bal>0.00 ₽</b></div><div class="gold sm" style="margin-top:4px" data-trial-need>Пополните баланс для активации</div></div>
+  <button class="btn g" data-trial-btn>Активировать за 10 ₽</button>
 </template>
 <script>
 // ── Настройки ──────────────────────────────────────────────
 // api: адрес API бота по HTTPS, без слэша в конце. Пусто = демо-режим.
 const CFG = { api:"", bot:"maggavpnbot", app:"" };  // app: ссылка на скачивание приложения (APK)
+// Оплата картой: включается на сервере (bot.py), кабинет узнаёт об этом из /api/me
 // Значения ниже только для демо: в Telegram всё приходит с сервера.
 let S = { prices:{30:209,90:549,180:999,360:1799}, extra_device:70, max_devices:10, topups:[100,300,500,1000], topup_min:50, topup_max:20000,
+          trial:{days:7, price:10, devices:1}, card:false,
           balance:0, invited:0, partner:0, free_used:false, history:[], keys:[], ref_link:"", admin:false };
 
 const LABEL = {30:"1 месяц",90:"3 месяца",180:"6 месяцев",360:"12 месяцев"}, MONTHS = {30:1,90:3,180:6,360:12};
@@ -298,7 +302,7 @@ const IC = {
  copy:"M9 9h10v10H9zM5 15V5h10", send:"M22 2L11 13M22 2l-7 20-4-9-9-4z", key:"M15 7a4 4 0 1 1-3.9 5H7v3H4v-3H2v-2h9.1A4 4 0 0 1 15 7z",
  gift:"M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zm0 0h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z",
  gem:"M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l3 6 3-6", star:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",
- info:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01", devices:"M3 5h13v10H3zM7 19h5M19 8h2v11h-4"
+ info:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01", card:"M3 6h18v12H3zM3 10h18M7 15h4", devices:"M3 5h13v10H3zM7 19h5M19 8h2v11h-4"
 };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -342,12 +346,6 @@ async function run(btn, fn){
   btn.disabled = true; btn.classList.add("busy");
   try { await fn(); } catch(e){ toast(e.message, true); haptic("error"); }
   finally { btn.disabled = false; btn.classList.remove("busy"); }
-}
-function openPay(link, onPaid){
-  tg.openInvoice(link, st => {
-    if (st === "paid") { haptic("success"); onPaid(); }
-    else if (st === "failed") toast("Оплата не прошла", true);
-  });
 }
 
 // ── Нижний переключатель: скольжение, растяжение и пружина ─
@@ -415,7 +413,13 @@ document.addEventListener("click", e => {
   if (to) { const [t, v] = to.dataset.to.split("/"); if (t === "balance" && v === "pay") payBack = curView.balance === "method" ? "method" : "main"; return show(t, v, true); }
   if (e.target.closest("[data-back]")) return back();
   const cp = e.target.closest("[data-copy]"); if (cp) return copy(cp.dataset.copy, "Ключ скопирован");
-  const tb = e.target.closest("[data-trial-btn]"); if (tb) return tb.dataset.mode === "buy" ? show("plans", "shop", true) : trial(tb);
+  const tb = e.target.closest("[data-trial-btn]");
+  if (tb) { if (tb.dataset.mode === "buy") return show("plans", "shop", true);
+            if (tb.dataset.mode === "topup") { resume = "trial"; $("amount").value = Math.max(S.trial.price - (Number(S.balance)||0), S.topup_min); payBack = "method"; return show("balance", "method", true); }
+            return trial(tb); }
+  const m = e.target.closest("[data-method]");
+  if (m) { if (!S.card) { haptic("warning"); return toast("Оплата картой появится совсем скоро"); }
+           payBack = curView.balance === "method" ? "method" : "main"; return show("balance", "pay", true); }
   const pr = e.target.closest("[data-preset]"); if (pr) { $("amount").value = pr.dataset.preset; renderPay(); haptic("tap"); }
 });
 $("menuBtn").onclick = () => $("drawer").classList.add("on");
@@ -441,14 +445,19 @@ function render(){
   $("subChip").className = "chip" + (active.length ? " ok" : "");
   $("subChip").textContent = active.length ? "активна до " + active[0].until : "нет активной";
 
+  const T = S.trial, canTrial = S.admin || (Number(S.balance)||0) >= T.price;
   document.querySelectorAll(".trial").forEach(c => {
     const used = S.free_used;
     c.querySelector("[data-trial-title]").textContent = used ? (active.length ? "Подписка активна" : "Пробный период использован") : "Пробная подписка";
-    c.querySelector("[data-trial-sub]").textContent = used ? (active.length ? "Ключей: " + active.length + " · до " + active[0].until : "Оформите подписку, чтобы продолжить") : "Попробуйте бесплатно";
-    c.querySelector("[data-trial-price]").textContent = used ? "от " + minPrice + " ₽" : "Бесплатно";
+    c.querySelector("[data-trial-sub]").textContent = used ? (active.length ? "Ключей: " + active.length + " · до " + active[0].until : "Оформите подписку, чтобы продолжить") : "Начните с пробной подписки";
+    c.querySelector("[data-trial-price]").innerHTML = used ? "от " + minPrice + "<small>₽</small>" : T.price + "<small>₽</small>";
+    c.querySelector("[data-trial-days]").textContent = T.days;
+    c.querySelector("[data-trial-stats]").style.display = used ? "none" : "";
+    c.querySelector("[data-trial-box]").style.display = used ? "none" : "";
+    c.querySelector("[data-trial-need]").style.display = canTrial ? "none" : "";
     const b = c.querySelector("[data-trial-btn]");
-    b.textContent = used ? "Купить подписку" : "Активировать бесплатно";
-    b.dataset.mode = used ? "buy" : "trial";
+    b.dataset.mode = used ? "buy" : (canTrial ? "trial" : "topup");
+    b.textContent = used ? "Купить подписку" : (canTrial ? "Активировать за " + T.price + " ₽" : "Пополнить баланс");
   });
   $("plansTrial").style.display = S.free_used ? "none" : "";
 
@@ -478,7 +487,6 @@ function render(){
 // ── Покупка подписки ───────────────────────────────────────
 let days = 30, devs = 1, resume = false;
 const price = d => S.prices[d] + (devs - 1) * S.extra_device;
-const stars = rub => Math.max(1, Math.round(rub / 1.5));
 function renderCheckout(){
   $("periods").innerHTML = Object.keys(S.prices).map(d => { d = +d; return '<button class="per' + (d === days ? ' on' : '') + '" data-d="' + d + '"><b>' + LABEL[d] + '</b><span class="p">' + money(price(d)) + '</span><span class="mut sm">' + money(price(d) / MONTHS[d]) + '/мес</span></button>'; }).join("");
   document.querySelectorAll(".per").forEach(b => b.onclick = () => { days = +b.dataset.d; haptic("tap"); renderCheckout(); });
@@ -493,7 +501,6 @@ function showWarn(){
   const need = shortfall();
   if (S.admin || need <= 0) return $("warn").classList.remove("on");
   $("short").textContent = money(need);
-  $("payStars").textContent = "или оплатить подписку сразу ≈ " + stars(price(days)) + " ⭐";
   $("warn").classList.add("on");
 }
 $("dm").onclick = () => { devs = Math.max(1, devs - 1); renderCheckout(); };
@@ -502,42 +509,36 @@ $("buy").onclick = () => run($("buy"), async () => {
   if (!S.admin && shortfall() > 0) { showWarn(); haptic("warning"); return; }
   $("warn").classList.remove("on");
   if (!LIVE) { S.balance -= price(days); S.history.unshift("Демо: списание " + price(days) + " ₽ · " + LABEL[days]); render(); toast("Демо: ключ выдан"); return; }
-  const r = await api("/api/buy", {days, devices: devs});
-  if (r.status === "invoice") return openPay(r.link, () => { toast("Оплачено! Ключ придёт в чат"); setTimeout(() => refresh(true), 1500); });
+  await api("/api/buy", {days, devices: devs});
   haptic("success"); toast("Готово! Ключ в чате с ботом и в «Подписке»");
   await refresh(true); show("plans", "list");
 });
 $("warnTop").onclick = () => {
-  resume = true;
+  resume = "checkout";
   $("amount").value = Math.ceil(Math.max(shortfall(), S.topup_min));
   payBack = "method"; show("balance", "method", true);
 };
-$("payStars").onclick = () => run($("buy"), async () => {
-  if (!LIVE) return toast("Демо: оплата подписки звёздами");
-  const r = await api("/api/buy", {days, devices: devs});
-  if (r.status === "invoice") openPay(r.link, () => { toast("Оплачено! Ключ придёт в чат"); setTimeout(() => refresh(true), 1500); });
-  else { toast("Готово! Ключ в чате с ботом"); refresh(true); }
-});
 
 // ── Пополнение ─────────────────────────────────────────────
 function amountVal(){ return Math.floor(Number($("amount").value) || 0); }
 function renderPay(){
   const a = amountVal(), ok = a >= S.topup_min && a <= S.topup_max;
-  $("starsOut").textContent = ok ? "≈ " + stars(a) + " ⭐" : "от " + S.topup_min + " до " + S.topup_max + " ₽";
-  $("payBtn").disabled = !ok;
+  $("payOut").textContent = ok ? money(a) : "от " + S.topup_min + " до " + S.topup_max + " ₽";
+  $("payBtn").disabled = !ok || !S.card;
   document.querySelectorAll("[data-preset]").forEach(p => p.classList.toggle("on", +p.dataset.preset === a));
 }
 $("amount").addEventListener("input", renderPay);
 $("payBtn").onclick = () => run($("payBtn"), async () => {
   const rub = amountVal();
   const done = () => {
-    toast("Баланс пополнен на " + rub + " ₽" + (resume ? " — теперь нажмите «Купить»" : ""));
-    const go = () => { if (resume) { resume = false; show("plans", "checkout", true); } else setView("balance", "main"); };
+    toast("Баланс пополнен на " + rub + " ₽" + (resume === "checkout" ? " — теперь нажмите «Купить»" : resume === "trial" ? " — теперь активируйте пробную" : ""));
+    const go = () => { const r = resume; resume = false; if (r === "checkout") show("plans", "checkout", true); else if (r === "trial") show("home"); else setView("balance", "main"); };
     if (LIVE) setTimeout(() => refresh(true).then(go), 1500); else go();
   };
   if (!LIVE) { S.balance += rub; S.history.unshift("Демо: пополнение +" + rub + " ₽"); render(); return done(); }
   const r = await api("/api/topup", {rub});
-  openPay(r.link, done);
+  // оплата картой: открываем страницу оплаты, баланс обновится после возврата
+  if (r.status === "redirect") { if (tg && tg.openLink) tg.openLink(r.link); else window.open(r.link, "_blank"); toast("После оплаты баланс обновится"); }
 });
 $("promoBtn").onclick = () => run($("promoBtn"), async () => {
   const code = $("promo").value.trim(); if (!code) return toast("Введите промокод", true);
@@ -546,7 +547,12 @@ $("promoBtn").onclick = () => run($("promoBtn"), async () => {
   haptic("success"); toast("Промокод применён, ключ в чате с ботом"); refresh(true);
 });
 function trial(btn){ run(btn, async () => {
-  if (!LIVE) return toast("Демо: пробный ключ на 2 дня");
+  if (!LIVE) {
+    S.balance -= S.trial.price; S.free_used = true;
+    S.keys.unshift({key:"keyDemo" + Date.now().toString(36).slice(-5), title:"Пробная · " + S.trial.days + " дней", until:"демо", active:true, device:1, devices:1});
+    S.history.unshift("Демо: списание " + S.trial.price + " ₽ · пробная " + S.trial.days + " дней"); render();
+    return toast("Демо: ключ на " + S.trial.days + " дней выдан");
+  }
   await api("/api/trial", {});
   haptic("success"); toast("Готово! Ключ в чате с ботом и в «Подписке»"); refresh(true);
 }); }
@@ -570,6 +576,7 @@ $("withdraw").onclick = () => run($("withdraw"), async () => {
 });
 
 // ── Старт ──────────────────────────────────────────────────
+document.addEventListener("visibilitychange", () => { if (!document.hidden && LIVE) refresh(true); });  // вернулся с оплаты — обновить баланс
 if (!LIVE) banner(INIT ? "API не настроен: укажите CFG.api" : "Демо-режим: откройте кабинет из бота, чтобы увидеть свои данные");
 indTo(0, false);
 // Бот открывает кабинет сразу на нужном экране: ?open=buy | topup | trial
