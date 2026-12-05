@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="04.12 01:03">
+<meta name="magga-build" content="04.12 01:43">
 <title>MAGGA VPN</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -53,9 +53,15 @@ input:focus{border-color:var(--acc)}
 #promo{flex:1;text-transform:uppercase}#promo::placeholder{text-transform:none}
 .in{display:flex;gap:8px;margin-top:12px}
 .link{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;word-break:break-all;margin:8px 0 10px}
-.per{border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:14px 12px;text-align:left;color:var(--fg);transition:border-color .18s,background .18s,box-shadow .18s,transform .12s}
-.per:active{transform:scale(.97)}
-.per b{display:block;font-size:17px;margin-bottom:2px}.per .p{color:var(--acc2);font-weight:700;display:block}
+.plist{display:flex;flex-direction:column;gap:10px}
+.per{display:flex;align-items:center;gap:14px;width:100%;border:1px solid var(--line);background:var(--soft);border-radius:18px;padding:14px 16px;text-align:left;color:var(--fg);transition:border-color .18s,background .18s,box-shadow .18s,transform .12s}
+.per:active{transform:scale(.98)}
+.per .rad{width:22px;height:22px;border-radius:50%;border:2px solid #6b6280;flex:none;position:relative;transition:border-color .18s}
+.per.on .rad{border-color:var(--acc2)}.per.on .rad::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--acc2);box-shadow:0 0 10px var(--glow)}
+.per .pt,.per .pp{display:flex;flex-direction:column;gap:6px}.per .pt{flex:1;align-items:flex-start}.per .pp{align-items:flex-end;text-align:right}
+.per .pt b{font-size:18px}.per .pp b{font-size:19px;white-space:nowrap}.per .pp span{white-space:nowrap}
+.per .save{font-size:12.5px;color:var(--ok);background:rgba(61,220,132,.12);border:1px solid rgba(61,220,132,.28);border-radius:10px;padding:3px 9px;white-space:nowrap}
+.per .base{font-size:12.5px;color:var(--mut)}
 .per.on{border-color:var(--acc);background:rgba(153,55,220,.12);box-shadow:0 0 18px rgba(153,55,220,.3)}
 .step{display:flex;align-items:center;gap:12px}.step button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--fg);font-size:18px;padding:0}
 .gift{display:flex;gap:12px;align-items:center;background:rgba(61,220,132,.07);border:1px solid rgba(61,220,132,.3);border-radius:14px;padding:11px 12px;margin-bottom:12px;text-align:left}
@@ -259,11 +265,6 @@ nav button .ndot.on{display:block}
             <ol class="mut" style="margin:10px 0 0;padding-left:20px;line-height:1.7"><li>Нажмите на ключ — он скопируется</li><li>Откройте приложение MAGGA VPN</li><li>Вставьте ключ и нажмите кнопку включения</li><li>Разрешите создать VPN-подключение</li></ol></div>
           <button class="btn" id="getApp" style="display:none">Скачать приложение</button>
         </div>
-        <div id="connectOff" class="c" style="padding-top:22vh">
-          <b style="font-size:22px;display:block;margin-bottom:8px">Подключить VPN</b>
-          <div class="mut" style="margin-bottom:18px">Для подключения нужна активная подписка</div>
-          <button class="btn s" data-to="home/main" style="padding:10px 26px">Закрыть</button>
-        </div>
       </div>
     </section>
 
@@ -295,8 +296,8 @@ nav button .ndot.on{display:block}
           <div class="row" style="margin-bottom:10px"><b style="font-size:19px">MAGGA</b><button class="back" data-back>← Назад</button></div>
           <div class="row sm" style="margin:4px 0 16px"><span><span class="mut">Трафик:</span> ∞</span><span class="row" style="gap:10px"><span class="mut">Устройства:</span><span class="step"><button id="dm" aria-label="Меньше">−</button><b id="devs">1</b><button id="dp" aria-label="Больше">+</button></span></span></div>
           <div class="mut" style="margin-bottom:10px">Выберите период</div>
-          <div class="grid" id="periods"></div>
-          <div class="box row" style="margin:16px 0 6px"><span class="mut" id="sumLabel"></span><span id="sumVal"></span></div>
+          <div class="plist" id="periods"></div>
+          <div class="box row" style="margin:16px 0 6px"><span class="mut" id="sumLabel"></span><span id="sumVal" style="white-space:nowrap"></span></div>
           <div class="row" style="margin:12px 4px 16px"><b style="font-size:17px">К оплате</b><b class="acc" style="font-size:28px" id="total"></b></div>
           <button class="btn" id="buy">Купить</button>
           <div class="warn" id="warn"><div><div class="in2"><i data-ic="info"></i><div class="t">Недостаточно средств: <b id="short"></b></div><button class="btn s" id="warnTop">Пополнить</button></div></div></div>
@@ -416,7 +417,7 @@ nav button .ndot.on{display:block}
 <div class="drawer" id="drawer"><div class="menu">
   <div class="row" style="margin-bottom:10px"><b id="uname">Профиль</b><button class="ib" id="closeMenu" aria-label="Закрыть">✕</button></div>
   <a data-tab="home">Главная</a><a data-tab="plans">Подписка</a><a data-tab="balance">Баланс</a><a data-tab="refs">Рефералы</a><a data-tab="support">Поддержка</a>
-  <div class="mut sm" style="position:absolute;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px))">Версия кабинета: 04.12 01:03</div>
+  <div class="mut sm" style="position:absolute;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px))">Версия кабинета: 04.12 01:43</div>
 </div></div>
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox"><img id="lightImg" alt=""></div>
@@ -733,8 +734,6 @@ function render(){
   icons($("keys"));
 
   const on = S.keys.filter(k => k.active);
-  $("connectOn").style.display = on.length ? "" : "none";
-  $("connectOff").style.display = on.length ? "none" : "";
   $("getApp").style.display = CFG.app ? "" : "none";
   $("connectKeys").innerHTML = on.map(k =>
     '<div class="key" data-copy="' + esc(k.key) + '" style="cursor:pointer"><div class="grow"><code>' + esc(k.key) + '</code><div class="mut sm">' + esc(k.title) +
@@ -752,12 +751,22 @@ function render(){
 // ── Покупка подписки ───────────────────────────────────────
 let days = 30, devs = 1, resume = false;
 const price = d => S.prices[d] + (devs - 1) * S.extra_device;
+const rubs = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
+// выгода: сколько человек сэкономит против помесячной оплаты (с тем же числом устройств)
+function saving(d){
+  const full = price(30) * MONTHS[d], save = Math.max(0, full - price(d));
+  return { save, pct: full ? Math.round(save / full * 100) : 0 };
+}
 function renderCheckout(){
-  $("periods").innerHTML = Object.keys(S.prices).map(d => { d = +d; return '<button class="per' + (d === days ? ' on' : '') + '" data-d="' + d + '"><b>' + LABEL[d] + '</b><span class="p">' + money(price(d)) + '</span><span class="mut sm">' + money(price(d) / MONTHS[d]) + '/мес</span></button>'; }).join("");
+  $("periods").innerHTML = Object.keys(S.prices).map(d => { d = +d; const sv = saving(d);
+    return '<button class="per' + (d === days ? ' on' : '') + '" data-d="' + d + '"><span class="rad"></span>' +
+      '<span class="pt"><b>' + LABEL[d] + '</b>' + (sv.save > 0 ? '<span class="save">экономия ' + rubs(sv.save) + ' · ' + sv.pct + '%</span>' : '<span class="base">без скидки</span>') + '</span>' +
+      '<span class="pp"><b>' + rubs(price(d)) + '</b><span class="mut sm">' + rubs(price(d) / MONTHS[d]) + '/мес.</span></span></button>'; }).join("");
   document.querySelectorAll(".per").forEach(b => b.onclick = () => { days = +b.dataset.d; haptic("tap"); renderCheckout(); });
   $("devs").textContent = devs;
-  $("sumLabel").textContent = "Период: " + LABEL[days] + (devs > 1 ? " · " + devs + " устр." : "");
-  $("sumVal").textContent = $("total").textContent = money(price(days));
+  const sv = saving(days);
+  $("sumLabel").innerHTML = "Период: " + LABEL[days] + (devs > 1 ? " · " + devs + " устр." : "") + (sv.save > 0 ? '<br><span class="ok sm">Вы экономите ' + rubs(sv.save) + '</span>' : "");
+  $("sumVal").textContent = $("total").textContent = rubs(price(days));
   // плашка не врёт: если цена изменилась, пересчитываем или прячем
   if ($("warn").classList.contains("on")) showWarn();
 }
@@ -1164,7 +1173,7 @@ const OPEN = new URLSearchParams(location.search).get("open");
 refresh().finally(() => setTimeout(() => {
   $("loader").classList.add("off");
   if (OPEN === "buy") show("plans", "shop");
-  else if (OPEN === "connect") show("home", "connect");
+  else if (OPEN === "connect") S.keys.some(k => k.active) ? show("home", "connect") : show("home");
   else if (OPEN === "topup") { payBack = "main"; show("balance", "pay"); }
   else if (OPEN === "trial") show("home");
   else if (OPEN === "support") { SUP.mode = "user"; show("support", "chat"); }
