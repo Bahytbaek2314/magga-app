@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="10.12 23:18">
+<meta name="magga-build" content="10.12 23:55">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1919,7 +1919,7 @@ let S = {
   id: 0, name: "", admin: false, lang: "", balance: 0, invited: 0, partner: 0, partner_hold: 0, paid_out: 0, ref_total: 0, payout_pending: null, withdraw_min: 150,
   free_used: false, history: [], ops: [], keys: [], devices: [], gifts: [], wheel: {can: false, next: 0, sub: false, prizes: [0, 1, 2, 3, 7], last: null, won: 0},
   achievements: [], days_total: 0, joined: 0, ref_link: "", bot: CFG.bot, prices: {30: 299, 90: 799, 180: 1599, 360: 2999}, extra_device: 90, max_devices: 10,
-  topups: [100, 300, 500, 1000], topup_min: 50, topup_max: 20000, trial: {days: 7, price: 10, devices: 1}, card: false, downloads: {android: null, windows: null},
+  topups: [100, 300, 500, 1000], topup_min: 10, topup_max: 20000, trial: {days: 7, price: 10, devices: 1}, card: false, downloads: {android: null, windows: null},
   support: {online: false, wait: "", unread: 0, waiting: 0, last: null, left: 3, limit: 3, email: SELLER.email}, payouts_waiting: 0,
 };
 let STATUS = null, PING = null, TRAFFIC = {}, PARTNER = null, LOADED = false;
@@ -2707,7 +2707,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 10.12 23:18 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 10.12 23:55 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
