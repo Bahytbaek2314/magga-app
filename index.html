@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="06.12 20:54">
+<meta name="magga-build" content="10.12 23:18">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -424,6 +424,19 @@ body.docmode .doc{display:block}
 .doc .req b{text-align:right}
 .doc .callout{background:rgba(var(--rgb),.1);border:1px solid rgba(var(--rgb),.35);border-radius:14px;padding:12px 14px;margin:14px 0}
 .doc.in{display:block;padding:0 0 30px;max-width:none}
+
+/* вывод партнёрских денег */
+.wd-hero{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 4px;text-align:center}
+.wd-sum{font-size:38px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,var(--fg),rgba(var(--rgb),1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wd-banks{display:flex;flex-wrap:wrap;gap:8px}
+.wd-banks button{border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:12px;padding:9px 12px;font-weight:600;font-size:13px;transition:background .2s,border-color .2s,transform .15s}
+.wd-banks button:active{transform:scale(.96)}
+.wd-banks button.on{border-color:rgba(var(--rgb),.7);background:rgba(var(--rgb),.16);box-shadow:inset 0 0 0 1px rgba(var(--rgb),.35)}
+input.bad{border-color:#ff6b81!important;animation:wdshake .35s}
+@keyframes wdshake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.wd-steps{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:13px}
+.wd-steps div{display:flex;align-items:center;gap:10px}
+.wd-steps span{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(var(--rgb),.18);color:rgba(var(--rgb),1)}
 </style>
 </head>
 <body>
@@ -653,7 +666,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>6.3. <b>Колесо бонусов</b> доступно при активной подписке раз в 7 дней, участие бесплатное и не требует оплаты. Возможный выигрыш — дополнительные дни доступа к Сервису; денежных призов нет. Вероятности выигрыша определяет Исполнитель и может их менять.</p>
   <p>6.4. Бонусы, промо-дни, достижения и выигрыши не имеют денежной стоимости, не обмениваются на деньги и не возвращаются. Исполнитель вправе изменить или прекратить бонусные механики, сохранив уже начисленные дни доступа.</p>
   <h2>7. Партнёрская программа</h2>
-  <p>7.1. Пользователь получает персональную ссылку. Если новый человек пришёл по ссылке (или по подарку Пользователя), Пользователю начисляется 50% от каждой его оплаты с баланса на партнёрский баланс.</p>
+  <p>7.1. Пользователь получает персональную ссылку. Если новый человек пришёл по ссылке (или по подарку Пользователя), Пользователю начисляется 25% от каждой его оплаты с баланса на партнёрский баланс.</p>
   <p>7.2. Партнёрский заработок можно перевести на свой баланс в Кабинете или вывести от <span data-s="wmin"></span> ₽ на реквизиты, указанные Пользователем (СБП, банковская карта, USDT). Выплаты производятся вручную, обычно в течение суток, но не позднее 10 рабочих дней. Пользователь отвечает за правильность реквизитов и самостоятельно исполняет свои налоговые обязанности.</p>
   <p>7.3. Запрещено приглашать самого себя (в том числе через другие аккаунты), использовать спам, обман и вводящую в заблуждение рекламу. Заработок, полученный с нарушением этих правил, может быть аннулирован.</p>
   <h2>8. Права, обязанности и правила использования</h2>
@@ -715,7 +728,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>6.3. <b>The bonus wheel</b> is available with an active subscription once every 7 days; participation is free and requires no payment. Possible winnings are extra days of access to the Service; there are no cash prizes. The Provider sets and may change the odds.</p>
   <p>6.4. Bonuses, promo days, achievements and winnings have no cash value, cannot be exchanged for money and are not refundable. The Provider may change or end bonus features while keeping days already granted.</p>
   <h2>7. Partner program</h2>
-  <p>7.1. The User gets a personal link. When a new person joins via the link (or via the User's gift), the User is credited 50% of each of that person's payments from their balance to the User's partner balance.</p>
+  <p>7.1. The User gets a personal link. When a new person joins via the link (or via the User's gift), the User is credited 25% of each of that person's payments from their balance to the User's partner balance.</p>
   <p>7.2. Partner earnings can be moved to the User's own balance in the Cabinet or withdrawn from <span data-s="wmin"></span> ₽ to details provided by the User (SBP, bank card, USDT). Payouts are made manually, usually within a day and no later than 10 business days. The User is responsible for correct details and for their own taxes.</p>
   <p>7.3. Self-referrals (including through other accounts), spam, deception and misleading advertising are prohibited. Earnings obtained in violation of these rules may be cancelled.</p>
   <h2>8. Rights, obligations and acceptable use</h2>
@@ -1095,7 +1108,7 @@ const L = {
 "qa.gift": ["Подарить", "Сыйлау", "Gift"],
 "qa.gift_s": ["Подписка другу по ссылке", "Досыңызға сілтеме арқылы жазылым", "A subscription for a friend"],
 "qa.invite": ["Пригласить", "Шақыру", "Invite"],
-"qa.invite_s": ["50% с оплат друзей", "Достардың төлемінен 50%", "50% of friends' payments"],
+"qa.invite_s": ["25% с оплат друзей", "Достардың төлемінен 25%", "25% of friends' payments"],
 "hs.title": ["Иконка на главный экран", "Басты экранға белгіше", "Add to home screen"],
 "hs.sub": ["Кабинет откроется как приложение", "Кабинет қолданба сияқты ашылады", "Open the cabinet like an app"],
 "hs.added": ["Уже на главном экране", "Басты экранда бар", "Already on your home screen"],
@@ -1330,7 +1343,7 @@ const L = {
 "op.bonus": ["Бонус от поддержки", "Қолдаудан бонус", "Bonus from support"],
 "op.refund": ["Возврат на баланс", "Балансқа қайтару", "Refund to balance"],
 "op.admin": ["Корректировка баланса", "Балансты түзету", "Balance adjustment"],
-"op.ref": ["Оплата друга · 50%", "Достың төлемі · 50%", "Friend's payment · 50%"],
+"op.ref": ["Оплата друга · 25%", "Достың төлемі · 25%", "Friend's payment · 25%"],
 "op.payout_req": ["Заявка на вывод", "Шығару өтінімі", "Payout request"],
 "op.payout": ["Выплата отправлена", "Төлем жіберілді", "Payout sent"],
 "op.payout_back": ["Заявка отклонена — возврат", "Өтінім қабылданбады — қайтару", "Request declined — returned"],
@@ -1369,7 +1382,7 @@ const L = {
 "ref.pending": ["Заявка №{n} на {s} на рассмотрении. Как только отправим — придёт сообщение.", "№{n} өтінім ({s}) қаралуда. Жіберген соң хабарлама келеді.", "Request #{n} for {s} is being processed. You'll get a message once it's sent."],
 "ref.min": ["Вывод от {m} ₽, сейчас {s}", "Шығару {m} ₽-ден, қазір {s}", "Minimum payout is {m} ₽, you have {s}"],
 "ref.friends": ["Ваши друзья", "Сіздің достарыңыз", "Your friends"],
-"ref.no_friends": ["Пока никого. Отправьте ссылку — и получайте 50% с каждой их оплаты.", "Әзірге ешкім жоқ. Сілтемені жіберіңіз — олардың әр төлемінен 50% алыңыз.", "Nobody yet. Share your link and get 50% of every payment they make."],
+"ref.no_friends": ["Пока никого. Отправьте ссылку — и получайте 25% с каждой их оплаты.", "Әзірге ешкім жоқ. Сілтемені жіберіңіз — олардың әр төлемінен 25% алыңыз.", "Nobody yet. Share your link and get 25% of every payment they make."],
 "ref.joined": ["с {d}", "{d} бастап", "since {d}"],
 "ref.active": ["с подпиской", "жазылыммен", "subscribed"],
 "ref.payouts": ["Выплаты", "Төлемдер", "Payouts"],
@@ -1377,16 +1390,32 @@ const L = {
 "ref.how": ["Как это работает", "Бұл қалай жұмыс істейді", "How it works"],
 "ref.h1": ["Отправьте другу свою ссылку", "Досыңызға сілтемеңізді жіберіңіз", "Send your link to a friend"],
 "ref.h2": ["Друг заходит в бота и оформляет подписку", "Досыңыз ботқа кіріп, жазылым рәсімдейді", "Your friend opens the bot and subscribes"],
-"ref.h3": ["Вам — 50% с каждой его оплаты, сразу и навсегда", "Сізге — оның әр төлемінен 50%, бірден және мәңгі", "You get 50% of each payment, instantly and forever"],
+"ref.h3": ["Вам — 25% с каждой его оплаты, сразу и навсегда", "Сізге — оның әр төлемінен 25%, бірден және мәңгі", "You get 25% of each payment, instantly and forever"],
 "ref.h4": ["Выводите от {m} ₽ или оплачивайте ими свою подписку", "{m} ₽-ден шығарыңыз немесе өз жазылымыңызды төлеңіз", "Withdraw from {m} ₽ or pay for your own subscription"],
 "ref.share_text": ["Быстрый VPN, который просто работает 🐻 Неделя за 10 ₽", "Жай ғана жұмыс істейтін жылдам VPN 🐻 Бір апта 10 ₽", "A fast VPN that just works 🐻 One week for 10 ₽"],
 "ps.pending": ["на рассмотрении", "қаралуда", "pending"],
 "ps.paid": ["выплачено", "төленді", "paid"],
 "ps.rejected": ["отклонено", "қабылданбады", "declined"],
+"wd.avail": ["Доступно к выводу", "Шығаруға қолжетімді", "Available to withdraw"],
+"wd.free": ["без комиссии", "комиссиясыз", "no fee"],
+"wd.usdt": ["USDT", "USDT", "USDT"],
+"wd.phone": ["Телефон, привязанный к СБП", "СБП-ға байланған телефон", "Phone linked to SBP"],
+"wd.bank": ["Банк получателя", "Алушының банкі", "Recipient's bank"],
+"wd.bank_other": ["Другой банк — напишите название", "Басқа банк — атауын жазыңыз", "Another bank — type its name"],
+"wd.card": ["Номер карты", "Карта нөмірі", "Card number"],
+"wd.address": ["Адрес USDT в сети TRON (TRC-20)", "TRON желісіндегі USDT мекенжайы (TRC-20)", "USDT address on TRON (TRC-20)"],
+"wd.name": ["Имя и фамилия получателя", "Алушының аты-жөні", "Recipient's first and last name"],
+"wd.name_ph": ["Иван Иванов", "Асқар Сейітов", "John Smith"],
+"wd.go": ["Вывести {s}", "{s} шығару", "Withdraw {s}"],
+"wd.s1": ["Заявка уходит администратору", "Өтінім әкімшіге жіберіледі", "Your request goes to the administrator"],
+"wd.s2": ["Перевод — обычно в течение суток", "Аударым — әдетте бір тәулік ішінде", "Transfer — usually within a day"],
+"wd.s3": ["Придёт сообщение в бота", "Ботқа хабарлама келеді", "You'll get a message in the bot"],
+"wd.e_name": ["Напишите имя и фамилию получателя", "Алушының аты-жөнін жазыңыз", "Enter the recipient's first and last name"],
+"wd.e_phone": ["Проверьте номер телефона", "Телефон нөмірін тексеріңіз", "Check the phone number"],
+"wd.e_bank": ["Выберите банк", "Банкті таңдаңыз", "Choose a bank"],
+"wd.e_card": ["Номер карты неверный — проверьте цифры", "Карта нөмірі қате — сандарды тексеріңіз", "Invalid card number — check the digits"],
+"wd.e_address": ["Адрес начинается с T и состоит из 34 символов", "Мекенжай T-дан басталады, 34 таңба", "The address starts with T and is 34 characters long"],
 "wd.title": ["Вывод {s}", "{s} шығару", "Withdraw {s}"],
-"wd.sub": ["Куда перевести: номер для СБП и банк, номер карты или адрес USDT (TRC-20)", "Қайда аудару: СБП нөмірі және банк, карта нөмірі немесе USDT (TRC-20) мекенжайы", "Where to send: SBP phone and bank, card number or USDT (TRC-20) address"],
-"wd.ph": ["Например: СБП +7 700 000 00 00, Kaspi", "Мысалы: СБП +7 700 000 00 00, Kaspi", "E.g. SBP +7 700 000 00 00, Kaspi"],
-"wd.send": ["Отправить заявку", "Өтінім жіберу", "Send request"],
 "wd.note": ["Выплата вручную, обычно в течение суток. Реквизиты видит только администратор.", "Төлем қолмен, әдетте бір тәулік ішінде. Деректемелерді тек әкімші көреді.", "Paid manually, usually within a day. Only the administrator sees your details."],
 
 // ── Помощь ──
@@ -1581,6 +1610,7 @@ const L = {
 "t.demo_banner": ["Демо-режим: откройте кабинет из бота @maggavpnbot, чтобы увидеть свои данные", "Демо режимі: деректеріңізді көру үшін кабинетті @maggavpnbot ботынан ашыңыз", "Demo mode: open the cabinet from @maggavpnbot to see your data"],
 "t.card_soon": ["Оплата картой и СБП появится совсем скоро", "Карта мен СБП арқылы төлем жақында қосылады", "Card and SBP payments are coming very soon"],
 "t.after_pay": ["После оплаты баланс обновится сам", "Төлемнен кейін баланс өзі жаңарады", "Your balance updates after payment"],
+"t.topped": ["Оплата прошла: +{s} на балансе", "Төлем өтті: балансқа +{s}", "Payment received: +{s} added to your balance"],
 "t.promo_rub": ["Промокод применён: +{s} на баланс", "Промокод қолданылды: балансқа +{s}", "Promo applied: +{s} to your balance"],
 "t.promo_ext": ["Промокод применён: подписка продлена на {d}", "Промокод қолданылды: жазылым {d} ұзартылды", "Promo applied: subscription extended by {d}"],
 "t.promo_key": ["Промокод применён: ключ на {d} в «Устройствах»", "Промокод қолданылды: {d} кілт «Құрылғыларда»", "Promo applied: a {d} key is in Devices"],
@@ -1924,11 +1954,26 @@ function demoState(){
   };
 }
 
+// После перехода на оплату: ждём, пока бот увидит деньги (он проверяет PayHot каждые 10 секунд),
+// и возвращаем туда, откуда пошли пополнять — например, к оформлению подписки.
+let PAYWAIT = null, payTimer = 0;
+function waitPaid(){
+  clearTimeout(payTimer);
+  if (!PAYWAIT || Date.now() > PAYWAIT.until) { PAYWAIT = null; return; }
+  payTimer = setTimeout(() => refresh(true).finally(waitPaid), document.hidden ? 15000 : 5000);
+}
+function checkPaid(){
+  if (!PAYWAIT || !(Number(S.balance) > PAYWAIT.bal)) return;
+  const got = Number(S.balance) - PAYWAIT.bal, back = PAYWAIT.back;
+  PAYWAIT = null; clearTimeout(payTimer);
+  H.ok(); confetti(); toast(t("t.topped", {s: money(got)}));
+  if (back) { payBack = null; show(back[0], back[1]); }
+}
 async function refresh(silent){
   if (!LIVE) { if (!LOADED) Object.assign(S, demoState()); LOADED = true; renderAll(); return; }
   try {
     const me = await api("/api/me");
-    S = Object.assign(S, me); LOADED = true; banner("");
+    S = Object.assign(S, me); LOADED = true; banner(""); checkPaid();
     if (!PREF.lang && me.lang && me.lang !== LANG) setLang(me.lang, true);
     renderAll();
   } catch(e){
@@ -2504,7 +2549,7 @@ function renderWallet(){
   } else hist += '<div class="card c"><div class="empty"><div class="ic">' + icon("clock") + '</div>' + esc(t("wal.empty")) + '</div></div>';
   $("walHist").innerHTML = hist;
 }
-const METHOD = m => t({balance: "m.balance", card: "m.card", stars: "m.stars", promo: "m.promo", gift: "m.gift", bonus: "m.bonus", admin: "m.admin", partner: "m.partner"}[m] || "m.balance");
+const METHOD = m => t({balance: "m.balance", card: "m.card", sbp: "m.sbp", stars: "m.stars", promo: "m.promo", gift: "m.gift", bonus: "m.bonus", admin: "m.admin", partner: "m.partner"}[m] || "m.balance");
 function receipt(id){
   const o = (S.ops || []).find(x => String(x.id) === String(id)); if (!o) return;
   const no = "MG-" + String(o.id).padStart(6, "0");
@@ -2525,11 +2570,13 @@ function renderPay(){
   const a = Math.floor(Number($("amount").value) || 0);
   $("presets").innerHTML = S.topups.map(v => '<button class="preset' + (a === v ? " on" : "") + '" data-a="preset" data-x="' + v + '">' + num(v) + '<small>₽</small></button>').join("");
   const ok = a >= S.topup_min && a <= S.topup_max;
-  $("payMethods").innerHTML = '<h2>' + esc(t("pay.method")) + '</h2>' +
-    '<button class="method" data-a="topup" data-x="card"><span class="mic">' + icon("card") + '</span><span class="grow col"><b>' + esc(t("m.card")) + '</b><span class="mut sm">Visa, Mastercard, ' + esc(t("pay.mir")) + '</span></span>' +
-      (S.card ? '<span class="chip acc">' + (ok ? money(a) : "—") + '</span>' : '<span class="chip">' + esc(t("w.soon")) + '</span>') + '</button>' +
-    '<button class="method" data-a="topup" data-x="sbp"><span class="mic sbp">' + icon("sbp") + '</span><span class="grow col"><b>' + esc(t("m.sbp")) + '</b><span class="mut sm">' + esc(t("pay.sbp_s")) + '</span></span>' +
-      (S.card ? '<span class="chip acc">' + (ok ? money(a) : "—") + '</span>' : '<span class="chip">' + esc(t("w.soon")) + '</span>') + '</button>' +
+  const chip = S.card ? '<span class="chip acc">' + (ok ? money(a) : "—") + '</span>' : '<span class="chip">' + esc(t("w.soon")) + '</span>';
+  const M = {
+    card: '<button class="method" data-a="topup" data-x="card"><span class="mic">' + icon("card") + '</span><span class="grow col"><b>' + esc(t("m.card")) + '</b><span class="mut sm">Visa, Mastercard, ' + esc(t("pay.mir")) + '</span></span>' + chip + '</button>',
+    sbp: '<button class="method" data-a="topup" data-x="sbp"><span class="mic sbp">' + icon("sbp") + '</span><span class="grow col"><b>' + esc(t("m.sbp")) + '</b><span class="mut sm">' + esc(t("pay.sbp_s")) + '</span></span>' + chip + '</button>'
+  };
+  const list = (Array.isArray(S.pay_methods) && S.pay_methods.length ? S.pay_methods : ["sbp", "card"]).filter(m => M[m]);
+  $("payMethods").innerHTML = '<h2>' + esc(t("pay.method")) + '</h2>' + list.map(m => M[m]).join("") +
     '<div class="mut sm mt">' + esc(t("pay.range", {a: num(S.topup_min), b: num(S.topup_max)})) + '</div>';
 }
 $("amount").addEventListener("input", () => { const a = Math.floor(Number($("amount").value) || 0); document.querySelectorAll("#presets .preset").forEach(p => p.classList.toggle("on", +p.dataset.x === a)); });
@@ -2540,11 +2587,55 @@ async function loadPartner(){
       count: 4, payouts: [{id: 3, amount: 600, ts: Date.now() / 1000 - 86400 * 12, status: "paid"}]}; return renderFriends(); }
   try { PARTNER = await api("/api/partner"); renderFriends(); } catch(e){}
 }
+// ── Вывод партнёрских денег: СБП, карта или USDT, реквизиты запоминаются ──
+let WD = {method: "sbp"};
+const WD_BANKS = ["Сбербанк", "Т-Банк", "Альфа-Банк", "ВТБ", "Озон Банк", "Яндекс Банк"];
+const luhn = d => { let s = 0; for (let i = 0; i < d.length; i++) { let x = +d[d.length - 1 - i] * (i % 2 ? 2 : 1); s += x > 9 ? x - 9 : x; } return s % 10 === 0; };
+const fmtCard = v => v.replace(/\D/g, "").slice(0, 19).replace(/(\d{4})(?=\d)/g, "$1 ");
+const fmtPhone = v => { let d = v.replace(/\D/g, ""); if (d[0] === "8") d = "7" + d.slice(1); if (d && d[0] !== "7" && d.length <= 10) d = "7" + d; d = d.slice(0, 11);
+  const p = [d.slice(0, 1), d.slice(1, 4), d.slice(4, 7), d.slice(7, 9), d.slice(9, 11)]; return d ? "+" + p[0] + (p[1] ? " " + p[1] : "") + (p[2] ? " " + p[2] : "") + (p[3] ? "-" + p[3] : "") + (p[4] ? "-" + p[4] : "") : ""; };
+function wdSave(){
+  ["name", "phone", "card", "address"].forEach(k => { const el = $("wd_" + k); if (el) WD[k] = el.value.trim(); });
+  const bk = $("wd_bank"); if (bk && bk.value.trim()) WD.bank = bk.value.trim();
+}
+function wdCheck(){
+  if (WD.method === "usdt") return /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(WD.address) ? "" : "address";
+  const nameOk = /^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё' -]* [A-Za-zА-Яа-яЁё' -]+$/.test(WD.name.replace(/\s+/g, " "));
+  if (WD.method === "card") { const d = WD.card.replace(/\D/g, ""); if (!(d.length >= 16 && d.length <= 19 && luhn(d))) return "card"; return nameOk ? "" : "name"; }
+  if (WD.phone.replace(/\D/g, "").length < 11) return "phone";
+  if (WD.bank.length < 2) return "bank";
+  return nameOk ? "" : "name";
+}
+function wdError(k){
+  const el = $("wd_" + k); if (el) { el.classList.add("bad"); el.focus(); }
+  toast(t({name: "wd.e_name", phone: "wd.e_phone", bank: "wd.e_bank", card: "wd.e_card", address: "wd.e_address"}[k]), true);
+}
+function renderWd(){
+  const m = WD.method, f = (k, label, attrs, val) => '<label class="lbl" for="wd_' + k + '">' + esc(t(label)) + '</label><input id="wd_' + k + '" ' + attrs + ' value="' + esc(val || "") + '">';
+  let h = '<div class="seg mt2">' + [["sbp", "m.sbp"], ["card", "m.card"], ["usdt", "wd.usdt"]].map(([k, l]) => '<button class="' + (m === k ? "on" : "") + '" data-a="wdTab" data-x="' + k + '">' + esc(t(l)) + '</button>').join("") + '</div>';
+  if (m === "sbp") {
+    h += f("phone", "wd.phone", 'type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 123-45-67"', WD.phone ? fmtPhone(WD.phone) : "");
+    h += '<label class="lbl">' + esc(t("wd.bank")) + '</label><div class="wd-banks">' + WD_BANKS.map(b => '<button class="' + (WD.bank === b ? "on" : "") + '" data-a="wdBank" data-x="' + esc(b) + '">' + esc(b) + '</button>').join("") + '</div>' +
+         '<input id="wd_bank" maxlength="40" placeholder="' + esc(t("wd.bank_other")) + '" value="' + esc(WD_BANKS.includes(WD.bank) ? "" : WD.bank) + '" style="margin-top:8px">';
+  }
+  if (m === "card") h += f("card", "wd.card", 'inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000"', WD.card ? fmtCard(WD.card) : "");
+  if (m === "usdt") h += f("address", "wd.address", 'autocomplete="off" spellcheck="false" maxlength="40" placeholder="T…"', WD.address);
+  else h += f("name", "wd.name", 'autocomplete="name" maxlength="80" placeholder="' + esc(t("wd.name_ph")) + '"', WD.name);
+  h += '<button class="btn mt2" data-a="withdrawGo">' + icon("send") + esc(t("wd.go", {s: money(S.partner)})) + '</button>' +
+       '<div class="wd-steps">' + ["wd.s1", "wd.s2", "wd.s3"].map((k, i) => '<div><span>' + (i + 1) + '</span>' + esc(t(k)) + '</div>').join("") + '</div>' +
+       '<div class="note mt">' + icon("lock") + ' ' + esc(t("wd.note")) + '</div>';
+  $("wdBody").innerHTML = h; icons($("wdBody"));
+  const ph = $("wd_phone"), cd = $("wd_card"), bk = $("wd_bank");
+  if (ph) ph.addEventListener("input", () => { ph.value = fmtPhone(ph.value); ph.classList.remove("bad"); });
+  if (cd) cd.addEventListener("input", () => { cd.value = fmtCard(cd.value); cd.classList.remove("bad"); });
+  if (bk) bk.addEventListener("input", () => { document.querySelectorAll(".wd-banks button").forEach(b => b.classList.remove("on")); bk.classList.remove("bad"); });
+  document.querySelectorAll("#wdBody input").forEach(i => i.addEventListener("input", () => i.classList.remove("bad")));
+}
 function refLink(){ return S.ref_link || ("https://t.me/" + CFG.bot + "?start=ref_" + (S.id || TGU.id || "")); }
 function renderFriends(){
   const P = PARTNER;
   let h = '<h1>' + esc(t("ref.title")) + '</h1>';
-  h += '<div class="card ref-hero glow"><div class="pct">50%</div><div class="mut" style="margin:6px 0 4px">' + esc(t("ref.hero")) + '</div>' +
+  h += '<div class="card ref-hero glow"><div class="pct">' + (S.ref_pct || 25) + '%</div><div class="mut" style="margin:6px 0 4px">' + esc(t("ref.hero")) + '</div>' +
        '<div class="stat3"><div><b>' + num(S.invited) + '</b><span>' + esc(t("ref.invited")) + '</span></div><div><b>' + money(S.ref_total) + '</b><span>' + esc(t("ref.earned")) + '</span></div><div><b class="ok">' + money(S.partner) + '</b><span>' + esc(t("ref.avail")) + '</span></div></div>' +
        '<div class="link">' + esc(refLink()) + '</div><div class="grid"><button class="btn" data-a="refShare">' + icon("send") + esc(t("a.share")) + '</button><button class="btn o" data-a="copyText" data-x="' + esc(refLink()) + '">' + icon("copy") + esc(t("a.copy")) + '</button></div></div>';
   h += '<div class="card"><div class="row"><div class="col"><span class="mut sm">' + esc(t("ref.avail")) + '</span><b style="font-size:24px">' + money(S.partner) + '</b></div>' +
@@ -2616,7 +2707,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 06.12 20:54 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 10.12 23:18 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
@@ -2762,7 +2853,7 @@ const ACT = {
     run(btn, async () => {
       const rub = Math.floor(Number($("amount").value) || 0);
       const r = await api("/api/topup", {rub, method: btn.dataset.x});
-      if (r.status === "redirect") { openLink(r.link); toast(t("t.after_pay")); }
+      if (r.status === "redirect") { PAYWAIT = {bal: Number(S.balance) || 0, until: Date.now() + 30 * 60e3, back: payBack}; openLink(r.link); toast(t("t.after_pay")); waitPaid(); }
     });
   },
   receipt: el => receipt(el.dataset.x),
@@ -2777,13 +2868,19 @@ const ACT = {
   }),
   withdraw: () => {
     if (S.partner < S.withdraw_min) { H.warn(); return toast(t("ref.min", {m: S.withdraw_min, s: money(S.partner)}), true); }
-    sheet('<h2>' + esc(t("wd.title", {s: money(S.partner)})) + '</h2><div class="mut sm">' + esc(t("wd.sub")) + '</div><textarea id="wdIn" rows="3" maxlength="300" class="mt" placeholder="' + esc(t("wd.ph")) + '"></textarea>' +
-          '<button class="btn mt" data-a="withdrawGo">' + icon("send") + esc(t("wd.send")) + '</button><div class="note mt">' + esc(t("wd.note")) + '</div>');
+    WD = Object.assign({method: "sbp", phone: "", bank: "", name: "", card: "", address: ""}, S.payout_form || {});
+    sheet('<div class="wd-hero"><span class="mut sm">' + esc(t("wd.avail")) + '</span><b class="wd-sum">' + money(S.partner) + '</b>' +
+          '<span class="chip ok">' + icon("check") + esc(t("wd.free")) + '</span></div><div id="wdBody"></div>');
+    renderWd();
   },
+  wdTab: el => { wdSave(); WD.method = el.dataset.x; renderWd(); H.sel(); },
+  wdBank: el => { wdSave(); WD.bank = el.dataset.x; renderWd(); H.sel(); },
   withdrawGo: btn => run(btn, async () => {
-    const details = $("wdIn").value.trim(); if (details.length < 5) return toast(t("wd.ph"), true);
-    const r = LIVE ? await api("/api/withdraw", {details}) : {amount: S.partner};
-    closeSheet(); await refresh(true); loadPartner(); H.ok(); toast(t("t.wd_sent", {s: money(r.amount)}));
+    wdSave();
+    const bad = wdCheck(); if (bad) { H.warn(); wdError(bad); return; }
+    const body = {method: WD.method, name: WD.name, phone: WD.phone, bank: WD.bank, card: WD.card, address: WD.address};
+    const r = LIVE ? await api("/api/withdraw", body) : {amount: S.partner};
+    closeSheet(); await refresh(true); loadPartner(); H.ok(); confetti(); toast(t("t.wd_sent", {s: money(r.amount)}));
   }),
   refShare: () => share(refLink(), t("ref.share_text")),
   giftShare: el => share(el.dataset.l || ((S.gifts || []).find(g => g.code === el.dataset.x) || {}).link || ("https://t.me/" + CFG.bot + "?start=gift_" + el.dataset.x), t("gift.share_text")),
