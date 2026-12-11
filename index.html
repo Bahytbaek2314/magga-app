@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="12.12 01:06">
+<meta name="magga-build" content="12.12 04:33">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -485,6 +485,40 @@ details.qrmore[open]{padding-bottom:14px}
 .okc svg{width:36px;height:36px;stroke-width:2.6}
 .okamt{font-size:40px;font-weight:800;letter-spacing:-1px;color:var(--ok);margin:2px 0 4px}
 @keyframes okpop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+/* ── Друзья: бонус днями, партнёрка и заявки ── */
+.chip.gold{background:rgba(255,178,4,.12);border-color:rgba(255,178,4,.42);color:var(--gold)}
+.chip.gold svg,.chip.acc svg{width:13px;height:13px}
+.rh-badge{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:-2px 0 10px}
+.ref-hero.rh-d{background:radial-gradient(120% 80% at 50% -10%,rgba(var(--rgb),.28),transparent 60%),var(--card)}
+.refbig{display:flex;align-items:baseline;justify-content:center;gap:8px;line-height:1}
+.refbig b{font-size:64px;font-weight:800;letter-spacing:-2.5px;background:linear-gradient(120deg,var(--acc2),#fff 55%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.refbig span{font-size:24px;font-weight:800;color:var(--fg);opacity:.85}
+.ref-hero.rh-p{border-color:rgba(255,178,4,.38);background:radial-gradient(120% 80% at 50% -10%,rgba(255,178,4,.18),transparent 60%),var(--card);box-shadow:0 10px 40px -12px rgba(255,160,30,.35)}
+.ref-hero.rh-p .pct{background:linear-gradient(120deg,var(--gold),#fff6dc 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bankc{border-color:rgba(255,178,4,.45);background:linear-gradient(135deg,rgba(255,178,4,.13),var(--card) 70%);box-shadow:0 10px 30px -14px rgba(255,160,30,.45)}
+.bankc b{font-size:16px}
+.ppc{position:relative;overflow:hidden;border-color:rgba(255,178,4,.3);background:linear-gradient(160deg,rgba(255,178,4,.1),transparent 45%),var(--card)}
+.ppc::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,178,4,.22),transparent);pointer-events:none}
+.pp-title{font-size:30px;font-weight:800;letter-spacing:-.8px;margin:12px 0 2px;background:linear-gradient(120deg,var(--gold),#fff6dc 60%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.pp-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pp-list li{display:flex;align-items:center;gap:10px;font-size:14px}
+.pp-list svg{width:30px;height:30px;padding:7px;flex:none;border-radius:10px;background:rgba(255,178,4,.12);color:var(--gold)}
+.pp-st{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.pp-st .spin{border-color:rgba(255,178,4,.9);border-right-color:transparent}
+.pa-adm{border-color:rgba(255,178,4,.35)}
+.pa-adm .bdg{margin-left:auto}
+.pa-item{margin-top:12px;padding:12px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.pa-text{margin:10px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.18);border-left:3px solid var(--gold);font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.pa-item .grid .btn{width:100%}
+details.pa-list{margin-top:12px;border-top:1px solid var(--line)}
+details.pa-list summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 0 2px;font-weight:700;font-size:14px;cursor:pointer}
+details.pa-list summary::-webkit-details-marker{display:none}
+details.pa-list summary svg:first-child{color:var(--gold)}
+details.pa-list summary svg:last-child{margin-left:auto;color:var(--mut);transition:transform .25s}
+details.pa-list[open] summary svg:last-child{transform:rotate(180deg)}
+.pa-p{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pa-p:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -675,7 +709,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
     <button class="on" data-tab="home"><i data-ic="home"></i><span class="t" data-t="nav.home"></span></button>
     <button data-tab="plans"><i data-ic="devices"></i><span class="t" data-t="nav.devices"></span></button>
     <button data-tab="wallet"><i data-ic="wallet"></i><span class="t" data-t="nav.wallet"></span></button>
-    <button data-tab="friends"><i data-ic="users"></i><span class="t" data-t="nav.friends"></span></button>
+    <button data-tab="friends"><i data-ic="users"></i><span class="ndot" id="frDot"></span><span class="t" data-t="nav.friends"></span></button>
     <button data-tab="help"><i data-ic="chat"></i><span class="ndot" id="supDot"></span><span class="t" data-t="nav.help"></span></button>
   </nav>
 </div>
@@ -719,10 +753,11 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>6.2. <b>Промокоды</b> дают скидку при оплате, дни доступа или бонус на баланс. Каждый промокод используется одним Пользователем один раз, если не указано иное; у промокода может быть срок действия и лимит активаций.</p>
   <p>6.3. <b>Колесо бонусов</b> доступно при активной подписке раз в 7 дней, участие бесплатное и не требует оплаты. Возможный выигрыш — дополнительные дни доступа к Сервису; денежных призов нет. Вероятности выигрыша определяет Исполнитель и может их менять.</p>
   <p>6.4. Бонусы, промо-дни, достижения и выигрыши не имеют денежной стоимости, не обмениваются на деньги и не возвращаются. Исполнитель вправе изменить или прекратить бонусные механики, сохранив уже начисленные дни доступа.</p>
-  <h2>7. Партнёрская программа</h2>
-  <p>7.1. Пользователь получает персональную ссылку. Если новый человек пришёл по ссылке (или по подарку Пользователя), Пользователю начисляется 25% от каждой его оплаты с баланса на партнёрский баланс.</p>
+  <h2>7. Бонусы за друзей и партнёрская программа</h2>
+  <p>7.1. Пользователь получает персональную ссылку. Если новый человек пришёл по ссылке (или по подарку Пользователя), за каждую его покупку в Кабинете (подписка, продление, пробный период, дополнительное устройство, активированный подарок) Пользователю начисляется <span data-s="refdays"></span> доступа к Сервису: действующая подписка продлевается, а при её отсутствии дни сохраняются в Кабинете до активации Пользователем.</p>
+  <p>7.1.1. Партнёрская программа — по заявке в Кабинете. Исполнитель вправе одобрить или отклонить заявку без объяснения причин, а также прекратить участие Пользователя в партнёрской программе. Партнёру вместо дней начисляется <span data-s="refpct"></span>% от каждой оплаты приглашённых им людей на партнёрский баланс.</p>
   <p>7.2. Партнёрский заработок можно перевести на свой баланс в Кабинете или вывести от <span data-s="wmin"></span> ₽ на реквизиты, указанные Пользователем (СБП, банковская карта, USDT). Выплаты производятся вручную, обычно в течение суток, но не позднее 10 рабочих дней. Пользователь отвечает за правильность реквизитов и самостоятельно исполняет свои налоговые обязанности.</p>
-  <p>7.3. Запрещено приглашать самого себя (в том числе через другие аккаунты), использовать спам, обман и вводящую в заблуждение рекламу. Заработок, полученный с нарушением этих правил, может быть аннулирован.</p>
+  <p>7.3. Запрещено приглашать самого себя (в том числе через другие аккаунты), использовать спам, обман и вводящую в заблуждение рекламу. Бонусные дни и заработок, полученные с нарушением этих правил, могут быть аннулированы.</p>
   <h2>8. Права, обязанности и правила использования</h2>
   <p>8.1. Исполнитель обязуется предоставлять доступ к Сервису на оплаченный срок, поддерживать его работоспособность и отвечать на обращения через службу поддержки.</p>
   <p>8.2. Исполнитель вправе проводить технические работы и временно ограничивать доступ на время их проведения, по возможности заранее предупреждая Пользователя.</p>
@@ -781,10 +816,11 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>6.2. <b>Promo codes</b> give a discount at checkout, days of access or a balance bonus. Each promo code can be used once per User unless stated otherwise; codes may have an expiry date and a usage limit.</p>
   <p>6.3. <b>The bonus wheel</b> is available with an active subscription once every 7 days; participation is free and requires no payment. Possible winnings are extra days of access to the Service; there are no cash prizes. The Provider sets and may change the odds.</p>
   <p>6.4. Bonuses, promo days, achievements and winnings have no cash value, cannot be exchanged for money and are not refundable. The Provider may change or end bonus features while keeping days already granted.</p>
-  <h2>7. Partner program</h2>
-  <p>7.1. The User gets a personal link. When a new person joins via the link (or via the User's gift), the User is credited 25% of each of that person's payments from their balance to the User's partner balance.</p>
+  <h2>7. Friend bonuses and partner program</h2>
+  <p>7.1. The User gets a personal link. When a new person joins via the link (or via the User's gift), for each of that person's purchases in the Cabinet (subscription, renewal, trial, extra device, activated gift) the User is credited <span data-s="refdays"></span> of access to the Service: an active subscription is extended, and without one the days are kept in the Cabinet until the User activates them.</p>
+  <p>7.1.1. The partner program is by application in the Cabinet. The Provider may approve or decline an application without giving reasons and may end the User's participation in the partner program. Instead of days, a partner is credited <span data-s="refpct"></span>% of each payment made by the people they invited to the partner balance.</p>
   <p>7.2. Partner earnings can be moved to the User's own balance in the Cabinet or withdrawn from <span data-s="wmin"></span> ₽ to details provided by the User (SBP, bank card, USDT). Payouts are made manually, usually within a day and no later than 10 business days. The User is responsible for correct details and for their own taxes.</p>
-  <p>7.3. Self-referrals (including through other accounts), spam, deception and misleading advertising are prohibited. Earnings obtained in violation of these rules may be cancelled.</p>
+  <p>7.3. Self-referrals (including through other accounts), spam, deception and misleading advertising are prohibited. Bonus days and earnings obtained in violation of these rules may be cancelled.</p>
   <h2>8. Rights, obligations and acceptable use</h2>
   <p>8.1. The Provider shall provide access to the Service for the paid period, keep it running and answer requests through support.</p>
   <p>8.2. The Provider may perform maintenance and temporarily limit access during it, notifying the User in advance where possible.</p>
@@ -1156,7 +1192,7 @@ const L = {
 "qa.gift": ["Подарить", "Сыйлау", "Gift"],
 "qa.gift_s": ["Подписка другу по ссылке", "Досыңызға сілтеме арқылы жазылым", "A subscription for a friend"],
 "qa.invite": ["Пригласить", "Шақыру", "Invite"],
-"qa.invite_s": ["25% с оплат друзей", "Достардың төлемінен 25%", "25% of friends' payments"],
+"qa.invite_s": ["+{d} за покупку друга", "Достың сатып алуы үшін +{d}", "+{d} per friend's purchase"],
 "hs.title": ["Иконка на главный экран", "Басты экранға белгіше", "Add to home screen"],
 "hs.sub": ["Кабинет откроется как приложение", "Кабинет қолданба сияқты ашылады", "Open the cabinet like an app"],
 "hs.added": ["Уже на главном экране", "Басты экранда бар", "Already on your home screen"],
@@ -1373,7 +1409,7 @@ const L = {
 "pay.title": ["Пополнение", "Толықтыру", "Top up"],
 "pay.amount": ["Сумма пополнения", "Толықтыру сомасы", "Amount"],
 "pay.method": ["Способ оплаты", "Төлем тәсілі", "Payment method"],
-"pay.sbp_s": ["Через приложение любого банка", "Кез келген банк қолданбасы арқылы", "Via any bank's app"],
+"pay.sbp_s": ["Сбер, Т-Банк и любой другой банк", "Сбер, Т-Банк және кез келген банк", "Sber, T-Bank and any other bank"],
 "pay.sber_s": ["Через СберБанк Онлайн", "СберБанк Онлайн арқылы", "Via SberBank Online"],
 "pay.card_s": ["Visa, Mastercard, Мир", "Visa, Mastercard, Мир", "Visa, Mastercard, Mir"],
 "pay.after": ["После пополнения на балансе: {s}", "Толықтырудан кейін балансыңызда: {s}", "Balance after top-up: {s}"],
@@ -1414,7 +1450,7 @@ const L = {
 "op.bonus": ["Бонус от поддержки", "Қолдаудан бонус", "Bonus from support"],
 "op.refund": ["Возврат на баланс", "Балансқа қайтару", "Refund to balance"],
 "op.admin": ["Корректировка баланса", "Балансты түзету", "Balance adjustment"],
-"op.ref": ["Оплата друга · 25%", "Достың төлемі · 25%", "Friend's payment · 25%"],
+"op.ref": ["Оплата друга · партнёрка", "Достың төлемі · серіктестік", "Friend's payment · partner"],
 "op.payout_req": ["Заявка на вывод", "Шығару өтінімі", "Payout request"],
 "op.payout": ["Выплата отправлена", "Төлем жіберілді", "Payout sent"],
 "op.payout_back": ["Заявка отклонена — возврат", "Өтінім қабылданбады — қайтару", "Request declined — returned"],
@@ -1441,8 +1477,60 @@ const L = {
 "tb.go": ["Перевести {s}", "{s} аудару", "Move {s}"],
 
 // ── Друзья ──
-"ref.title": ["Друзья и заработок", "Достар және табыс", "Friends and earnings"],
-"ref.hero": ["с каждой оплаты друга — вам, навсегда", "достың әр төлемінен — сізге, мәңгі", "of every payment your friends make — yours, forever"],
+"ref.title": ["Друзья и бонусы", "Достар мен бонустар", "Friends and bonuses"],
+"ref.hero": ["с каждой оплаты друга — вам деньгами, навсегда", "достың әр төлемінен — сізге ақшалай, мәңгі", "of every payment your friends make — yours in money, forever"],
+"qa.invite_sp": ["{p}% с оплат друзей", "Достардың төлемінен {p}%", "{p}% of friends' payments"],
+"ref.title_p": ["Партнёрский кабинет", "Серіктес кабинеті", "Partner cabinet"],
+"ref.badge": ["Бонус за друзей", "Достар үшін бонус", "Friends bonus"],
+"ref.badge_p": ["Партнёр MAGGA", "MAGGA серіктесі", "MAGGA partner"],
+"ref.hero_d": ["за каждую покупку друга — к вашей подписке", "достың әр сатып алуы үшін — жазылымыңызға", "for every purchase a friend makes — added to your subscription"],
+"ref.bought_n": ["купили", "сатып алды", "purchased"],
+"ref.got_days": ["дней получено", "күн алынды", "days earned"],
+"ref.bank_t": ["{d} ждут вас", "{d} сізді күтуде", "{d} waiting for you"],
+"ref.bank_s": ["Друзья делали покупки, пока у вас не было подписки. Заберите — продлим подписку или подключим 1 устройство.", "Жазылымыңыз жоқ кезде достарыңыз сатып алды. Алыңыз — жазылымды ұзартамыз немесе 1 құрылғы қосамыз.", "Your friends made purchases while you had no subscription. Claim them — we'll extend your subscription or set up 1 device."],
+"ref.claim": ["Забрать +{d}", "+{d} алу", "Claim +{d}"],
+"ref.d2": ["Друг заходит в бота и делает любую покупку", "Досыңыз ботқа кіріп, кез келген сатып алу жасайды", "Your friend opens the bot and makes any purchase"],
+"ref.d3": ["Вам +{d} к подписке — за каждую его покупку", "Сізге жазылымға +{d} — оның әр сатып алуы үшін", "You get +{d} on your subscription — for each of their purchases"],
+"ref.d4": ["Нет подписки — дни подождут здесь, заберёте когда удобно", "Жазылым жоқ болса — күндер осында күтеді, ыңғайлы кезде аласыз", "No subscription — the days wait here until you claim them"],
+"ref.no_friends_p": ["Пока никого. Делитесь ссылкой — и получайте {p}% с каждой оплаты друзей.", "Әзірге ешкім жоқ. Сілтемемен бөлісіңіз — достардың әр төлемінен {p}% алыңыз.", "No one yet. Share your link and get {p}% of every payment your friends make."],
+"pp.chip": ["Партнёрская программа", "Серіктестік бағдарлама", "Partner program"],
+"pp.title": ["{p}% деньгами", "{p}% ақшалай", "{p}% in money"],
+"pp.sub": ["с каждой оплаты ваших друзей — навсегда, вместо дней", "достарыңыздың әр төлемінен — мәңгі, күндердің орнына", "of every payment your friends make — forever, instead of days"],
+"pp.b1": ["Вывод на СБП, карту или USDT от {m} ₽", "{m} ₽-ден СБП, карта не USDT-ге шығару", "Withdraw to SBP, card or USDT from {m} ₽"],
+"pp.b2": ["Для каналов, блогов и чатов", "Арналар, блогтар мен чаттар үшін", "For channels, blogs and chats"],
+"pp.b3": ["Заявку смотрим обычно за сутки", "Өтінімді әдетте бір тәулікте қараймыз", "We usually review applications within a day"],
+"pp.apply": ["Стать партнёром", "Серіктес болу", "Become a partner"],
+"pp.wait": ["Заявка на рассмотрении", "Өтінім қаралуда", "Application under review"],
+"pp.wait_s": ["Отправлена {d} — ответ придёт сообщением в бот", "{d} жіберілді — жауап ботқа хабарлама болып келеді", "Sent {d} — the answer will come as a message in the bot"],
+"pp.no": ["Заявка пока не одобрена", "Өтінім әзірге мақұлданбады", "Application not approved yet"],
+"pp.no_s": ["Подать снова можно с {d}, а пока — +{x} за каждую покупку друга", "Қайта беру — {d} бастап, әзірге — достың әр сатып алуы үшін +{x}", "You can apply again from {d}; meanwhile — +{x} for every purchase a friend makes"],
+"pa.title": ["Заявка в партнёры", "Серіктестікке өтінім", "Partner application"],
+"pa.sub": ["Расскажите, где будете делиться ссылкой: канал, блог или чат — и сколько там людей.", "Сілтемемен қайда бөлісетініңізді айтыңыз: арна, блог немесе чат — және онда қанша адам бар.", "Tell us where you'll share your link: a channel, blog or chat — and how many people are there."],
+"pa.ph": ["Например: Telegram-канал @mychannel, 3 000 подписчиков", "Мысалы: @mychannel Telegram арнасы, 3 000 жазылушы", "E.g. Telegram channel @mychannel, 3,000 subscribers"],
+"pa.send": ["Отправить заявку", "Өтінімді жіберу", "Send application"],
+"pa.note": ["После одобрения вместо дней вам будет начисляться {p}% с каждой оплаты друзей — деньгами, с выводом.", "Мақұлданғаннан кейін күндердің орнына достардың әр төлемінен {p}% есептеледі — ақшалай, шығарумен.", "Once approved, you'll get {p}% of every payment your friends make instead of days — in money you can withdraw."],
+"pa.adm_t": ["Заявки в партнёры", "Серіктестікке өтінімдер", "Partner applications"],
+"pa.adm_none": ["Новых заявок нет", "Жаңа өтінім жоқ", "No new applications"],
+"pa.adm_stats": ["Пригласил {i} · покупали {b}", "{i} шақырды · {b} сатып алды", "Invited {i} · purchased {b}"],
+"pa.ok": ["Принять", "Қабылдау", "Accept"],
+"pa.no": ["Отклонить", "Қабылдамау", "Decline"],
+"pa.partners": ["Партнёры", "Серіктестер", "Partners"],
+"pa.p_stats": ["с {d} · пригласил {i} · заработал {s}", "{d} бастап · {i} шақырды · {s} тапты", "since {d} · invited {i} · earned {s}"],
+"pa.off": ["Убрать", "Алып тастау", "Remove"],
+"pa.off_t": ["Убрать {n} из партнёров?", "{n} серіктестерден алынсын ба?", "Remove {n} from partners?"],
+"pa.off_s": ["Заработанное останется у него на партнёрском балансе. За новые покупки друзей он будет получать дни.", "Табысы серіктес балансында қалады. Достардың жаңа сатып алулары үшін күндер алады.", "Their earnings stay on the partner balance. New purchases by friends will give them days."],
+"t.pa_sent": ["Заявка отправлена — ответ придёт в бот", "Өтінім жіберілді — жауап ботқа келеді", "Application sent — the answer will come in the bot"],
+"t.pa_ok": ["Принят — теперь он партнёр", "Қабылданды — енді ол серіктес", "Accepted — they're a partner now"],
+"t.pa_no": ["Заявка отклонена", "Өтінім қабылданбады", "Application declined"],
+"t.pa_off": ["Убран из партнёров", "Серіктестерден алынды", "Removed from partners"],
+"t.claimed": ["Готово: +{d} к подписке", "Дайын: жазылымға +{d}", "Done: +{d} added to your subscription"],
+"t.claimed_new": ["Готово: подписка на {d} — устройство в «Устройствах»", "Дайын: {d} жазылым — құрылғы «Құрылғылар» бөлімінде", "Done: a {d} subscription — your device is in Devices"],
+"au.partner": ["Партнёр", "Серіктес", "Partner"],
+"au.make_p": ["Сделать партнёром", "Серіктес ету", "Make a partner"],
+"au.unmake_p": ["Убрать из партнёров", "Серіктестерден алу", "Remove from partners"],
+"op.ref_days": ["Бонус за друга", "Дос үшін бонус", "Friend bonus"],
+"op.ref_claim": ["Бонус за друзей получен", "Достар үшін бонус алынды", "Friends bonus claimed"],
+"op.bank": ["ждёт в «Друзьях»", "«Достар» бөлімінде күтуде", "waiting in Friends"],
 "ref.invited": ["приглашено", "шақырылды", "invited"],
 "ref.earned": ["заработано", "табылды", "earned"],
 "ref.avail": ["Доступно", "Қолжетімді", "Available"],
@@ -1453,15 +1541,15 @@ const L = {
 "ref.pending": ["Заявка №{n} на {s} на рассмотрении. Как только отправим — придёт сообщение.", "№{n} өтінім ({s}) қаралуда. Жіберген соң хабарлама келеді.", "Request #{n} for {s} is being processed. You'll get a message once it's sent."],
 "ref.min": ["Вывод от {m} ₽, сейчас {s}", "Шығару {m} ₽-ден, қазір {s}", "Minimum payout is {m} ₽, you have {s}"],
 "ref.friends": ["Ваши друзья", "Сіздің достарыңыз", "Your friends"],
-"ref.no_friends": ["Пока никого. Отправьте ссылку — и получайте 25% с каждой их оплаты.", "Әзірге ешкім жоқ. Сілтемені жіберіңіз — олардың әр төлемінен 25% алыңыз.", "Nobody yet. Share your link and get 25% of every payment they make."],
+"ref.no_friends": ["Пока никого. Отправьте ссылку — и получайте +{d} за каждую покупку друга.", "Әзірге ешкім жоқ. Сілтемені жіберіңіз — достың әр сатып алуы үшін +{d} алыңыз.", "No one yet. Send your link and get +{d} for every purchase a friend makes."],
 "ref.joined": ["с {d}", "{d} бастап", "since {d}"],
 "ref.active": ["с подпиской", "жазылыммен", "subscribed"],
 "ref.payouts": ["Выплаты", "Төлемдер", "Payouts"],
 "ref.payout_n": ["Вывод №{n}", "№{n} шығару", "Payout #{n}"],
 "ref.how": ["Как это работает", "Бұл қалай жұмыс істейді", "How it works"],
-"ref.h1": ["Отправьте другу свою ссылку", "Досыңызға сілтемеңізді жіберіңіз", "Send your link to a friend"],
+"ref.h1": ["Делитесь ссылкой в канале, чате или с друзьями", "Сілтемемен арнада, чатта немесе достарыңызбен бөлісіңіз", "Share your link in your channel, chat or with friends"],
 "ref.h2": ["Друг заходит в бота и оформляет подписку", "Досыңыз ботқа кіріп, жазылым рәсімдейді", "Your friend opens the bot and subscribes"],
-"ref.h3": ["Вам — 25% с каждой его оплаты, сразу и навсегда", "Сізге — оның әр төлемінен 25%, бірден және мәңгі", "You get 25% of each payment, instantly and forever"],
+"ref.h3": ["Вам — {p}% с каждой его оплаты, сразу и навсегда", "Сізге — оның әр төлемінен {p}%, бірден және мәңгі", "You get {p}% of each payment, instantly and forever"],
 "ref.h4": ["Выводите от {m} ₽ или оплачивайте ими свою подписку", "{m} ₽-ден шығарыңыз немесе өз жазылымыңызды төлеңіз", "Withdraw from {m} ₽ or pay for your own subscription"],
 "ref.share_text": ["Быстрый VPN, который просто работает 🐻 Неделя за 10 ₽", "Жай ғана жұмыс істейтін жылдам VPN 🐻 Бір апта 10 ₽", "A fast VPN that just works 🐻 One week for 10 ₽"],
 "ps.pending": ["на рассмотрении", "қаралуда", "pending"],
@@ -1543,8 +1631,8 @@ const L = {
 "faq.gift_a": ["Нажмите «Подарить», выберите срок и число устройств, оплатите с баланса — получите ссылку. Отправьте её другу: он нажмёт и заберёт подписку. Пока подарок не активирован, его можно отменить и вернуть деньги на баланс.", "«Сыйлау» басып, мерзім мен құрылғы санын таңдап, баланстан төлеңіз — сілтеме аласыз. Оны досыңызға жіберіңіз: ол басып, жазылымды алады. Іске қосылғанға дейін сыйлықты болдырмай, ақшаны балансқа қайтаруға болады.", "Tap Gift, pick a period and number of devices, pay from your balance — you get a link. Send it to a friend: they tap it and claim the subscription. Until it's activated, you can cancel it and get the money back to your balance."],
 "faq.refund": ["Можно вернуть деньги?", "Ақшаны қайтаруға бола ма?", "Can I get a refund?"],
 "faq.refund_a": ["Да. Если VPN не заработал в первые 3 дня — вернём 100%. Позже — за неиспользованные дни. Остаток баланса возвращаем полностью. Подробно — в «Политике возврата» в разделе «Документы».", "Иә. Алғашқы 3 күнде VPN жұмыс істемесе — 100% қайтарамыз. Кейін — пайдаланылмаған күндер үшін. Баланс қалдығын толық қайтарамыз. Толығырақ — «Құжаттар» бөліміндегі «Қайтару саясатында».", "Yes. If VPN didn't work in the first 3 days, we refund 100%. Later — for unused days. Unused balance is refunded in full. Details are in the Refund Policy under Documents."],
-"faq.payout": ["Как вывести заработок с друзей?", "Достардан түскен табысты қалай шығарамын?", "How do I withdraw my referral earnings?"],
-"faq.payout_a": ["В «Друзья» нажмите «Вывести» и напишите реквизиты — от {w} ₽, выплата вручную обычно за сутки. Или нажмите «На баланс» — и оплатите заработком свою подписку.", "«Достар» бөлімінде «Шығару» басып, деректемелерді жазыңыз — {w} ₽-ден, төлем қолмен әдетте бір тәулікте. Немесе «Балансқа» басып, табыспен өз жазылымыңызды төлеңіз.", "In Friends tap Withdraw and enter your details — from {w} ₽, paid manually usually within a day. Or tap To balance and pay for your own subscription with it."],
+"faq.payout": ["Что я получу за друзей?", "Достар үшін не аламын?", "What do I get for inviting friends?"],
+"faq.payout_a": ["За каждую покупку приглашённого друга — +{d} к вашей подписке. Нет подписки — дни подождут в «Друзьях». Партнёры (по заявке там же) получают {p}% деньгами: вывод от {w} ₽ на СБП, карту или USDT, либо «На баланс».", "Шақырылған достың әр сатып алуы үшін — жазылымыңызға +{d}. Жазылым жоқ болса — күндер «Достар» бөлімінде күтеді. Серіктестер (сол жерде өтінім арқылы) {p}% ақшалай алады: {w} ₽-ден СБП, карта не USDT-ге шығару немесе «Балансқа».", "Every purchase by a friend you invited adds +{d} to your subscription. No subscription — the days wait in Friends. Partners (apply there) get {p}% in money: withdraw from {w} ₽ to SBP, card or USDT, or move it to your balance."],
 
 // ── Документы ──
 "docs.title": ["Документы", "Құжаттар", "Documents"],
@@ -1989,6 +2077,7 @@ const absUrl = u => !u ? "" : /^https?:/.test(u) ? u : CFG.api + u;
 // ═══════════════════════ Данные ═══════════════════════
 let S = {
   id: 0, name: "", admin: false, lang: "", balance: 0, invited: 0, partner: 0, partner_hold: 0, paid_out: 0, ref_total: 0, payout_pending: null, withdraw_min: 150,
+  ref_pct: 25, ref_days: 5, ref_days_got: 0, ref_bank: 0, is_partner: false, pship: {status: ""}, partner_admin: false, partner_apps: 0,
   free_used: false, history: [], ops: [], keys: [], devices: [], gifts: [], wheel: {can: false, next: 0, sub: false, prizes: [0, 1, 2, 3, 7], last: null, won: 0},
   achievements: [], days_total: 0, joined: 0, ref_link: "", bot: CFG.bot, prices: {30: 299, 90: 799, 180: 1599, 360: 2999}, extra_device: 90, max_devices: 10,
   topups: [100, 300, 500, 1000], topup_min: 10, topup_max: 20000, trial: {days: 7, price: 10, devices: 1}, card: false, downloads: {android: null, windows: null},
@@ -2002,7 +2091,9 @@ function subUntil(){ const a = active(); return a.length ? a.reduce((m, d) => d.
 function demoState(){
   const now = Date.now(), iso = d => new Date(now + d * 86400000).toISOString(), ts = d => Math.floor((now + d * 86400000) / 1000);
   return {
-    id: 100500, name: TGU.first_name || "Тимур", admin: Q0.get("demo") === "admin", balance: 1250, invited: 4, partner: 380, partner_hold: 0, paid_out: 600, ref_total: 980,
+    id: 100500, name: TGU.first_name || "Тимур", admin: Q0.get("demo") === "admin", balance: 1250, invited: 4,
+    ...(Q0.get("demo") === "partner" ? {partner: 380, paid_out: 600, ref_total: 980, ref_days_got: 15, is_partner: true, pship: {status: "partner", since: ts(-20)}}
+      : {partner: 0, paid_out: 0, ref_total: 0, ref_days_got: 15, is_partner: false, pship: {status: ""}}), partner_hold: 0, ref_pct: 25, ref_days: 5, ref_bank: 0, partner_admin: Q0.get("demo") === "admin", partner_apps: Q0.get("demo") === "admin" ? 1 : 0,
     free_used: true, days_total: 64, joined: ts(-70), ref_link: "https://t.me/" + CFG.bot + "?start=ref_100500",
     devices: [
       {sid: "d1", key: "keyX7mQ2pLs9", name: "iPhone", free: false, until: "", until_iso: iso(18), start_iso: iso(-12), devices: 3, device: 1, pushed: true, days: 30},
@@ -2021,7 +2112,7 @@ function demoState(){
     wheel: {can: true, next: 0, sub: true, prizes: [0, 1, 2, 3, 7], last: 2, won: 2},
     achievements: [{id: "start", p: 1, t: 1}, {id: "month", p: 30, t: 30}, {id: "quarter", p: 64, t: 90}, {id: "year", p: 64, t: 365}, {id: "friend", p: 1, t: 1}, {id: "friends3", p: 3, t: 3},
       {id: "friends10", p: 4, t: 10}, {id: "gift", p: 1, t: 1}, {id: "lucky", p: 1, t: 1}, {id: "family", p: 2, t: 3}, {id: "loyal", p: 1, t: 1}],
-    downloads: {android: "#", windows: "#"}, card: true, pay_methods: ["sbp", "sberpay", "card"],
+    downloads: {android: "#", windows: "#"}, card: true, pay_methods: ["sbp", "card"],
     support: {online: true, wait: "", unread: 0, waiting: 1, last: null, left: 3, limit: 3, email: SELLER.email}, payouts_waiting: 1,
   };
 }
@@ -2171,6 +2262,7 @@ function renderTop(){
   $("topSub").className = "xs " + (s ? (left(s.until_iso).days <= 3 ? "bad" : "ok") : "mut");
   const n = S.admin ? (Number(S.payouts_waiting) || 0) : 0;
   $("meBdg").hidden = !n; $("meBdg").textContent = n;
+  $("frDot").classList.toggle("on", Number(S.ref_bank) > 0 || (S.partner_admin && Number(S.partner_apps) > 0));
 }
 const back_ = () => '<button class="back" data-a="back">' + icon("back") + '<span>' + esc(t("a.back")) + '</span></button>';
 const hrow = (title, extra) => '<div class="hrow"><h1>' + esc(title) + '</h1>' + (extra === undefined ? back_() : extra) + '</div>';
@@ -2221,7 +2313,7 @@ function renderHome(){
     '<button data-go="home/wheel"><span class="qi gold">' + icon("wheel") + '</span><b>' + esc(t("qa.wheel")) + '</b><span>' + esc(w.can ? t("qa.wheel_can") : w.sub ? t("qa.wheel_wait", {t: countdown(w.next)}) : t("qa.wheel_s")) + '</span>' +
       (w.can ? '<span class="bdg">1</span>' : '') + '</button>' +
     '<button data-a="giftBuy"><span class="qi pink">' + icon("gift") + '</span><b>' + esc(t("qa.gift")) + '</b><span>' + esc(t("qa.gift_s")) + '</span></button>' +
-    '<button data-go="friends/main"><span class="qi green">' + icon("users") + '</span><b>' + esc(t("qa.invite")) + '</b><span>' + esc(t("qa.invite_s")) + '</span></button></div>';
+    '<button data-go="friends/main"><span class="qi green">' + icon("users") + '</span><b>' + esc(t("qa.invite")) + '</b><span>' + esc(S.is_partner ? t("qa.invite_sp", {p: S.ref_pct || 25}) : t("qa.invite_s", {d: days(S.ref_days || 5)})) + '</span></button></div>';
   if ((HS === "missed" || HS === "unknown") && tgv("8.0") && PREF.hs !== "hide" && MOBILE)
     h += '<div class="card flat"><div class="rowl"><span class="ti sm">' + icon("addhome") + '</span><div class="grow col"><b>' + esc(t("hs.title")) + '</b><span class="mut sm">' + esc(t("hs.sub")) + '</span></div></div>' +
          '<div class="grid mt"><button class="btn s" data-a="addHome">' + esc(t("a.add")) + '</button><button class="btn o s" data-a="hideHome">' + esc(t("a.later")) + '</button></div></div>';
@@ -2585,6 +2677,7 @@ const OPK = {
   gift_buy: ["op.gift_buy", "gift"], gift_get: ["op.gift_get", "gift"], gift_refund: ["op.gift_refund", "refund"], promo: ["op.promo", "tag"], wheel: ["op.wheel", "wheel"],
   bonus: ["op.bonus", "star"], refund: ["op.refund", "refund"], admin: ["op.admin", "wallet"], ref: ["op.ref", "users"], payout_req: ["op.payout_req", "send"],
   payout: ["op.payout", "check"], payout_back: ["op.payout_back", "refund"], to_balance: ["op.to_balance", "wallet"], from_partner: ["op.from_partner", "users"],
+  ref_days: ["op.ref_days", "users"], ref_claim: ["op.ref_claim", "gift"],
 };
 function opTitle(o){
   const k = OPK[o.kind]; if (!k) return o.title || o.kind;
@@ -2593,7 +2686,8 @@ function opTitle(o){
 function opSub(o){
   const parts = [fmtTime(o.ts)];
   if (o.kind === "buy" || o.kind === "renew" || o.kind === "gift_buy") parts.push(devsTxt(o.devs || 1));
-  if (o.days && ["promo", "wheel", "bonus", "gift_get"].includes(o.kind)) parts.push("+" + days(o.days));
+  if (o.days && ["promo", "wheel", "bonus", "gift_get", "ref_days", "ref_claim"].includes(o.kind)) parts.push("+" + days(o.days));
+  if (o.kind === "ref_days" && o.bank) parts.push(t("op.bank"));
   if (o.pct) parts.push(t("op.discount", {p: o.pct}));
   return parts.join(" · ");
 }
@@ -2645,7 +2739,7 @@ const PAYM = {
   sberpay: {ic: "phone", cls: "sber", t: "m.sberpay", s: "pay.sber_s"},
   card: {ic: "card", cls: "", t: "m.card", s: "pay.card_s"}
 };
-const payList = () => (Array.isArray(S.pay_methods) && S.pay_methods.length ? S.pay_methods : ["sbp", "sberpay", "card"]).filter(m => PAYM[m]);
+const payList = () => (Array.isArray(S.pay_methods) && S.pay_methods.length ? S.pay_methods : ["sbp", "card"]).filter(m => PAYM[m]);
 const payMethod = () => { const l = payList(); return l.includes(PREF.pm) ? PREF.pm : l[0]; };
 const payAmount = () => Math.floor(Number($("amount").value) || 0);
 const payOk = a => a >= S.topup_min && a <= S.topup_max;
@@ -2696,10 +2790,19 @@ $("amount").addEventListener("input", () => {
 $("amount").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
 
 // ═══════════════════════ Друзья и заработок ═══════════════════════
+let PAPPS = null;  // заявки в партнёры — для тех, кто их принимает
 async function loadPartner(){
-  if (!LIVE) { PARTNER = {friends: [{name: "А•••", joined: Date.now() / 1000 - 86400 * 20, earned: 549, active: true}, {name: "Д•••", joined: Date.now() / 1000 - 86400 * 41, earned: 431, active: false}, {name: "М•••", joined: Date.now() / 1000 - 86400 * 3, earned: 0, active: true}],
-      count: 4, payouts: [{id: 3, amount: 600, ts: Date.now() / 1000 - 86400 * 12, status: "paid"}]}; return renderFriends(); }
-  try { PARTNER = await api("/api/partner"); renderFriends(); } catch(e){}
+  if (!LIVE) {
+    const d = n => Date.now() / 1000 - 86400 * n, P = S.is_partner;
+    PARTNER = {friends: [{name: "А•••", joined: d(20), earned: P ? 549 : 0, days: P ? 0 : 10, active: true}, {name: "Д•••", joined: d(41), earned: P ? 431 : 0, days: P ? 0 : 5, active: false},
+      {name: "М•••", joined: d(3), earned: 0, days: 0, active: true}], count: 3, payouts: P ? [{id: 3, amount: 600, ts: d(12), status: "paid"}] : []};
+    if (S.partner_admin) PAPPS = {pending: [{id: 700100, name: "Айдар", username: "aidar_tech", invited: 12, bought: 5, text: "Telegram-канал про технологии @aidar_tech, 4 200 подписчиков", ts: d(0.2)}],
+      partners: [{id: 700200, name: "Мадина", username: "madina", invited: 31, earned: 2140, since: d(15)}], count: 1, owner: S.admin};
+    return renderFriends();
+  }
+  try { PARTNER = await api("/api/partner"); } catch(e){}
+  if (S.partner_admin) try { PAPPS = await api("/api/partner/apps"); S.partner_apps = PAPPS.pending.length; renderTop(); } catch(e){}
+  if (curTab === "friends") renderFriends();
 }
 // ── Вывод партнёрских денег: СБП, карта или USDT, реквизиты запоминаются ──
 let WD = {method: "sbp"};
@@ -2746,25 +2849,76 @@ function renderWd(){
   document.querySelectorAll("#wdBody input").forEach(i => i.addEventListener("input", () => i.classList.remove("bad")));
 }
 function refLink(){ return S.ref_link || ("https://t.me/" + CFG.bot + "?start=ref_" + (S.id || TGU.id || "")); }
+const refShareHtml = () => '<div class="link">' + esc(refLink()) + '</div><div class="grid"><button class="btn" data-a="refShare">' + icon("send") + esc(t("a.share")) + '</button>' +
+  '<button class="btn o" data-a="copyText" data-x="' + esc(refLink()) + '">' + icon("copy") + esc(t("a.copy")) + '</button></div>';
+function earningsHtml(){
+  return '<div class="card"><div class="row"><div class="col"><span class="mut sm">' + esc(t("ref.avail")) + '</span><b style="font-size:24px">' + money(S.partner) + '</b></div>' +
+    (S.partner_hold ? '<span class="chip warn">' + icon("clock") + esc(t("ref.hold", {s: money(S.partner_hold)})) + '</span>' : '') + '</div>' +
+    '<div class="grid mt"><button class="btn" data-a="withdraw"' + (S.payout_pending ? " disabled" : "") + '>' + icon("card") + esc(t("ref.withdraw")) + '</button><button class="btn o" data-a="toBalance"' + (S.partner > 0 ? "" : " disabled") + '>' + icon("wallet") + esc(t("ref.to_bal")) + '</button></div>' +
+    '<div class="note mt">' + esc(S.payout_pending ? t("ref.pending", {n: S.payout_pending.id, s: money(S.payout_pending.amount)}) : t("ref.rules", {m: S.withdraw_min})) + '</div></div>';
+}
+function partnerPromoHtml(){
+  const ps = S.pship || {}, pct = S.ref_pct || 25;
+  const foot = ps.status === "wait"
+    ? '<div class="pp-st"><span class="spin"></span><div class="col"><b>' + esc(t("pp.wait")) + '</b><span class="mut sm">' + esc(t("pp.wait_s", {d: fmtShort(ps.ts)})) + '</span></div></div>'
+    : ps.status === "no"
+    ? '<div class="pp-st"><span class="ti sm gray">' + icon("info") + '</span><div class="col"><b>' + esc(t("pp.no")) + '</b><span class="mut sm">' + esc(t("pp.no_s", {d: fmtShort(ps.retry), x: days(S.ref_days || 5)})) + '</span></div></div>'
+    : '<button class="btn g mt2" data-a="paApply">' + icon("crown") + esc(t("pp.apply")) + '</button>';
+  return '<div class="card ppc"><span class="chip gold">' + icon("crown") + esc(t("pp.chip")) + '</span>' +
+    '<div class="pp-title">' + esc(t("pp.title", {p: pct})) + '</div><div class="mut sm">' + esc(t("pp.sub")) + '</div>' +
+    '<ul class="pp-list"><li>' + icon("card") + '<span>' + esc(t("pp.b1", {m: S.withdraw_min})) + '</span></li><li>' + icon("megaphone") + '<span>' + esc(t("pp.b2")) + '</span></li><li>' + icon("clock") + '<span>' + esc(t("pp.b3")) + '</span></li></ul>' + foot + '</div>';
+}
+function approverHtml(){
+  if (!S.partner_admin) return "";
+  const A = PAPPS, n = A ? A.pending.length : 0;
+  let h = '<div class="card pa-adm"><div class="rowl"><span class="ti sm gold">' + icon("crown") + '</span><b class="grow">' + esc(t("pa.adm_t")) + '</b>' + (n ? '<span class="bdg">' + n + '</span>' : '') + '</div>';
+  if (!A) h += '<div class="li skel" style="height:54px;margin-top:12px;border-radius:14px"></div>';
+  else if (!n) h += '<div class="mut sm" style="margin-top:10px">' + esc(t("pa.adm_none")) + '</div>';
+  else h += A.pending.map(x => '<div class="pa-item"><div class="rowl"><span class="av">' + esc((x.name || "?")[0]) + '</span><div class="grow col"><b>' + esc(x.name || "—") +
+    (x.username ? ' <span class="mut sm">@' + esc(x.username) + '</span>' : '') + '</b><span class="mut sm">' + esc(t("pa.adm_stats", {i: x.invited, b: x.bought})) + (x.ts ? ' · ' + esc(fmtShort(x.ts)) : '') + '</span></div></div>' +
+    '<div class="pa-text">' + esc(x.text || "—") + '</div><div class="grid"><button class="btn ok s" data-a="paDecide" data-x="ok" data-u="' + x.id + '">' + icon("check") + esc(t("pa.ok")) + '</button>' +
+    '<button class="btn o s" data-a="paDecide" data-x="no" data-u="' + x.id + '">' + icon("x") + esc(t("pa.no")) + '</button></div></div>').join("");
+  if (A && A.partners && A.partners.length) h += '<details class="pa-list"><summary>' + icon("users") + '<span>' + esc(t("pa.partners")) + '</span><span class="chip">' + A.count + '</span>' + icon("down") + '</summary>' +
+    A.partners.map(x => '<div class="pa-p"><span class="av">' + esc((x.name || "?")[0]) + '</span><div class="grow col"><b>' + esc(x.name || "—") + (x.username ? ' <span class="mut sm">@' + esc(x.username) + '</span>' : '') + '</b>' +
+      '<span class="mut sm">' + esc(t("pa.p_stats", {d: fmtShort(x.since), i: x.invited, s: money(x.earned)})) + '</span></div>' +
+      (A.owner ? '<button class="linkbtn" data-a="paOff" data-u="' + x.id + '" data-n="' + esc(x.name || "") + '">' + esc(t("pa.off")) + '</button>' : '') + '</div>').join("") + '</details>';
+  return h + '</div>';
+}
+function friendsHtml(P, partner){
+  const F = P ? P.friends : null, D = S.ref_days || 5;
+  let h = '<h2>' + esc(t("ref.friends")) + (P ? ' <span class="chip">' + (P.count || 0) + '</span>' : '') + '</h2>';
+  if (!F) return h + '<div class="lst"><div class="li skel" style="height:62px"></div><div class="li skel" style="height:62px"></div></div>';
+  if (!F.length) return h + '<div class="card c"><div class="empty"><div class="ic">' + icon("users") + '</div>' + esc(t(partner ? "ref.no_friends_p" : "ref.no_friends", {d: days(D), p: S.ref_pct || 25})) + '</div></div>';
+  return h + '<div class="lst">' + F.map(f => {
+    const right = f.earned ? '<span class="amt ok">+' + money(f.earned) + '</span>' : f.days ? '<span class="amt ok">+' + f.days + ' ' + esc(t("u.days_short", {n: f.days})) + '</span>' : '<span class="amt mut">—</span>';
+    return '<div class="li"><span class="av">' + esc(f.name[0]) + '<span class="dot ' + (f.active ? "on" : "") + '"></span></span><span class="tt"><b>' + esc(f.name) + '</b><span class="mut sm">' +
+      esc(f.joined ? t("ref.joined", {d: fmtShort(f.joined)}) : "") + (f.active ? " · " + esc(t("ref.active")) : "") + '</span></span>' + right + '</div>'; }).join("") + '</div>';
+}
 function renderFriends(){
-  const P = PARTNER;
-  let h = '<h1>' + esc(t("ref.title")) + '</h1>';
-  h += '<div class="card ref-hero glow"><div class="pct">' + (S.ref_pct || 25) + '%</div><div class="mut" style="margin:6px 0 4px">' + esc(t("ref.hero")) + '</div>' +
-       '<div class="stat3"><div><b>' + num(S.invited) + '</b><span>' + esc(t("ref.invited")) + '</span></div><div><b>' + money(S.ref_total) + '</b><span>' + esc(t("ref.earned")) + '</span></div><div><b class="ok">' + money(S.partner) + '</b><span>' + esc(t("ref.avail")) + '</span></div></div>' +
-       '<div class="link">' + esc(refLink()) + '</div><div class="grid"><button class="btn" data-a="refShare">' + icon("send") + esc(t("a.share")) + '</button><button class="btn o" data-a="copyText" data-x="' + esc(refLink()) + '">' + icon("copy") + esc(t("a.copy")) + '</button></div></div>';
-  h += '<div class="card"><div class="row"><div class="col"><span class="mut sm">' + esc(t("ref.avail")) + '</span><b style="font-size:24px">' + money(S.partner) + '</b></div>' +
-       (S.partner_hold ? '<span class="chip warn">' + icon("clock") + esc(t("ref.hold", {s: money(S.partner_hold)})) + '</span>' : '') + '</div>' +
-       '<div class="grid mt"><button class="btn" data-a="withdraw"' + (S.payout_pending ? " disabled" : "") + '>' + icon("card") + esc(t("ref.withdraw")) + '</button><button class="btn o" data-a="toBalance"' + (S.partner > 0 ? "" : " disabled") + '>' + icon("wallet") + esc(t("ref.to_bal")) + '</button></div>' +
-       '<div class="note mt">' + esc(S.payout_pending ? t("ref.pending", {n: S.payout_pending.id, s: money(S.payout_pending.amount)}) : t("ref.rules", {m: S.withdraw_min})) + '</div></div>';
-  const F = P ? P.friends : null;
-  h += '<h2>' + esc(t("ref.friends")) + (P ? ' <span class="chip">' + (P.count || 0) + '</span>' : '') + '</h2>';
-  if (!F) h += '<div class="lst"><div class="li skel" style="height:62px"></div><div class="li skel" style="height:62px"></div></div>';
-  else if (!F.length) h += '<div class="card c"><div class="empty"><div class="ic">' + icon("users") + '</div>' + esc(t("ref.no_friends")) + '</div></div>';
-  else h += '<div class="lst">' + F.map(f => '<div class="li"><span class="av">' + esc(f.name[0]) + '<span class="dot ' + (f.active ? "on" : "") + '"></span></span><span class="tt"><b>' + esc(f.name) + '</b><span class="mut sm">' +
-       esc(f.joined ? t("ref.joined", {d: fmtShort(f.joined)}) : "") + (f.active ? " · " + esc(t("ref.active")) : "") + '</span></span><span class="amt ' + (f.earned ? "ok" : "mut") + '">+' + money(f.earned) + '</span></div>').join("") + '</div>';
+  const P = PARTNER, partner = !!S.is_partner, ps = S.pship || {}, D = S.ref_days || 5, pct = S.ref_pct || 25;
+  let h = '<h1>' + esc(t(partner ? "ref.title_p" : "ref.title")) + '</h1>' + approverHtml();
+  if (partner) {
+    h += '<div class="card ref-hero rh-p glow"><div class="rh-badge"><span class="chip gold">' + icon("crown") + esc(t("ref.badge_p")) + '</span>' +
+      (ps.since ? '<span class="mut sm">' + esc(t("ref.joined", {d: fmtShort(ps.since)})) + '</span>' : '') + '</div>' +
+      '<div class="pct">' + pct + '%</div><div class="mut" style="margin:6px 0 4px">' + esc(t("ref.hero")) + '</div>' +
+      '<div class="stat3"><div><b>' + num(S.invited) + '</b><span>' + esc(t("ref.invited")) + '</span></div><div><b>' + money(S.ref_total) + '</b><span>' + esc(t("ref.earned")) + '</span></div><div><b class="ok">' + money(S.partner) + '</b><span>' + esc(t("ref.avail")) + '</span></div></div>' +
+      refShareHtml() + '</div>' + earningsHtml();
+  } else {
+    const bought = P && P.friends ? P.friends.filter(f => f.days > 0 || f.earned > 0).length : null;
+    h += '<div class="card ref-hero rh-d glow"><div class="rh-badge"><span class="chip acc">' + icon("gift") + esc(t("ref.badge")) + '</span></div>' +
+      '<div class="refbig"><b>+' + D + '</b><span>' + esc(t("u.days", {n: D})) + '</span></div><div class="mut" style="margin:0 0 4px">' + esc(t("ref.hero_d")) + '</div>' +
+      '<div class="stat3"><div><b>' + num(S.invited) + '</b><span>' + esc(t("ref.invited")) + '</span></div><div><b>' + (bought == null ? "…" : num(bought)) + '</b><span>' + esc(t("ref.bought_n")) + '</span></div>' +
+      '<div><b class="ok">+' + num(S.ref_days_got || 0) + '</b><span>' + esc(t("ref.got_days")) + '</span></div></div>' + refShareHtml() + '</div>';
+    if (S.ref_bank > 0) h += '<div class="card bankc"><div class="rowl"><span class="ti gold">' + icon("gift") + '</span><div class="grow col"><b>' + esc(t("ref.bank_t", {d: days(S.ref_bank)})) + '</b>' +
+      '<span class="mut sm">' + esc(t("ref.bank_s")) + '</span></div></div><button class="btn g mt" data-a="refClaim">' + icon("sparkle") + esc(t("ref.claim", {d: days(S.ref_bank)})) + '</button></div>';
+    h += partnerPromoHtml();
+    if (S.partner > 0 || S.partner_hold > 0 || S.payout_pending) h += earningsHtml();  // заработок, накопленный раньше, остаётся доступен
+  }
+  h += friendsHtml(P, partner);
   if (P && P.payouts && P.payouts.length) h += '<h2>' + esc(t("ref.payouts")) + '</h2><div class="lst">' + P.payouts.map(p => '<div class="li"><span class="ti sm gray">' + icon(p.status === "paid" ? "check" : p.status === "rejected" ? "x" : "clock") + '</span><span class="tt"><b>' +
        esc(t("ref.payout_n", {n: p.id})) + '</b><span class="mut sm">' + esc(fmtShort(p.ts)) + ' · ' + esc(t("ps." + p.status)) + '</span></span><span class="amt">' + money(p.amount) + '</span></div>').join("") + '</div>';
-  h += '<h2>' + esc(t("ref.how")) + '</h2><div class="card"><ol class="steps"><li>' + esc(t("ref.h1")) + '</li><li>' + esc(t("ref.h2")) + '</li><li>' + esc(t("ref.h3")) + '</li><li>' + esc(t("ref.h4", {m: S.withdraw_min})) + '</li></ol></div>';
+  const steps = partner ? [t("ref.h1"), t("ref.h2"), t("ref.h3", {p: pct}), t("ref.h4", {m: S.withdraw_min})] : [t("ref.h1"), t("ref.d2"), t("ref.d3", {d: days(D)}), t("ref.d4")];
+  h += '<h2>' + esc(t("ref.how")) + '</h2><div class="card"><ol class="steps">' + steps.map(x => '<li>' + esc(x) + '</li>').join("") + '</ol></div>';
   $("refBody").innerHTML = h;
 }
 
@@ -2779,7 +2933,7 @@ function renderHelp(){
        '<button class="btn mt" data-a="supOpen">' + icon("chat") + esc(s.last ? t("sup.open") : t("sup.write")) + '</button>' +
        '<div class="mut sm c" style="margin-top:10px">' + esc(adm ? t("sup.admin_nolimit") : (s.left ?? 3) > 0 ? t("sup.left", {n: s.left ?? 3, m: s.limit || 3}) : t("sup.limit")) + '</div></div>';
   if (adm) h += '<button class="tile" data-go="help/sup"><span class="ti gold">' + icon("shield") + '</span><span class="tt"><b>' + esc(t("adm.support")) + '</b><span class="mut sm">' + esc(s.waiting ? t("adm.waiting", {n: s.waiting}) : t("adm.all_answered")) + '</span></span>' + (s.waiting ? '<span class="bdg">' + s.waiting + '</span>' : '') + icon("chev") + '</button>';
-  h += '<h2>' + esc(t("help.faq")) + '</h2><div class="faq">' + FAQ.map(k => '<details><summary>' + esc(t("faq." + k)) + icon("down") + '</summary><p>' + esc(t("faq." + k + "_a", {e: S.extra_device, m: S.max_devices, w: S.withdraw_min})) + '</p></details>').join("") + '</div>';
+  h += '<h2>' + esc(t("help.faq")) + '</h2><div class="faq">' + FAQ.map(k => '<details><summary>' + esc(t("faq." + k)) + icon("down") + '</summary><p>' + esc(t("faq." + k + "_a", {e: S.extra_device, m: S.max_devices, w: S.withdraw_min, d: days(S.ref_days || 5), p: S.ref_pct || 25})) + '</p></details>').join("") + '</div>';
   h += '<button class="tile plain" data-a="mail"><span class="ti green">' + icon("mail") + '</span><span class="tt"><b>' + esc(t("help.mail")) + '</b><span class="mut sm">' + esc((S.support && S.support.email) || SELLER.email) + '</span></span>' + icon("copy", "ch") + '</button>' +
        '<button class="tile plain" data-go="help/docs"><span class="ti blue">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b><span class="mut sm">' + esc(t("docs.sub")) + '</span></span>' + icon("chev") + '</button>' +
        '<button class="tile plain" data-go="home/connect"><span class="ti">' + icon("bolt") + '</span><span class="tt"><b>' + esc(t("conn.title")) + '</b><span class="mut sm">' + esc(t("help.connect_s")) + '</span></span>' + icon("chev") + '</button>';
@@ -2821,7 +2975,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 12.12 01:06 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 12.12 04:33 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
@@ -2913,10 +3067,11 @@ function renderPromos(){
 let AU = null;
 function renderUser(){
   const u = AU; if (!u) return;
-  $("auRes").innerHTML = '<div class="card"><div class="rowl"><span class="av">' + esc((u.name || "?")[0]) + '</span><div class="grow col"><b>' + esc(u.name || "—") + (u.username ? ' <span class="mut sm">@' + esc(u.username) + '</span>' : '') + '</b><span class="mut sm">ID ' + u.id +
+  $("auRes").innerHTML = '<div class="card"><div class="rowl"><span class="av">' + esc((u.name || "?")[0]) + '</span><div class="grow col"><b>' + esc(u.name || "—") + (u.username ? ' <span class="mut sm">@' + esc(u.username) + '</span>' : '') + (u.is_partner ? ' <span class="chip gold">' + icon("crown") + esc(t("au.partner")) + '</span>' : '') + '</b><span class="mut sm">ID ' + u.id +
     (u.joined ? ' · ' + esc(t("prof.since", {d: fmtShort(u.joined)})) : '') + (u.lang ? ' · ' + esc(u.lang.toUpperCase()) : '') + '</span></div></div>' +
     '<div class="kv"><div><span>' + esc(t("wal.balance")) + '</span><b>' + money(u.balance) + '</b></div><div><span>' + esc(t("ref.avail")) + '</span><b>' + money(u.partner) + '</b></div><div><span>' + esc(t("ref.invited")) + '</span><b>' + u.invited + '</b></div></div>' +
-    '<div class="grid mt"><button class="btn s" data-a="auCredit">' + icon("wallet") + esc(t("au.credit")) + '</button><button class="btn o s" data-a="auDays">' + icon("gift") + esc(t("au.days")) + '</button></div></div>' +
+    '<div class="grid mt"><button class="btn s" data-a="auCredit">' + icon("wallet") + esc(t("au.credit")) + '</button><button class="btn o s" data-a="auDays">' + icon("gift") + esc(t("au.days")) + '</button></div>' +
+    '<button class="btn ' + (u.is_partner ? "d" : "o") + ' s mt" style="width:100%" data-a="auPartner">' + icon("crown") + esc(t(u.is_partner ? "au.unmake_p" : "au.make_p")) + '</button></div>' +
     '<h2>' + esc(t("dev.title")) + '</h2>' + (u.devices.length ? '<div class="lst">' + u.devices.map(d => '<div class="li"><span class="ti sm gray">' + icon(d.free ? "plus" : "key") + '</span><span class="tt"><b class="mono">' + esc(d.free ? t("dev.free") : d.key) + '</b><span class="mut sm">' + esc(d.name || "") + ' ' + esc(t("dev.until", {d: d.until})) + (d.pushed || d.free ? '' : ' · ' + esc(t("dev.pending"))) + '</span></span></div>').join("") + '</div>' : '<div class="card c mut">' + esc(t("dev.none")) + '</div>') +
     '<h2>' + esc(t("wal.history")) + '</h2>' + (u.ops.length ? '<div class="lst">' + u.ops.map(o => '<div class="li"><span class="tt"><b>' + esc(opTitle(o)) + '</b><span class="mut sm">' + esc(fmtShort(o.ts) + " " + fmtTime(o.ts)) + '</span></span>' + amountHtml(o) + '</div>').join("") + '</div>' : '<div class="card c mut">' + esc(t("wal.empty")) + '</div>');
 }
@@ -3006,6 +3161,44 @@ const ACT = {
     closeSheet(); await refresh(true); loadPartner(); H.ok(); confetti(); toast(t("t.wd_sent", {s: money(r.amount)}));
   }),
   refShare: () => share(refLink(), t("ref.share_text")),
+  refClaim: btn => run(btn, async () => {
+    if (!LIVE) return toast(t("t.demo"));
+    const r = await api("/api/ref/claim", {});
+    await refresh(true); H.ok(); confetti();
+    toast(r.status === "sent" ? t("t.claimed_new", {d: days(r.days)}) : t("t.claimed", {d: days(r.days)}));
+  }),
+  paApply: () => {
+    sheet('<h2>' + esc(t("pa.title")) + '</h2><div class="mut">' + esc(t("pa.sub")) + '</div>' +
+      '<textarea id="paIn" class="mt2" rows="4" maxlength="500" placeholder="' + esc(t("pa.ph")) + '"></textarea>' +
+      '<button class="btn g mt2" data-a="paSend">' + icon("send") + esc(t("pa.send")) + '</button><div class="note mt">' + esc(t("pa.note", {p: S.ref_pct || 25})) + '</div>');
+    setTimeout(() => { const el = $("paIn"); if (el) el.focus(); }, 350);
+  },
+  paSend: btn => run(btn, async () => {
+    const el = $("paIn"), text = (el.value || "").trim();
+    if (text.length < 5) { H.warn(); el.classList.add("bad"); el.focus(); return toast(t("pa.sub"), true); }
+    if (!LIVE) { closeSheet(); return toast(t("t.demo")); }
+    const r = await api("/api/partner/apply", {text});
+    S.pship = r.pship; closeSheet(); H.ok(); toast(t("t.pa_sent")); renderFriends();
+  }),
+  paDecide: btn => run(btn, async () => {
+    const ok = btn.dataset.x === "ok";
+    if (!LIVE) return toast(t("t.demo"));
+    PAPPS = await api("/api/partner/decide", {uid: +btn.dataset.u, action: btn.dataset.x});
+    S.partner_apps = PAPPS.pending.length; renderTop(); renderFriends(); H.ok(); toast(t(ok ? "t.pa_ok" : "t.pa_no"));
+  }),
+  paOff: el => sheet('<h2>' + esc(t("pa.off_t", {n: el.dataset.n || ("ID " + el.dataset.u)})) + '</h2><div class="mut">' + esc(t("pa.off_s")) + '</div>' +
+    '<button class="btn d mt2" data-a="paOffGo" data-u="' + esc(el.dataset.u) + '">' + icon("x") + esc(t("pa.off")) + '</button>'),
+  paOffGo: btn => run(btn, async () => {
+    if (!LIVE) { closeSheet(); return toast(t("t.demo")); }
+    PAPPS = await api("/api/partner/decide", {uid: +btn.dataset.u, action: "off"});
+    closeSheet(); renderFriends(); toast(t("t.pa_off"));
+  }),
+  auPartner: btn => run(btn, async () => {
+    const on = !AU.is_partner;
+    if (LIVE) { await api("/api/partner/decide", {uid: AU.id, action: on ? "ok" : "off"}); AU = await api("/api/admin/user?q=" + AU.id); }
+    else AU.is_partner = on;
+    renderUser(); H.ok(); toast(t(on ? "t.pa_ok" : "t.pa_off"));
+  }),
   giftShare: el => share(el.dataset.l || ((S.gifts || []).find(g => g.code === el.dataset.x) || {}).link || ("https://t.me/" + CFG.bot + "?start=gift_" + el.dataset.x), t("gift.share_text")),
   giftMenu: el => {
     const g = (S.gifts || []).find(x => x.code === el.dataset.x); if (!g) return;
@@ -3325,7 +3518,8 @@ function renderDoc(kind, el, inApp, lang){
   if (!inApp) document.title = title(kind) + " — MAGGA VPN";
   const P = S.prices, M = lang === "en" ? {30: "1 month", 90: "3 months", 180: "6 months", 360: "12 months"} : {30: "1 месяц", 90: "3 месяца", 180: "6 месяцев", 360: "12 месяцев"};
   const vals = { name: SELLER.name || (lang === "en" ? "the MAGGA VPN service" : "сервис MAGGA VPN"), name_g: SELLER.name || "сервиса MAGGA VPN", bot: CFG.bot, date: SELLER.date[lang], extra: S.extra_device, maxdev: S.max_devices,
-                 trialdays: lang === "en" ? S.trial.days + (S.trial.days === 1 ? " day" : " days") : ruDays(S.trial.days), trialprice: S.trial.price, wmin: S.withdraw_min, web: CFG.web };
+                 trialdays: lang === "en" ? S.trial.days + (S.trial.days === 1 ? " day" : " days") : ruDays(S.trial.days), trialprice: S.trial.price, wmin: S.withdraw_min,
+                 refdays: lang === "en" ? (S.ref_days || 5) + " days" : ruDays(S.ref_days || 5), refpct: S.ref_pct || 25, web: CFG.web };
   el.querySelectorAll("[data-s]").forEach(n => { if (vals[n.dataset.s] !== undefined) n.textContent = vals[n.dataset.s]; });
   el.querySelectorAll("[data-s-mail]").forEach(n => { n.textContent = SELLER.email; n.href = "mailto:" + SELLER.email; });
   el.querySelectorAll("[data-prices]").forEach(tb => { tb.innerHTML = Object.keys(P).map(d => "<tr><td>" + (M[d] || d) + "</td><td>" + Number(P[d]).toLocaleString("ru-RU") + " ₽</td></tr>").join(""); });
@@ -3382,6 +3576,7 @@ if (DOC) {
     else if (OPEN === "profile") show("plans", "list");
     else if (OPEN === "gift" && Q0.get("code")) openGift(Q0.get("code"));
     else if (OPEN === "wheel") show("home", "wheel");
+    else if (OPEN === "friends") show("friends", "main");
     else if (["offer", "refund", "privacy", "delete"].includes(OPEN)) { renderDoc(OPEN, $("docIn"), true); show("help", "doc"); }
     else if (OPEN === "admin_payouts" && S.admin) show("admin", "payouts");
     else if (OPEN === "admin") { const u = Q0.get("uid"); if (!S.admin) show("help"); else if (u) openThread(u); else show("help", "sup"); }
