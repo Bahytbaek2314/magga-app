@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="11.12 23:44">
+<meta name="magga-build" content="12.12 01:06">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -445,6 +445,46 @@ details.qrmore summary::-webkit-details-marker{display:none}
 details.qrmore summary svg:last-child{margin-left:auto;color:var(--mut);transition:transform .25s}
 details.qrmore[open] summary svg:last-child{transform:rotate(180deg)}
 details.qrmore[open]{padding-bottom:14px}
+
+/* ── Пополнение: крупная сумма, быстрые суммы, способ оплаты и одна кнопка ── */
+.payhero{text-align:center;padding:18px 16px 16px;overflow:hidden}
+.payhero::before{content:"";position:absolute;left:50%;top:-70px;width:260px;height:160px;margin-left:-130px;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--rgb),.35),transparent);pointer-events:none}
+.amtbig{position:relative;display:flex;align-items:baseline;justify-content:center;gap:6px;margin:8px 0 2px;cursor:text;min-height:64px}
+.amtbig input{width:1.3ch;max-width:100%;border:0;background:transparent;padding:0;margin:0;text-align:right;color:var(--fg);font:inherit;font-size:54px;font-weight:800;letter-spacing:-1.5px;line-height:1.15;font-variant-numeric:tabular-nums;caret-color:var(--acc2);-moz-appearance:textfield;outline:none}
+.amtbig input::placeholder{color:rgba(255,255,255,.22)}
+.amtbig input::-webkit-inner-spin-button,.amtbig input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.amtbig span{font-size:34px;font-weight:800;color:var(--mut)}
+.payhint{position:relative;font-size:13px;color:var(--mut);min-height:18px}
+.payhint .bad{color:var(--bad)}.payhint .warn{color:var(--warn)}
+.presets{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.presets button{border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:13px;padding:10px 4px;font-weight:700;font-size:14px;white-space:nowrap;transition:transform .12s,border-color .15s,background .15s}
+.presets button:active{transform:scale(.95)}
+.presets button.on{border-color:rgba(var(--rgb),.75);background:var(--pill);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(var(--rgb),.35)}
+.pms{display:flex;flex-direction:column;gap:8px}
+.pm{display:flex;gap:12px;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;text-align:left;color:var(--fg);transition:transform .12s,border-color .2s,background .2s,box-shadow .2s}
+.pm:active{transform:scale(.985)}
+.pm b{font-size:15.5px}
+.pm.on{border-color:rgba(var(--rgb),.7);background:linear-gradient(135deg,rgba(var(--rgb),.14),rgba(var(--rgb),.04));box-shadow:0 6px 22px rgba(var(--rgb),.16)}
+.pm .rad{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:border-color .2s}
+.pm.on .rad{border-color:var(--acc2)}
+.pm.on .rad::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc2);box-shadow:0 0 10px rgba(var(--rgb2),.8)}
+.mic.sber{background:linear-gradient(150deg,#21a038,#0f7a2c)}
+.paygo{margin-top:16px;font-size:16.5px;padding:16px}
+.paygo.dim{opacity:.55;box-shadow:none}
+.paytrust{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin-top:12px;font-size:12px;color:var(--mut)}
+.paytrust span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.paytrust svg{width:13px;height:13px;color:var(--ok)}
+.paywait{border-color:rgba(var(--rgb),.5);background:linear-gradient(135deg,rgba(var(--rgb),.16),var(--card))}
+.paywait .row{display:flex;align-items:center;gap:12px}
+.paywait .x{width:32px;height:32px;flex:none;border:0;border-radius:10px;background:var(--soft);color:var(--mut);display:grid;place-items:center}
+.paywait .x svg{width:16px;height:16px}
+.spin{width:22px;height:22px;flex:none;border-radius:50%;border:2.5px solid rgba(var(--rgb2),.9);border-right-color:transparent;animation:sp .8s linear infinite}
+.paidok{text-align:center;padding:6px 0 0}
+.paidok h2{margin:14px 0 4px}
+.okc{width:74px;height:74px;margin:0 auto;border-radius:50%;display:grid;place-items:center;color:#04210f;background:linear-gradient(150deg,#4fe39a,#2bc47a);box-shadow:0 0 0 8px rgba(61,220,132,.12),0 10px 30px rgba(61,220,132,.35);animation:okpop .45s cubic-bezier(.2,1.4,.4,1)}
+.okc svg{width:36px;height:36px;stroke-width:2.6}
+.okamt{font-size:40px;font-weight:800;letter-spacing:-1px;color:var(--ok);margin:2px 0 4px}
+@keyframes okpop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -525,10 +565,16 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
       </div>
       <div class="view" data-v="pay">
         <div class="hrow"><h1 data-t="pay.title"></h1><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div>
-        <div class="mut" style="margin-bottom:8px" data-t="pay.amount"></div>
-        <div class="amtin"><input id="amount" type="number" inputmode="numeric" min="50" step="1"><span>₽</span></div>
-        <div class="grid mt" id="presets"></div>
+        <div id="payWait"></div>
+        <div class="card payhero">
+          <div class="mut sm" data-t="pay.amount"></div>
+          <label class="amtbig"><input id="amount" type="number" inputmode="numeric" min="10" step="1" placeholder="0" enterkeyhint="done"><span>₽</span></label>
+          <div class="payhint" id="payHint"></div>
+          <div class="presets" id="presets"></div>
+        </div>
         <div id="payMethods"></div>
+        <button class="btn paygo" id="payGo" data-a="topup"></button>
+        <div class="paytrust" id="payTrust"></div>
         <div class="note mt" data-t="pay.note"></div>
       </div>
     </section>
@@ -660,7 +706,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>4.1. Цены указаны в российских рублях за одно устройство:</p>
   <table><thead><tr><th>Срок</th><th>Цена</th></tr></thead><tbody data-prices></tbody></table>
   <p>4.2. Каждое следующее устройство на той же подписке — плюс <b data-s="extra"></b> ₽ к цене тарифа, всего до <span data-s="maxdev"></span> устройств. Устройство можно добавить и позже: за <span data-s="extra"></span> ₽ на оставшийся срок подписки.</p>
-  <p>4.3. Пробный период — <span data-s="trialdays"></span> дней для одного устройства за <span data-s="trialprice"></span> ₽, один раз на одного Пользователя, в том числе после удаления и повторного создания аккаунта.</p>
+  <p>4.3. Пробный период — <span data-s="trialdays"></span> для одного устройства за <span data-s="trialprice"></span> ₽, один раз на одного Пользователя, в том числе после удаления и повторного создания аккаунта.</p>
   <p>4.4. <b>Подписка не продлевается автоматически</b>: деньги никогда не списываются без действия Пользователя. Продление добавляет оплаченный срок ко всем действующим Ключам Пользователя, Ключи при этом не меняются. За 3 дня и за сутки до окончания срока бот присылает напоминание.</p>
   <p>4.5. Пользователь может отключить устройство в Кабинете: Ключ перестаёт работать, а оплаченное место сохраняется до конца срока, и на него можно подключить другое устройство.</p>
   <p>4.6. Актуальные цены всегда показаны в боте и в Кабинете. Изменение цен не меняет стоимость уже оплаченного периода.</p>
@@ -722,7 +768,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>4.1. Prices are in Russian rubles per device:</p>
   <table><thead><tr><th>Period</th><th>Price</th></tr></thead><tbody data-prices></tbody></table>
   <p>4.2. Each additional device on the same subscription costs <b data-s="extra"></b> ₽ extra, up to <span data-s="maxdev"></span> devices. A device can also be added later for <span data-s="extra"></span> ₽ for the remaining period.</p>
-  <p>4.3. The trial is <span data-s="trialdays"></span> days for one device for <span data-s="trialprice"></span> ₽, once per User, including after deleting and re-creating an account.</p>
+  <p>4.3. The trial is <span data-s="trialdays"></span> for one device for <span data-s="trialprice"></span> ₽, once per User, including after deleting and re-creating an account.</p>
   <p>4.4. <b>Subscriptions do not renew automatically</b>: money is never charged without the User's action. A renewal adds the paid period to all of the User's active Keys; the Keys stay the same. The bot sends reminders 3 days and 1 day before the end.</p>
   <p>4.5. The User can disconnect a device in the Cabinet: its Key stops working, while the paid slot remains until the end of the period and another device can be connected to it.</p>
   <p>4.6. Current prices are always shown in the bot and the Cabinet. Price changes do not affect an already paid period.</p>
@@ -777,7 +823,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   </ol>
   <h2>2. Что не возвращается</h2>
   <ul>
-    <li>Пробный период (<span data-s="trialdays"></span> дней за <span data-s="trialprice"></span> ₽).</li>
+    <li>Пробный период (<span data-s="trialdays"></span> за <span data-s="trialprice"></span> ₽).</li>
     <li>Уже использованные дни подписки.</li>
     <li>Активированный подарок — он принадлежит получателю.</li>
     <li>Бонусы: промо-дни, выигрыши колеса бонусов, бонусы на баланс по промокодам и партнёрский заработок, переведённый на баланс, — они не являются оплаченными деньгами. Партнёрский заработок можно вывести по правилам партнёрской программы.</li>
@@ -809,7 +855,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   </ol>
   <h2>2. What is not refundable</h2>
   <ul>
-    <li>The trial (<span data-s="trialdays"></span> days for <span data-s="trialprice"></span> ₽).</li>
+    <li>The trial (<span data-s="trialdays"></span> for <span data-s="trialprice"></span> ₽).</li>
     <li>Days of a subscription already used.</li>
     <li>An activated gift — it belongs to the recipient.</li>
     <li>Bonuses: promo days, bonus wheel winnings, promo-code balance bonuses and partner earnings moved to the balance — they are not paid money. Partner earnings can be withdrawn under the partner program rules.</li>
@@ -1064,7 +1110,6 @@ const L = {
 "u.days_short": ["дн.", "күн", ["day", "days"]],
 "u.hours": [["час", "часа", "часов"], ["сағат"], ["hour", "hours"]],
 "u.devs": [["устройство", "устройства", "устройств"], ["құрылғы"], ["device", "devices"]],
-"u.ms": ["мс", "мс", "ms"],
 "per.1m": ["1 месяц", "1 ай", "1 month"],
 "per.3m": ["3 месяца", "3 ай", "3 months"],
 "per.6m": ["6 месяцев", "6 ай", "6 months"],
@@ -1100,13 +1145,8 @@ const L = {
 "home.ended_t": ["Подписка закончилась", "Жазылым аяқталды", "Subscription ended"],
 "home.nosub_t": ["Нет подписки", "Жазылым жоқ", "No subscription"],
 "home.nosub_s": ["Безлимитный трафик, сервер в Алматы", "Шексіз трафик, сервер Алматыда", "Unlimited traffic, server in Almaty"],
-"srv.city": ["Казахстан, Алматы", "Қазақстан, Алматы", "Kazakhstan, Almaty"],
-"srv.checking": ["Проверяем…", "Тексерілуде…", "Checking…"],
 "srv.ok": ["Сервер работает", "Сервер жұмыс істейді", "Server is up"],
 "srv.down": ["Сервер недоступен", "Сервер қолжетімсіз", "Server unavailable"],
-"srv.load": ["Нагрузка", "Жүктеме", "Load"],
-"srv.online": ["Сейчас в сети", "Қазір желіде", "Online now"],
-"srv.uptime": ["Без перебоев", "Үзіліссіз", "Uptime"],
 "qa.connect": ["Подключить", "Қосылу", "Connect"],
 "qa.connect_s": ["Инструкция для вашего телефона", "Телефоныңызға нұсқаулық", "Setup guide for your device"],
 "qa.wheel": ["Колесо бонусов", "Бонус дөңгелегі", "Bonus wheel"],
@@ -1333,13 +1373,28 @@ const L = {
 "pay.title": ["Пополнение", "Толықтыру", "Top up"],
 "pay.amount": ["Сумма пополнения", "Толықтыру сомасы", "Amount"],
 "pay.method": ["Способ оплаты", "Төлем тәсілі", "Payment method"],
-"pay.mir": ["Мир", "Мир", "Mir"],
-"pay.sbp_s": ["Оплата через приложение банка", "Банк қолданбасы арқылы төлем", "Pay in your banking app"],
-"pay.range": ["Сумма от {a} до {b} ₽. Деньги зачисляются на баланс сразу после оплаты.", "Сомасы {a}-ден {b} ₽-ге дейін. Ақша төлемнен кейін бірден балансқа түседі.", "From {a} to {b} ₽. Money is credited right after payment."],
+"pay.sbp_s": ["Через приложение любого банка", "Кез келген банк қолданбасы арқылы", "Via any bank's app"],
+"pay.sber_s": ["Через СберБанк Онлайн", "СберБанк Онлайн арқылы", "Via SberBank Online"],
+"pay.card_s": ["Visa, Mastercard, Мир", "Visa, Mastercard, Мир", "Visa, Mastercard, Mir"],
+"pay.after": ["После пополнения на балансе: {s}", "Толықтырудан кейін балансыңызда: {s}", "Balance after top-up: {s}"],
+"pay.need": ["Для подписки не хватает {s}", "Жазылымға {s} жетпейді", "{s} short for the subscription"],
+"pay.range_bad": ["Сумма от {a} до {b} ₽", "Сомасы {a}-ден {b} ₽-ге дейін", "Amount from {a} to {b} ₽"],
+"pay.go": ["Оплатить {s}", "{s} төлеу", "Pay {s}"],
+"pay.go0": ["Введите сумму", "Соманы енгізіңіз", "Enter an amount"],
+"pay.tr1": ["Зачисление мгновенно", "Лезде түседі", "Instant credit"],
+"pay.tr2": ["Безопасно", "Қауіпсіз", "Secure"],
+"pay.tr3": ["Без комиссии", "Комиссиясыз", "No fee"],
+"pay.wait_t": ["Ждём оплату {s}", "{s} төлемін күтудеміз", "Waiting for {s}"],
+"pay.wait_s": ["зачислим сами, как только пройдёт", "өткен бойда өзіміз түсіреміз", "we'll credit it as soon as it goes through"],
+"pay.reopen": ["Вернуться к оплате", "Төлемге оралу", "Back to payment"],
+"pay.ok_t": ["Баланс пополнен", "Баланс толықтырылды", "Balance topped up"],
+"pay.ok_bal": ["Сейчас на балансе {s}", "Қазір балансыңызда {s}", "Your balance is now {s}"],
+"pay.ok_done": ["Готово", "Дайын", "Done"],
 "pay.note": ["Платёж обрабатывает платёжный сервис-партнёр; данные карты мы не видим и не храним.", "Төлемді серіктес төлем сервисі өңдейді; карта деректерін біз көрмейміз және сақтамаймыз.", "Payments are processed by a partner payment service; we never see or store your card details."],
 "m.balance": ["Баланс", "Баланс", "Balance"],
 "m.card": ["Банковская карта", "Банк картасы", "Bank card"],
 "m.sbp": ["СБП", "СБП", "SBP"],
+"m.sberpay": ["SberPay", "SberPay", "SberPay"],
 "m.stars": ["Telegram Stars", "Telegram Stars", "Telegram Stars"],
 "m.promo": ["Промокод", "Промокод", "Promo code"],
 "m.gift": ["Подарок", "Сыйлық", "Gift"],
@@ -1768,7 +1823,7 @@ const H = (() => {
 })();
 
 // Настройки человека: на телефоне (localStorage) и в облаке Telegram — чтобы были одинаковые на всех устройствах
-const PREF = { theme:"", lang:"", fs:"", hs:"" };
+const PREF = { theme:"", lang:"", fs:"", hs:"", pm:"" };
 function prefLoad(){ try { for (const k in PREF) PREF[k] = localStorage.getItem("magga." + k) || ""; } catch(e){} }
 function prefSave(k, v){
   PREF[k] = v;
@@ -1808,6 +1863,7 @@ function plural(forms, n){
   return forms[0];
 }
 const days = n => n + " " + t("u.days", {n});
+const ruDays = n => n + " " + (n % 10 === 1 && n % 100 !== 11 ? "день" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "дня" : "дней");
 const devsTxt = n => n + " " + t("u.devs", {n});
 const period = d => ({30: t("per.1m"), 90: t("per.3m"), 180: t("per.6m"), 360: t("per.12m")}[d] || days(d));
 function applyI18n(root){
@@ -1938,7 +1994,7 @@ let S = {
   topups: [100, 300, 500, 1000], topup_min: 10, topup_max: 20000, trial: {days: 7, price: 10, devices: 1}, card: false, downloads: {android: null, windows: null},
   support: {online: false, wait: "", unread: 0, waiting: 0, last: null, left: 3, limit: 3, email: SELLER.email}, payouts_waiting: 0,
 };
-let STATUS = null, PING = null, TRAFFIC = {}, PARTNER = null, LOADED = false;
+let TRAFFIC = {}, PARTNER = null, LOADED = false;
 const active = () => (S.devices || []).filter(d => new Date(d.until_iso) > Date.now());
 const realDevs = () => active().filter(d => !d.free);
 function subUntil(){ const a = active(); return a.length ? a.reduce((m, d) => d.until_iso > m.until_iso ? d : m) : null; }
@@ -1965,7 +2021,7 @@ function demoState(){
     wheel: {can: true, next: 0, sub: true, prizes: [0, 1, 2, 3, 7], last: 2, won: 2},
     achievements: [{id: "start", p: 1, t: 1}, {id: "month", p: 30, t: 30}, {id: "quarter", p: 64, t: 90}, {id: "year", p: 64, t: 365}, {id: "friend", p: 1, t: 1}, {id: "friends3", p: 3, t: 3},
       {id: "friends10", p: 4, t: 10}, {id: "gift", p: 1, t: 1}, {id: "lucky", p: 1, t: 1}, {id: "family", p: 2, t: 3}, {id: "loyal", p: 1, t: 1}],
-    downloads: {android: "#", windows: "#"},
+    downloads: {android: "#", windows: "#"}, card: true, pay_methods: ["sbp", "sberpay", "card"],
     support: {online: true, wait: "", unread: 0, waiting: 1, last: null, left: 3, limit: 3, email: SELLER.email}, payouts_waiting: 1,
   };
 }
@@ -1981,9 +2037,10 @@ function waitPaid(){
 function checkPaid(){
   if (!PAYWAIT || !(Number(S.balance) > PAYWAIT.bal)) return;
   const got = Number(S.balance) - PAYWAIT.bal, back = PAYWAIT.back;
-  PAYWAIT = null; clearTimeout(payTimer);
-  H.ok(); confetti(); toast(t("t.topped", {s: money(got)}));
-  if (back) { payBack = null; show(back[0], back[1]); }
+  PAYWAIT = null; clearTimeout(payTimer); renderPayWait();
+  H.ok(); confetti();
+  if (back) { toast(t("t.topped", {s: money(got)})); payBack = null; return show(back[0], back[1]); }
+  paidSheet(got);
 }
 async function refresh(silent){
   if (!LIVE) { if (!LOADED) Object.assign(S, demoState()); LOADED = true; renderAll(); return; }
@@ -1996,16 +2053,6 @@ async function refresh(silent){
     if (e.net && API_SERVER && CFG.api !== API_SERVER) { CFG.api = API_SERVER; return refresh(silent); }
     if (!silent) banner(e.net ? t("err.net_long") : t("err.load", {e: e.message}));
   }
-}
-async function loadStatus(){
-  if (!LIVE) { STATUS = {ok: true, city: "almaty", online: 37, load: 23, mem: 41, uptime: 86400 * 12}; PING = 38; renderStatus(); return; }
-  try { STATUS = await api("/api/status"); } catch(e){ STATUS = {ok: false}; }
-  try {
-    const r = [];
-    for (let i = 0; i < 3; i++) { const t0 = performance.now(); await api("/api/ping"); r.push(performance.now() - t0); }
-    r.sort((a, b) => a - b); PING = Math.round(r[1]);
-  } catch(e){ PING = null; }
-  renderStatus();
 }
 async function loadTraffic(){
   if (!LIVE) {
@@ -2080,7 +2127,7 @@ function onView(tab, v){
   app.classList.toggle("chatmode", tab === "help" && v === "chat");
   app.classList.toggle("paymode", tab === "plans" && v === "checkout");
   if (tab !== "help" || v !== "chat") SUP.timerOff = true;
-  if (tab === "home") { if (v === "main") { renderHome(); loadStatus(); } if (v === "connect") renderConnect(); if (v === "wheel") renderWheel(); if (v === "ach") renderAch(); }
+  if (tab === "home") { if (v === "main") renderHome(); if (v === "connect") renderConnect(); if (v === "wheel") renderWheel(); if (v === "ach") renderAch(); }
   if (tab === "plans") { if (v === "list") { renderDevices(); loadTraffic(); } if (v === "checkout") renderCheckout(); }
   if (tab === "wallet") { if (v === "main") renderWallet(); if (v === "pay") renderPay(); }
   if (tab === "friends") { renderFriends(); loadPartner(); }
@@ -2163,24 +2210,12 @@ function heroHtml(){
     '<div class="mut">' + esc(t("home.nosub_s")) + '</div><div class="price"><small style="font-size:14px;font-weight:600;margin-right:4px">' + esc(t("w.from")) + '</small>' + minP + '<small>₽</small></div>' +
     '<button class="btn" data-a="buy">' + icon("sparkle") + esc(t("a.buy_sub")) + '</button></div>';
 }
-function statusHtml(){
-  const st = STATUS, ok = st && st.ok;
-  const load = st && st.load != null ? st.load : null;
-  return '<div class="card" id="srvCard"><div class="srv"><div class="flag">' + FLAG_KZ + '</div><div class="grow col"><b>' + esc(t("srv.city")) + '</b>' +
-    '<span class="sm ' + (!st ? "mut" : ok ? "ok" : "bad") + '"><span class="dot ' + (!st ? "" : ok ? "on" : "off") + '"></span> ' + esc(!st ? t("srv.checking") : ok ? t("srv.ok") : t("srv.down")) + '</span></div>' +
-    '<span class="chip ' + (PING == null ? "" : PING < 120 ? "ok" : PING < 250 ? "warn" : "bad") + '">' + icon("signal") + (PING == null ? "…" : PING + " " + esc(t("u.ms"))) + '</span></div>' +
-    '<div class="kv"><div><span>' + esc(t("srv.load")) + '</span><b>' + (load == null ? "—" : load + "%") + '</b><div class="meter' + (load > 75 ? " hi" : load > 45 ? " mid" : "") + '"><i style="width:' + (load || 0) + '%"></i></div></div>' +
-    '<div><span>' + esc(t("srv.online")) + '</span><b>' + (st && st.online != null ? num(st.online) : "—") + '</b></div>' +
-    '<div><span>' + esc(t("srv.uptime")) + '</span><b>' + (st && st.uptime ? days(Math.max(1, Math.floor(st.uptime / 86400))) : "—") + '</b></div></div></div>';
-}
-function renderStatus(){ const c = $("srvCard"); if (c) { c.outerHTML = statusHtml(); } }
 function renderHome(){
   const name = S.name || TGU.first_name || "";
   const done = (S.achievements || []).filter(a => a.p >= a.t).length, all = (S.achievements || []).length || ACH_LIST.length;
   const w = S.wheel || {};
   let h = '<h1>' + esc(name ? t("home.hello", {name}) : t("home.hello0")) + '</h1>';
   h += LOADED ? heroHtml() : '<div class="card hero c"><div class="ringw skel" style="border-radius:50%"></div><div class="skel" style="height:48px"></div></div>';
-  h += statusHtml();
   h += '<div class="qa">' +
     '<button data-go="home/connect"><span class="qi blue">' + icon("bolt") + '</span><b>' + esc(t("qa.connect")) + '</b><span>' + esc(t("qa.connect_s")) + '</span></button>' +
     '<button data-go="home/wheel"><span class="qi gold">' + icon("wheel") + '</span><b>' + esc(t("qa.wheel")) + '</b><span>' + esc(w.can ? t("qa.wheel_can") : w.sub ? t("qa.wheel_wait", {t: countdown(w.next)}) : t("qa.wheel_s")) + '</span>' +
@@ -2587,7 +2622,7 @@ function renderWallet(){
   } else hist += '<div class="card c"><div class="empty"><div class="ic">' + icon("clock") + '</div>' + esc(t("wal.empty")) + '</div></div>';
   $("walHist").innerHTML = hist;
 }
-const METHOD = m => t({balance: "m.balance", card: "m.card", sbp: "m.sbp", stars: "m.stars", promo: "m.promo", gift: "m.gift", bonus: "m.bonus", admin: "m.admin", partner: "m.partner"}[m] || "m.balance");
+const METHOD = m => t({balance: "m.balance", card: "m.card", sbp: "m.sbp", sberpay: "m.sberpay", stars: "m.stars", promo: "m.promo", gift: "m.gift", bonus: "m.bonus", admin: "m.admin", partner: "m.partner"}[m] || "m.balance");
 function receipt(id){
   const o = (S.ops || []).find(x => String(x.id) === String(id)); if (!o) return;
   const no = "MG-" + String(o.id).padStart(6, "0");
@@ -2604,20 +2639,61 @@ function receipt(id){
     '<div class="tot">' + esc(sum) + '</div><div class="c"><span class="paid">' + esc(t("r.stamp")) + '</span></div></div>' +
     '<div class="note" style="margin:14px 0">' + esc(t("r.note")) + '</div><button class="btn o" data-a="copyText" data-x="' + esc(text) + '">' + icon("copy") + esc(t("r.copy")) + '</button>');
 }
-function renderPay(){
-  const a = Math.floor(Number($("amount").value) || 0);
-  $("presets").innerHTML = S.topups.map(v => '<button class="preset' + (a === v ? " on" : "") + '" data-a="preset" data-x="' + v + '">' + num(v) + '<small>₽</small></button>').join("");
-  const ok = a >= S.topup_min && a <= S.topup_max;
-  const chip = S.card ? '<span class="chip acc">' + (ok ? money(a) : "—") + '</span>' : '<span class="chip">' + esc(t("w.soon")) + '</span>';
-  const M = {
-    card: '<button class="method" data-a="topup" data-x="card"><span class="mic">' + icon("card") + '</span><span class="grow col"><b>' + esc(t("m.card")) + '</b><span class="mut sm">Visa, Mastercard, ' + esc(t("pay.mir")) + '</span></span>' + chip + '</button>',
-    sbp: '<button class="method" data-a="topup" data-x="sbp"><span class="mic sbp">' + icon("sbp") + '</span><span class="grow col"><b>' + esc(t("m.sbp")) + '</b><span class="mut sm">' + esc(t("pay.sbp_s")) + '</span></span>' + chip + '</button>'
-  };
-  const list = (Array.isArray(S.pay_methods) && S.pay_methods.length ? S.pay_methods : ["sbp", "card"]).filter(m => M[m]);
-  $("payMethods").innerHTML = '<h2>' + esc(t("pay.method")) + '</h2>' + list.map(m => M[m]).join("") +
-    '<div class="mut sm mt">' + esc(t("pay.range", {a: num(S.topup_min), b: num(S.topup_max)})) + '</div>';
+// ── Пополнение: сумма крупно, быстрые суммы, способ (СБП, SberPay, карта) и одна кнопка «Оплатить» ──
+const PAYM = {
+  sbp: {ic: "sbp", cls: "sbp", t: "m.sbp", s: "pay.sbp_s"},
+  sberpay: {ic: "phone", cls: "sber", t: "m.sberpay", s: "pay.sber_s"},
+  card: {ic: "card", cls: "", t: "m.card", s: "pay.card_s"}
+};
+const payList = () => (Array.isArray(S.pay_methods) && S.pay_methods.length ? S.pay_methods : ["sbp", "sberpay", "card"]).filter(m => PAYM[m]);
+const payMethod = () => { const l = payList(); return l.includes(PREF.pm) ? PREF.pm : l[0]; };
+const payAmount = () => Math.floor(Number($("amount").value) || 0);
+const payOk = a => a >= S.topup_min && a <= S.topup_max;
+function sizeAmount(){ const el = $("amount"); el.style.width = (Math.max(1, String(el.value || "").length) + 0.3) + "ch"; }
+function payHint(){
+  const a = payAmount(), short = payBack && payBack[1] === "checkout" ? coShort() : 0;
+  $("payHint").innerHTML = a && !payOk(a) ? '<span class="bad">' + esc(t("pay.range_bad", {a: num(S.topup_min), b: num(S.topup_max)})) + '</span>'
+    : short > 0 && a < short ? '<span class="warn">' + esc(t("pay.need", {s: money(short)})) + '</span>'
+    : esc(t("pay.after", {s: money((Number(S.balance) || 0) + (payOk(a) ? a : 0))}));
 }
-$("amount").addEventListener("input", () => { const a = Math.floor(Number($("amount").value) || 0); document.querySelectorAll("#presets .preset").forEach(p => p.classList.toggle("on", +p.dataset.x === a)); });
+function payButton(){
+  const a = payAmount(), go = $("payGo");
+  go.classList.toggle("dim", !S.card || !payOk(a));
+  go.innerHTML = !S.card ? icon("clock") + esc(t("w.soon")) : payOk(a) ? icon("lock") + esc(t("pay.go", {s: money(a)})) : esc(t("pay.go0"));
+}
+function renderPay(){
+  const a = payAmount(), m = payMethod();
+  sizeAmount(); payHint(); payButton();
+  $("presets").innerHTML = S.topups.map(v => '<button class="' + (a === v ? "on" : "") + '" data-a="preset" data-x="' + v + '">' + num(v) + ' ₽</button>').join("");
+  $("payMethods").innerHTML = '<h2>' + esc(t("pay.method")) + '</h2><div class="pms">' + payList().map(k => { const x = PAYM[k];
+    return '<button class="pm' + (k === m ? " on" : "") + '" data-a="payPick" data-x="' + k + '"><span class="mic ' + x.cls + '">' + icon(x.ic) + '</span>' +
+      '<span class="grow col"><b>' + esc(t(x.t)) + '</b><span class="mut sm">' + esc(t(x.s)) + '</span></span>' + (S.card ? '<span class="rad"></span>' : '<span class="chip">' + esc(t("w.soon")) + '</span>') + '</button>'; }).join("") + '</div>';
+  $("payTrust").innerHTML = [["bolt", "pay.tr1"], ["shieldok", "pay.tr2"], ["percent", "pay.tr3"]].map(([i, k]) => '<span>' + icon(i) + esc(t(k)) + '</span>').join("");
+  renderPayWait();
+}
+function renderPayWait(){
+  const el = $("payWait"); if (!el) return;
+  if (!PAYWAIT) { el.innerHTML = ""; return; }
+  const x = PAYM[PAYWAIT.method] || PAYM.sbp;
+  el.innerHTML = '<div class="card paywait"><div class="row"><span class="spin"></span><div class="grow col"><b>' + esc(t("pay.wait_t", {s: money(PAYWAIT.rub)})) + '</b>' +
+    '<span class="mut sm">' + esc(t(x.t)) + ' · ' + esc(t("pay.wait_s")) + '</span></div><button class="x" data-a="payHide" aria-label="×">' + icon("x") + '</button></div>' +
+    '<button class="btn s o mt" data-a="payReopen">' + icon("ext") + esc(t("pay.reopen")) + '</button></div>';
+}
+function paidSheet(got){
+  const sub = active().length > 0;
+  sheet('<div class="paidok"><div class="okc">' + icon("check") + '</div><h2>' + esc(t("pay.ok_t")) + '</h2><div class="okamt">+' + money(got) + '</div>' +
+    '<div class="mut">' + esc(t("pay.ok_bal", {s: money(S.balance)})) + '</div></div>' +
+    (sub ? '' : '<button class="btn mt2" data-a="paidBuy">' + icon("sparkle") + esc(t("a.buy_sub")) + '</button>') +
+    '<button class="btn ' + (sub ? "mt2" : "o mt") + '" data-a="sheetX">' + esc(t("pay.ok_done")) + '</button>');
+}
+$("amount").addEventListener("input", () => {
+  const el = $("amount");
+  if (el.value.length > 6) el.value = el.value.slice(0, 6);
+  const a = payAmount();
+  document.querySelectorAll("#presets button").forEach(p => p.classList.toggle("on", +p.dataset.x === a));
+  sizeAmount(); payHint(); payButton();
+});
+$("amount").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
 
 // ═══════════════════════ Друзья и заработок ═══════════════════════
 async function loadPartner(){
@@ -2745,7 +2821,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 11.12 23:44 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 12.12 01:06 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
@@ -2849,7 +2925,7 @@ function renderUser(){
 const ACT = {
   back: () => back(),
   sheetX: () => closeSheet(),
-  refresh: btn => run(btn, async () => { await refresh(); if (curTab === "home") loadStatus(); if (curTab === "plans") loadTraffic(); toast(LIVE ? t("t.updated") : t("t.demo")); }),
+  refresh: btn => run(btn, async () => { await refresh(); if (curTab === "plans") loadTraffic(); toast(LIVE ? t("t.updated") : t("t.demo")); }),
   link: el => openLink(el.dataset.x),
   copyText: el => copy(el.dataset.x),
   copyKey: el => copy(el.dataset.x, t("t.key_copied")),
@@ -2880,7 +2956,7 @@ const ACT = {
     }
   }),
   trial: btn => run(btn, async () => {
-    if (!LIVE) { S.free_used = true; S.balance -= S.trial.price; S.devices = [{sid: "t1", key: "keyDemoTrial1", name: "", free: false, until_iso: new Date(Date.now() + 7 * 864e5).toISOString(), start_iso: new Date().toISOString(), device: 1, devices: 1, pushed: true, days: 7}]; }
+    if (!LIVE) { S.free_used = true; S.balance -= S.trial.price; S.devices = [{sid: "t1", key: "keyDemoTrial1", name: "", free: false, until_iso: new Date(Date.now() + S.trial.days * 864e5).toISOString(), start_iso: new Date().toISOString(), device: 1, devices: 1, pushed: true, days: S.trial.days}]; }
     else await api("/api/trial", {});
     await refresh(true); success(t("ok.trial_t"), t("ok.trial_s", {d: S.trial.days}), ["home", "connect"], t("a.connect_dev"));
   }),
@@ -2888,12 +2964,21 @@ const ACT = {
   preset: el => { $("amount").value = el.dataset.x; H.sel(); renderPay(); },
   topup: btn => {
     if (!S.card) { H.warn(); return toast(t("t.card_soon")); }
+    const rub = payAmount(), method = payMethod();
+    if (!payOk(rub)) { H.warn(); $("amount").focus(); return toast(t("pay.range_bad", {a: num(S.topup_min), b: num(S.topup_max)}), true); }
+    if (!LIVE) { H.sel(); return toast(t("t.demo")); }
     run(btn, async () => {
-      const rub = Math.floor(Number($("amount").value) || 0);
-      const r = await api("/api/topup", {rub, method: btn.dataset.x});
-      if (r.status === "redirect") { PAYWAIT = {bal: Number(S.balance) || 0, until: Date.now() + 30 * 60e3, back: payBack}; openLink(r.link); toast(t("t.after_pay")); waitPaid(); }
+      const r = await api("/api/topup", {rub, method});
+      if (r.status === "redirect") {
+        PAYWAIT = {bal: Number(S.balance) || 0, until: Date.now() + 30 * 60e3, back: payBack, rub, method, link: r.link};
+        openLink(r.link); toast(t("t.after_pay")); waitPaid(); renderPayWait();
+      }
     });
   },
+  payPick: el => { if (el.dataset.x === payMethod()) return; prefSave("pm", el.dataset.x); H.sel(); renderPay(); },
+  payReopen: () => { if (PAYWAIT && PAYWAIT.link) openLink(PAYWAIT.link); },
+  payHide: () => { PAYWAIT = null; clearTimeout(payTimer); renderPayWait(); },
+  paidBuy: () => { closeSheet(); openCheckout("buy", ["wallet", "main"]); },
   receipt: el => receipt(el.dataset.x),
   toBalance: btn => {
     if (!(S.partner > 0)) return;
@@ -3240,7 +3325,7 @@ function renderDoc(kind, el, inApp, lang){
   if (!inApp) document.title = title(kind) + " — MAGGA VPN";
   const P = S.prices, M = lang === "en" ? {30: "1 month", 90: "3 months", 180: "6 months", 360: "12 months"} : {30: "1 месяц", 90: "3 месяца", 180: "6 месяцев", 360: "12 месяцев"};
   const vals = { name: SELLER.name || (lang === "en" ? "the MAGGA VPN service" : "сервис MAGGA VPN"), name_g: SELLER.name || "сервиса MAGGA VPN", bot: CFG.bot, date: SELLER.date[lang], extra: S.extra_device, maxdev: S.max_devices,
-                 trialdays: S.trial.days, trialprice: S.trial.price, wmin: S.withdraw_min, web: CFG.web };
+                 trialdays: lang === "en" ? S.trial.days + (S.trial.days === 1 ? " day" : " days") : ruDays(S.trial.days), trialprice: S.trial.price, wmin: S.withdraw_min, web: CFG.web };
   el.querySelectorAll("[data-s]").forEach(n => { if (vals[n.dataset.s] !== undefined) n.textContent = vals[n.dataset.s]; });
   el.querySelectorAll("[data-s-mail]").forEach(n => { n.textContent = SELLER.email; n.href = "mailto:" + SELLER.email; });
   el.querySelectorAll("[data-prices]").forEach(tb => { tb.innerHTML = Object.keys(P).map(d => "<tr><td>" + (M[d] || d) + "</td><td>" + Number(P[d]).toLocaleString("ru-RU") + " ₽</td></tr>").join(""); });
@@ -3284,7 +3369,7 @@ if (DOC) {
   document.addEventListener("visibilitychange", () => { if (!document.hidden && LIVE) refresh(true); });
   if (!LIVE) banner(INIT ? t("err.no_api") : t("t.demo_banner"));
   indTo(0, false);
-  renderAll(); loadStatus();
+  renderAll();
   const T0 = performance.now(), OPEN = Q0.get("open");
   refresh().finally(() => setTimeout(() => {
     $("loader").classList.add("off");
