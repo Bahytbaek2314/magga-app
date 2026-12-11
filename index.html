@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="10.12 23:55">
+<meta name="magga-build" content="11.12 23:44">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -437,6 +437,14 @@ input.bad{border-color:#ff6b81!important;animation:wdshake .35s}
 .wd-steps{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:13px}
 .wd-steps div{display:flex;align-items:center;gap:10px}
 .wd-steps span{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(var(--rgb),.18);color:rgba(var(--rgb),1)}
+
+/* файл настроек на телефоне: QR спрятан под «для другого устройства» */
+details.qrmore{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:0 14px}
+details.qrmore summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 0;font-weight:700;font-size:14px}
+details.qrmore summary::-webkit-details-marker{display:none}
+details.qrmore summary svg:last-child{margin-left:auto;color:var(--mut);transition:transform .25s}
+details.qrmore[open] summary svg:last-child{transform:rotate(180deg)}
+details.qrmore[open]{padding-bottom:14px}
 </style>
 </head>
 <body>
@@ -1128,7 +1136,7 @@ const L = {
 "conn.i1": ["Установите WireGuard", "WireGuard орнатыңыз", "Install WireGuard"],
 "conn.appstore": ["Открыть App Store", "App Store ашу", "Open the App Store"],
 "conn.i2": ["Добавьте настройки", "Баптауларды қосыңыз", "Add the settings"],
-"conn.i2s": ["Выберите устройство ниже → «Скачать файл» → откройте его в WireGuard. Или отсканируйте QR с другого экрана.", "Төменнен құрылғыны таңдаңыз → «Файлды жүктеу» → оны WireGuard-та ашыңыз. Немесе басқа экраннан QR-ды сканерлеңіз.", "Choose a device below → “Download file” → open it in WireGuard. Or scan the QR code from another screen."],
+"conn.i2s": ["Выберите устройство ниже → «Отправить файл в чат» → в чате нажмите на файл → «Поделиться» → WireGuard. Или отсканируйте QR с экрана компьютера.", "Төменнен құрылғыны таңдаңыз → «Файлды чатқа жіберу» → чатта файлды басыңыз → «Бөлісу» → WireGuard. Немесе компьютер экранынан QR сканерлеңіз.", "Choose a device below → “Send the file to the chat” → tap the file in the chat → Share → WireGuard. Or scan the QR code from a computer screen."],
 "conn.m2s": ["Выберите устройство ниже → «Скачать файл» → в WireGuard: «Импорт туннеля из файла».", "Төменнен құрылғыны таңдаңыз → «Файлды жүктеу» → WireGuard-та: «Файлдан импорттау».", "Choose a device below → “Download file” → in WireGuard: “Import tunnel from file”."],
 "conn.i3": ["Включите VPN", "VPN-ді қосыңыз", "Turn on VPN"],
 "conn.i3s": ["Разрешите добавить VPN-конфигурацию и нажмите переключатель", "VPN конфигурациясын қосуға рұқсат беріп, ауыстырғышты басыңыз", "Allow adding the VPN configuration and flip the switch"],
@@ -1242,6 +1250,14 @@ const L = {
 "off.go": ["Отключить", "Ажырату", "Disconnect"],
 "add.text": ["Ещё один ключ на оставшийся срок подписки — до {d}.", "Жазылымның қалған мерзіміне тағы бір кілт — {d} дейін.", "One more key for the rest of your subscription — until {d}."],
 "add.go": ["Добавить за {s}", "{s}-ге қосу", "Add for {s}"],
+"qr.chat": ["Отправить файл в чат", "Файлды чатқа жіберу", "Send the file to the chat"],
+"qr.chat_sub": ["Файл придёт в чат с ботом — оттуда он открывается в WireGuard в пару нажатий", "Файл ботпен чатқа келеді — одан WireGuard-та бірнеше басумен ашылады", "The file arrives in the chat with the bot — from there it opens in WireGuard in a couple of taps"],
+"qr.chat_ok": ["Файл в чате с ботом", "Файл ботпен чатта", "The file is in the chat with the bot"],
+"qr.chat_open": ["Открыть чат с ботом", "Ботпен чатты ашу", "Open the chat with the bot"],
+"qr.c1": ["В чате нажмите на файл MAGGA-VPN.conf", "Чатта MAGGA-VPN.conf файлын басыңыз", "In the chat, tap the MAGGA-VPN.conf file"],
+"qr.c2": ["«Поделиться» ↗ → WireGuard", "«Бөлісу» ↗ → WireGuard", "Share ↗ → WireGuard"],
+"qr.c3": ["Разрешите добавить VPN и включите переключатель", "VPN қосуға рұқсат беріп, ауыстырғышты қосыңыз", "Allow adding the VPN and flip the switch"],
+"qr.other": ["QR-код для другого устройства", "Басқа құрылғыға арналған QR-код", "QR code for another device"],
 "qr.sub": ["Для приложения WireGuard на iPhone, Mac или ПК", "iPhone, Mac не ДК-дегі WireGuard қолданбасы үшін", "For the WireGuard app on iPhone, Mac or PC"],
 "qr.file": ["Скачать файл", "Файлды жүктеу", "Download file"],
 "qr.copy": ["Скопировать", "Көшіру", "Copy"],
@@ -2391,10 +2407,32 @@ async function devQr(sid){
   try {
     CONF = LIVE ? await api("/api/device/conf?sid=" + encodeURIComponent(sid)) : {conf: "[Interface]\nPrivateKey = DEMO\nAddress = 10.66.66.7/32\nDNS = 1.1.1.1\nMTU = 1280\n\n[Peer]\nPublicKey = DEMO\nEndpoint = 195.210.47.36:51820\nAllowedIPs = 0.0.0.0/0\n", key: d.key, file: ""};
   } catch(e){ closeSheet(); return toast(e.message, true); }
-  sheet('<h2>' + esc(devName(d)) + '</h2><div class="mut sm">' + esc(t("qr.sub")) + '</div><div class="qr">' + qrSvg(CONF.conf) + '</div>' +
-    '<div class="grid"><button class="btn" data-a="confFile">' + icon("dl") + esc(t("qr.file")) + '</button><button class="btn o" data-a="confCopy">' + icon("copy") + esc(t("qr.copy")) + '</button></div>' +
+  CONF.sid = sid;
+  const qr = '<div class="qr">' + qrSvg(CONF.conf) + '</div>';
+  const extra = '<div class="grid"><button class="btn o" data-a="confFile">' + icon("dl") + esc(t("qr.file")) + '</button><button class="btn o" data-a="confCopy">' + icon("copy") + esc(t("qr.copy")) + '</button></div>';
+  if (MOBILE) {  // на телефоне свой экран не отсканировать — файл в чат с ботом, оттуда в WireGuard
+    sheet('<h2>' + esc(devName(d)) + '</h2><div class="mut sm">' + esc(t("qr.chat_sub")) + '</div>' +
+      '<button class="btn mt2" data-a="confChat">' + icon("send") + esc(t("qr.chat")) + '</button>' +
+      '<div class="wd-steps">' + ["qr.c1", "qr.c2", "qr.c3"].map((k, i) => '<div><span>' + (i + 1) + '</span>' + esc(t(k)) + '</div>').join("") + '</div>' +
+      (PLAT === "ios" ? '<button class="btn s o mt" data-a="link" data-x="' + STORE.ios + '">' + icon("ext") + esc(t("conn.appstore")) + '</button>' : '') +
+      '<details class="qrmore mt2"><summary>' + icon("qr") + esc(t("qr.other")) + icon("down") + '</summary>' + qr + extra +
+      '<ol class="steps mt2"><li>' + esc(t("qr.s1")) + '</li><li>' + esc(t("qr.s2")) + '</li><li>' + esc(t("qr.s3")) + '</li></ol></details>' +
+      '<div class="note mt">' + esc(t("qr.note")) + '</div>');
+    return;
+  }
+  sheet('<h2>' + esc(devName(d)) + '</h2><div class="mut sm">' + esc(t("qr.sub")) + '</div>' + qr + extra +
+    '<button class="btn s o mt" data-a="confChat">' + icon("send") + esc(t("qr.chat")) + '</button>' +
     '<ol class="steps mt2"><li>' + esc(t("qr.s1")) + '</li><li>' + esc(t("qr.s2")) + '</li><li>' + esc(t("qr.s3")) + '</li></ol>' +
     '<div class="note mt">' + esc(t("qr.note")) + '</div>');
+}
+async function confChat(btn){
+  if (!CONF || !CONF.sid) return;
+  if (btn.dataset.sent) return S.bot && tg && tg.openTelegramLink ? tg.openTelegramLink("https://t.me/" + S.bot) : null;
+  await run(btn, async () => {
+    if (LIVE) await api("/api/device/send", {sid: CONF.sid});
+    H.ok(); toast(t("qr.chat_ok"));
+    btn.dataset.sent = "1"; btn.innerHTML = icon("chat") + esc(t("qr.chat_open")); icons(btn);
+  });
 }
 function confFile(){
   if (!CONF) return;
@@ -2707,7 +2745,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 10.12 23:55 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 11.12 23:44 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
@@ -2901,6 +2939,7 @@ const ACT = {
   devMenu: el => devMenu(el.dataset.x),
   devQr: el => devQr(el.dataset.x),
   confFile: () => confFile(),
+  confChat: btn => confChat(btn),
   confCopy: () => CONF && copy(CONF.conf, t("t.conf_copied")),
   devRename: el => {
     const d = active().find(x => x.sid === el.dataset.x); if (!d) return;
