@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="12.12 04:33">
+<meta name="magga-build" content="13.12 03:21">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -318,7 +318,7 @@ button.li:active{background:var(--soft)}
 .sheet.on{transform:none}
 .sheet .grab{width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:0 auto 14px}
 .sheet h2{margin:2px 0 8px;font-size:20px}
-.sheet .x{position:absolute;right:14px;top:14px}
+.sheet .x{position:absolute;right:14px;top:14px;z-index:5}
 .qr{background:#fff;border-radius:20px;padding:14px;width:min(270px,78vw);margin:10px auto 14px;box-shadow:0 10px 40px -10px var(--glow)}
 .qr svg{width:100%;height:auto;display:block;stroke:none}
 .rcpt{background:#fbf9fd;color:#1b1424;border-radius:18px;padding:18px 16px;margin:8px 0 14px;position:relative;font-size:14px}
@@ -519,6 +519,143 @@ details.pa-list summary svg:last-child{margin-left:auto;color:var(--mut);transit
 details.pa-list[open] summary svg:last-child{transform:rotate(180deg)}
 .pa-p{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .pa-p:last-child{border-bottom:0}
+
+/* ── Фортуна: своё «казино» поверх любой темы ── */
+body.fomode{background:#12020b radial-gradient(130% 75% at 50% -5%,#5a0d36 0%,#26041a 46%,#0e0108 100%)}
+body.fomode .top{background:rgba(28,3,18,.55)}
+.fo{--fgd:#ffcf4a;--fred:#ff2e63;--fcard:rgba(46,8,31,.72);--fline:rgba(255,207,74,.2);--fmut:#caa2b8}
+.fo .mut,.fo .note{color:var(--fmut)}
+.fo h2{color:#ffe7a6}
+.fo .card{background:var(--fcard);border-color:var(--fline);background-image:none}
+.fo .fo-h{font-size:29px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(180deg,#fff7d6 0%,#ffd45c 52%,#e58c00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(255,170,30,.35))}
+.fo .ib{background:rgba(255,207,74,.07);border-color:var(--fline);color:var(--fgd)}
+.fo .ib.off{color:var(--fmut)}
+.fo .back{color:var(--fgd)}
+/* лента выигрышей */
+.fo-tk{display:flex;align-items:center;gap:10px;height:36px;padding:0 0 0 11px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--fline);overflow:hidden;margin:-2px 0 0}
+.fo-live{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#ff6b8f;flex:none}
+.fo-live i{width:7px;height:7px;border-radius:50%;background:var(--fred);box-shadow:0 0 8px var(--fred);animation:pulse 1.2s infinite}
+.fo-tkw{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.fo-tki{display:inline-flex;gap:28px;padding-right:28px;white-space:nowrap;animation:fotk 20s linear infinite;font-size:12.5px;color:var(--fmut)}
+.fo-tki b{color:#fff;font-weight:700}
+.fo-tk0{display:block;font-size:12.5px;color:var(--fmut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes fotk{to{transform:translateX(-50%)}}
+/* колесо */
+.fo-stage{position:relative;padding:32px 0 6px}
+.fo-stage::before{content:"";position:absolute;inset:0 -16px;pointer-events:none;opacity:.7;background:radial-gradient(2px 2px at 12% 22%,#ffe9a0,transparent),radial-gradient(1.5px 1.5px at 86% 14%,#fff,transparent),radial-gradient(2px 2px at 92% 64%,#ffcf4a,transparent),radial-gradient(1.5px 1.5px at 6% 78%,#ffb3c8,transparent),radial-gradient(2px 2px at 70% 96%,#ffe9a0,transparent),radial-gradient(1.5px 1.5px at 28% 98%,#fff,transparent)}
+.fo-wheel{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.fo-halo{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,60,.42),rgba(255,46,99,.2) 62%,transparent 100%);animation:fohalo 3.2s ease-in-out infinite;pointer-events:none}
+.fo-wheel.going .fo-halo{animation-duration:.6s}
+.fo-wheel.win .fo-halo{animation:fohalo .3s ease-in-out infinite;background:radial-gradient(closest-side,rgba(255,215,90,.65),rgba(255,46,99,.3) 62%,transparent 100%)}
+@keyframes fohalo{50%{opacity:.55;transform:scale(.97)}}
+.fo-rot{position:absolute;inset:0;z-index:1;will-change:transform;pointer-events:none;border-radius:50%}
+.fo-rot svg{display:block;width:100%;height:100%;stroke:none}
+.fo-rot .fe{fill:#fff;font-size:27px;text-anchor:middle;dominant-baseline:central}
+.fo-rot .fe.off{opacity:.3;filter:grayscale(1)}
+.fo-rot .fl{font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:14px;letter-spacing:.2px;text-anchor:middle;dominant-baseline:central}
+.fo-rot .fw{fill:#fff;stroke:#ffe08a;stroke-width:3;opacity:0;animation:fowin .5s ease-in-out 4}
+@keyframes fowin{50%{opacity:.42}}
+.fo-wheel.lose .fo-rot{filter:saturate(.55) brightness(.8);transition:filter .3s}
+.fo-rim{position:absolute;inset:0;width:100%;height:100%;z-index:2;stroke:none;pointer-events:none;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))}
+.fo-rim .bb{fill:#fff4c8;animation:fobulb 1s steps(1) infinite}
+.fo-rim .b0{animation-delay:-.5s}
+.fo-wheel.going .fo-rim .bb{animation-duration:.26s}
+.fo-wheel.win .fo-rim .bb{animation-duration:.12s}
+@keyframes fobulb{0%{fill:#fff7d1}50%{fill:#8f5200}}
+.fo-gloss{position:absolute;inset:4.5%;border-radius:50%;z-index:3;pointer-events:none;background:radial-gradient(72% 46% at 50% 14%,rgba(255,255,255,.2),transparent 70%),radial-gradient(closest-side,transparent 80%,rgba(0,0,0,.32))}
+.fo-ptr{position:absolute;left:50%;top:-6%;width:11%;margin-left:-5.5%;z-index:4;transform-origin:50% 35%;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.fo-ptr svg{display:block;width:100%;height:auto;stroke:none}
+.fo-hub{position:absolute;left:35.5%;top:35.5%;width:29%;height:29%;z-index:5;border-radius:50%;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#3a1d00;
+  background:radial-gradient(circle at 36% 28%,#fff9dc 0%,#ffd860 30%,#f0a400 62%,#9c5800 100%);
+  box-shadow:0 0 0 5px #6d3a00,0 0 0 8px #ffcf4a,0 0 0 9.5px #6d3a00,0 10px 30px rgba(0,0,0,.6),inset 0 -6px 14px rgba(120,60,0,.55),inset 0 4px 10px rgba(255,255,255,.6);transition:transform .15s}
+.fo-hub:active{transform:scale(.94)}
+.fo-hub .fht{font-weight:800;font-size:clamp(12px,3.9vw,16px);letter-spacing:.4px;text-transform:uppercase;line-height:1.05;max-width:90%;text-align:center}
+.fo-hub .fht.long{font-size:clamp(10.5px,3.3vw,13.5px);letter-spacing:.2px}
+.fo-hub .fhn{font-weight:800;font-size:clamp(18px,6.2vw,26px);line-height:1}
+.fo-hub .fhs{font-size:clamp(10px,2.9vw,12px);font-weight:700;opacity:.8}
+.fo-wheel.ready .fo-hub{animation:fohub 1.6s ease-in-out infinite}
+@keyframes fohub{50%{box-shadow:0 0 0 5px #6d3a00,0 0 0 8px #ffcf4a,0 0 0 9.5px #6d3a00,0 0 36px 10px rgba(255,200,60,.55),inset 0 -6px 14px rgba(120,60,0,.55),inset 0 4px 10px rgba(255,255,255,.6)}}
+.fo-wheel.nope{animation:wdshake .4s}
+/* кнопка «Крутить» */
+.btn.fo-cta{position:relative;overflow:hidden;font-size:18px;font-weight:800;padding:17px;border-radius:18px;color:#2a1400;background:linear-gradient(90deg,#ffdc6a,#ffb020 52%,#ff8a1c);box-shadow:0 10px 30px rgba(255,150,30,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.fo-cta::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:slide 2.8s ease-in-out infinite;pointer-events:none}
+.btn.fo-cta.zero{color:#fff;font-size:16px;background:linear-gradient(90deg,#ff3d6e,#c2185b);box-shadow:0 10px 30px rgba(255,46,99,.3)}
+.fo-cta .fo-n{margin-left:4px;padding:2px 9px;border-radius:9px;background:rgba(60,25,0,.85);color:#ffd45c;font-size:15px}
+.fo-stat{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--fmut);margin:10px 0 4px;text-align:center}
+/* призы, шансы, мои призы */
+.fo-any{display:flex;align-items:center;gap:8px;margin:-2px 2px 10px;font-size:13.5px;font-weight:700;color:#ffe7a6}
+.fo-odds{border-radius:20px;overflow:hidden;border:1px solid var(--fline);background:var(--fcard);margin:0 0 10px}
+.fo-or{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid rgba(255,207,74,.09)}
+.fo-or:first-child{border-top:0}
+.fo-or.t-legend{background:linear-gradient(90deg,rgba(255,207,74,.13),transparent 65%)}
+.fo-or.t-sold{opacity:.55}
+.fo-oi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:none}
+.fo-oi.t-legend{background:linear-gradient(150deg,#ffe48a,#dc9300);box-shadow:0 0 16px rgba(255,190,40,.4)}
+.fo-oi.t-epic{background:linear-gradient(150deg,#ff73c2,#a0106b)}
+.fo-oi.t-rare{background:linear-gradient(150deg,#a083ff,#4628c8)}
+.fo-oi.t-common{background:linear-gradient(150deg,#e8355c,#7a0d2e)}
+.fo-oi.t-empty{background:#1c1321;border:1px solid rgba(255,255,255,.08)}
+.fo-oi.t-sold{background:#1b1b1f;filter:grayscale(1)}
+.fo-on{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.fo-on b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fo-tag{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;font-size:11.5px;color:var(--fmut)}
+.fo-rar{font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:2px 6px;border-radius:6px}
+.fo-rar.t-legend{color:#2a1500;background:#ffcf4a}.fo-rar.t-epic{color:#fff;background:#cc1a84}.fo-rar.t-rare{color:#fff;background:#5a3be0}
+.fo-rar.t-common{color:#ffd3dc;background:rgba(232,53,92,.32)}.fo-rar.t-empty{color:#bba9c4;background:rgba(255,255,255,.08)}.fo-rar.t-sold{color:#ddd;background:#4a4a50}
+.fo-pc{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.fo-pc b{font-size:15px;font-variant-numeric:tabular-nums}
+.fo-or.t-legend .fo-pc b{color:#ffd45c}
+.fo-pc span{font-size:11px;color:var(--fmut);white-space:nowrap}
+.fo-stk{display:block;width:74px;height:4px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden}
+.fo-stk i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#ffcf4a,#ff8a1c)}
+.fo-honest{display:flex;gap:8px;align-items:flex-start;margin:0 4px 16px;font-size:12.5px}
+.fo-honest svg{flex:none;margin-top:2px;color:#3ddc84}
+.fo-bank{border-color:rgba(255,207,74,.45)!important;box-shadow:0 10px 30px -12px rgba(255,180,40,.4)}
+.fo-how b{font-size:15.5px}
+.fo-steps{list-style:none;margin:12px 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
+.fo-steps li{display:flex;align-items:center;gap:11px;font-size:13.5px;line-height:1.35}
+.fo-steps span{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:13px;color:#2a1400;background:linear-gradient(150deg,#ffe07a,#ff9f1c)}
+.btn.fo-cta2{color:#fff;background:linear-gradient(90deg,#ff3d6e,#c2185b);box-shadow:0 8px 24px rgba(255,46,99,.28)}
+.fo-rules{margin:4px 4px 8px;font-size:12px}
+/* баннер на главной */
+.fo-bn{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid rgba(255,207,74,.45);border-radius:22px;padding:14px 14px 14px 13px;margin:0 0 12px;color:#fff;overflow:hidden;
+  background:radial-gradient(120% 150% at 0% 50%,#701340 0%,#3b0624 46%,#1a020f 100%);box-shadow:0 12px 34px -12px rgba(255,46,99,.5),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .12s}
+.fo-bn:active{transform:scale(.98)}
+.fo-bn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,230,160,.16),transparent);animation:slide 3.6s ease-in-out infinite;pointer-events:none}
+.fo-bn-w{position:relative;width:72px;height:72px;flex:none}
+.fo-bn-r{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #ffcf4a,0 0 0 5px #6d3a00,0 0 22px rgba(255,190,50,.45);animation:sp 10s linear infinite}
+.fo-bn-r svg{display:block;width:100%;height:100%;stroke:none}
+.fo-bn-w i{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8d8,#ffcf4a 45%,#a35d00);box-shadow:0 0 0 2px #6d3a00}
+.fo-bn-w::before{content:"";position:absolute;left:50%;top:-7px;margin-left:-6px;z-index:2;border-left:6px solid transparent;border-right:6px solid transparent;border-top:11px solid #ff2e63;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.fo-bn-t{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.fo-bn-k{font-size:11px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:#ffcf4a}
+.fo-bn-t b{font-size:15.5px;line-height:1.25}
+.fo-bn-s{font-size:12px;color:#e9bcd1;line-height:1.3}
+.fo-bn-n{position:relative;flex:none;min-width:46px;height:34px;padding:0 10px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#2a1400;background:linear-gradient(150deg,#ffe07a,#ff9f1c);box-shadow:0 0 18px rgba(255,180,40,.55);animation:bob 2.4s ease-in-out infinite}
+.fo-bn-c{position:relative;color:#ffcf4a;font-size:20px}
+/* пополнение: подсказка про прокрут */
+.fo-strip{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;padding:9px 12px;border-radius:12px;font-size:12.5px;font-weight:700;color:#ffcf4a;background:rgba(255,178,4,.07);border:1px dashed rgba(255,207,74,.4);transition:background .2s,border-color .2s,color .2s}
+.fo-strip.on{border-style:solid;color:#ffe7a6;background:linear-gradient(90deg,rgba(255,46,99,.17),rgba(255,178,4,.17))}
+.fo-strip svg{color:#3ddc84;stroke-width:2.6}
+/* результат прокрута */
+.fo-res{position:relative;text-align:center;padding:8px 0 4px;overflow:hidden;margin:0 -18px;padding-left:18px;padding-right:18px}
+.fo-rays{position:absolute;left:50%;top:62px;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,207,74,.2) 0deg 9deg,transparent 9deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent);mask-image:radial-gradient(closest-side,#000 25%,transparent);animation:sp 16s linear infinite}
+.fo-res.t-epic .fo-rays{background:repeating-conic-gradient(from 0deg,rgba(255,80,170,.2) 0deg 9deg,transparent 9deg 18deg)}
+.fo-res.t-rare .fo-rays,.fo-res.t-common .fo-rays{opacity:.7}
+.fo-res-e{position:relative;font-size:78px;line-height:1;margin:16px 0 10px;animation:fopop .65s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 8px 22px rgba(255,190,50,.45))}
+@keyframes fopop{from{transform:scale(.2) rotate(-30deg);opacity:0}}
+.fo-res-k{position:relative;display:inline-block;font-weight:800;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;padding:4px 11px;border-radius:8px;color:#2a1500;background:linear-gradient(90deg,#ffe07a,#ffb020)}
+.fo-res.t-legend .fo-res-k{font-size:19px;padding:6px 15px;animation:fojack .8s ease-in-out infinite alternate}
+.fo-res.t-epic .fo-res-k{color:#fff;background:linear-gradient(90deg,#ff5fb3,#c2127c)}
+@keyframes fojack{to{transform:scale(1.08);box-shadow:0 0 26px rgba(255,200,60,.6)}}
+.fo-res h2{position:relative;font-size:24px;margin:12px 0 6px}
+.fo-res .mut{position:relative;max-width:340px;margin:0 auto}
+.fo-box{font-size:72px;line-height:1;margin:14px 0 6px;animation:fobox .7s ease-in-out 2}
+@keyframes fobox{20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+/* админка */
+.fo-adm-i{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+textarea.bad{border-color:#ff6b81!important;animation:wdshake .35s}
 </style>
 </head>
 <body>
@@ -553,6 +690,26 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
         <div class="wheelw"><div class="pin"><svg viewBox="0 0 34 42"><path d="M17 42 3 14a14 14 0 1 1 28 0z" fill="#fff"/><circle cx="17" cy="14" r="6" fill="var(--acc)"/></svg></div>
           <div class="wh" id="wheel"></div><div class="hub"><img data-av alt=""></div></div>
         <div id="wheelBody"></div>
+      </div>
+      <div class="view fo" data-v="fortune">
+        <div class="hrow"><h1 class="fo-h"><span data-t="fo.title"></span></h1>
+          <div class="rowl"><button class="ib fo-snd" data-a="foSound" id="foSnd" data-tl="fo.sound"></button><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div></div>
+        <div class="fo-tk" id="foTk"></div>
+        <div class="fo-stage">
+          <div class="fo-wheel" id="foWheel" data-a="foWheel">
+            <div class="fo-halo"></div>
+            <svg class="fo-rim" id="foRim" viewBox="0 0 400 400" aria-hidden="true"></svg>
+            <div class="fo-rot" id="foRot"></div>
+            <div class="fo-gloss"></div>
+            <div class="fo-ptr" id="foPtr"><svg viewBox="0 0 60 78" aria-hidden="true"><defs>
+              <linearGradient id="foPg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".45" stop-color="#ffcf4a"/><stop offset="1" stop-color="#c77800"/></linearGradient>
+              <radialGradient id="foGem" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffd0dc"/><stop offset=".35" stop-color="#ff2e63"/><stop offset="1" stop-color="#7a0026"/></radialGradient></defs>
+              <path d="M30 76 6 30a25 25 0 1 1 48 0z" fill="url(#foPg)" stroke="#7a4300" stroke-width="2"/><circle cx="30" cy="27" r="12" fill="url(#foGem)" stroke="#7a4300" stroke-width="1.5"/><circle cx="26" cy="22" r="3.2" fill="#fff" opacity=".85"/></svg></div>
+            <button class="fo-hub" id="foHub" data-a="foSpin"></button>
+          </div>
+        </div>
+        <div id="foCta"></div>
+        <div id="foBody"></div>
       </div>
       <div class="view" data-v="gift"><div id="giftBody"></div></div>
       <div class="view" data-v="ach">
@@ -605,6 +762,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
           <label class="amtbig"><input id="amount" type="number" inputmode="numeric" min="10" step="1" placeholder="0" enterkeyhint="done"><span>₽</span></label>
           <div class="payhint" id="payHint"></div>
           <div class="presets" id="presets"></div>
+          <div class="fo-strip" id="payFo" hidden></div>
         </div>
         <div id="payMethods"></div>
         <button class="btn paygo" id="payGo" data-a="topup"></button>
@@ -753,6 +911,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>6.2. <b>Промокоды</b> дают скидку при оплате, дни доступа или бонус на баланс. Каждый промокод используется одним Пользователем один раз, если не указано иное; у промокода может быть срок действия и лимит активаций.</p>
   <p>6.3. <b>Колесо бонусов</b> доступно при активной подписке раз в 7 дней, участие бесплатное и не требует оплаты. Возможный выигрыш — дополнительные дни доступа к Сервису; денежных призов нет. Вероятности выигрыша определяет Исполнитель и может их менять.</p>
   <p>6.4. Бонусы, промо-дни, достижения и выигрыши не имеют денежной стоимости, не обмениваются на деньги и не возвращаются. Исполнитель вправе изменить или прекратить бонусные механики, сохранив уже начисленные дни доступа.</p>
+  <p>6.5. <b>Фортуна</b> — розыгрыш призов за пополнения баланса. За каждое пополнение от <span data-s="fomin"></span> ₽ Пользователь получает прокрут; прокруты не сгорают. Отдельной платы за участие нет: пополненные деньги остаются на балансе Пользователя и тратятся на услуги Сервиса. Список призов, вероятности их выпадения и остаток вещей опубликованы в Кабинете (раздел «Фортуна») и одинаковы для всех; результат каждого прокрута случайным образом определяет сервер Исполнителя. Денежные призы зачисляются на баланс Сервиса: ими можно оплачивать услуги, но их нельзя вывести или обменять на деньги. Дни доступа добавляются к подписке, а без подписки сохраняются в Кабинете до активации. Вещи Исполнитель отправляет бесплатно по адресу, который Пользователь укажет в Кабинете; если вещи нет в наличии, Исполнитель вправе заменить её равноценной. Налоги, если они возникают у Пользователя в связи с получением приза, Пользователь уплачивает самостоятельно. Исполнитель вправе менять призы и вероятности или прекратить розыгрыш, сохранив уже начисленные прокруты и выигрыши.</p>
   <h2>7. Бонусы за друзей и партнёрская программа</h2>
   <p>7.1. Пользователь получает персональную ссылку. Если новый человек пришёл по ссылке (или по подарку Пользователя), за каждую его покупку в Кабинете (подписка, продление, пробный период, дополнительное устройство, активированный подарок) Пользователю начисляется <span data-s="refdays"></span> доступа к Сервису: действующая подписка продлевается, а при её отсутствии дни сохраняются в Кабинете до активации Пользователем.</p>
   <p>7.1.1. Партнёрская программа — по заявке в Кабинете. Исполнитель вправе одобрить или отклонить заявку без объяснения причин, а также прекратить участие Пользователя в партнёрской программе. Партнёру вместо дней начисляется <span data-s="refpct"></span>% от каждой оплаты приглашённых им людей на партнёрский баланс.</p>
@@ -816,6 +975,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>6.2. <b>Promo codes</b> give a discount at checkout, days of access or a balance bonus. Each promo code can be used once per User unless stated otherwise; codes may have an expiry date and a usage limit.</p>
   <p>6.3. <b>The bonus wheel</b> is available with an active subscription once every 7 days; participation is free and requires no payment. Possible winnings are extra days of access to the Service; there are no cash prizes. The Provider sets and may change the odds.</p>
   <p>6.4. Bonuses, promo days, achievements and winnings have no cash value, cannot be exchanged for money and are not refundable. The Provider may change or end bonus features while keeping days already granted.</p>
+  <p>6.5. <b>Fortune</b> is a prize draw for balance top-ups. Each top-up from <span data-s="fomin"></span> ₽ gives the User one spin; spins do not expire. There is no separate fee to take part: the topped-up money stays on the User's balance and is spent on the Service. The list of prizes, their odds and the items left are published in the Cabinet (the “Fortune” section) and are the same for everyone; the result of each spin is determined at random by the Provider's server. Cash prizes are credited to the Service balance: they can be used to pay for services but cannot be withdrawn or exchanged for money. Days of access are added to the subscription, and without one they are kept in the Cabinet until activated. Items are shipped by the Provider free of charge to the address the User enters in the Cabinet; if an item is out of stock, the Provider may replace it with an equivalent one. The User pays any taxes that arise for them from receiving a prize. The Provider may change the prizes and odds or end the draw, keeping spins and winnings already granted.</p>
   <h2>7. Friend bonuses and partner program</h2>
   <p>7.1. The User gets a personal link. When a new person joins via the link (or via the User's gift), for each of that person's purchases in the Cabinet (subscription, renewal, trial, extra device, activated gift) the User is credited <span data-s="refdays"></span> of access to the Service: an active subscription is extended, and without one the days are kept in the Cabinet until the User activates them.</p>
   <p>7.1.1. The partner program is by application in the Cabinet. The Provider may approve or decline an application without giving reasons and may end the User's participation in the partner program. Instead of days, a partner is credited <span data-s="refpct"></span>% of each payment made by the people they invited to the partner balance.</p>
@@ -923,6 +1083,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
     <tr><td>Данные подписки: ключи, их сроки, названия устройств, которые вы задали, внутренний адрес в VPN-сети (10.66.66.x), ключи шифрования WireGuard для ваших устройств</td><td>Подключать ваши устройства к VPN</td></tr>
     <tr><td>Баланс и история операций: пополнения, покупки, продления, подарки, промокоды, бонусы</td><td>Учёт оплат, квитанции, возвраты</td></tr>
     <tr><td>Партнёрская программа: кто кого пригласил, начисления, заявки на вывод и реквизиты, которые вы указали для выплаты</td><td>Начислять и выплачивать партнёрский заработок</td></tr>
+    <tr><td>Фортуна: прокруты и выигрыши; если выиграли вещь — имя получателя, телефон и адрес доставки, которые вы указали сами</td><td>Проводить розыгрыш и отправить ваш приз</td></tr>
     <tr><td>Сообщения и фото, которые вы отправляете в поддержку</td><td>Отвечать на ваши вопросы</td></tr>
     <tr><td>Объём трафика по каждому ключу за день (в байтах) и время последнего подключения</td><td>Показывать вам статистику и статус «в сети», следить за честным использованием</td></tr>
     <tr><td>Настройки кабинета: язык, тема, полноэкранный режим (хранятся на вашем устройстве и в облаке Telegram)</td><td>Сохранять ваш выбор</td></tr>
@@ -945,6 +1106,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
     <li><b>Telegram</b> — платформа, через которую работает бот и кабинет; обрабатывает данные по своей политике конфиденциальности.</li>
     <li><b>Хостинг-провайдер</b> — наш сервер находится в Алматы, Республика Казахстан.</li>
     <li><b>Платёжный сервис</b> — при оплате, в объёме, нужном для проведения платежа.</li>
+    <li><b>Служба доставки</b> — имя, телефон и адрес получателя, только чтобы доставить выигранный в Фортуне приз.</li>
     <li><b>Государственные органы</b> — только по законному требованию и только те данные, которые у нас есть (мы не храним журналы посещений).</li>
   </ul>
   <p>Мы не продаём и не передаём данные для рекламы.</p>
@@ -955,6 +1117,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
     <tr><td>Сведения об истёкшем ключе на сервере ключей</td><td>30 дней после окончания срока</td></tr>
     <tr><td>Записи об оплатах</td><td>Без ID и имени, сколько требует закон (до 5 лет)</td></tr>
     <tr><td>Незавершённая заявка на выплату</td><td>До завершения выплаты</td></tr>
+    <tr><td>Адрес доставки приза Фортуны</td><td>До отправки приза и 30 дней после, затем стирается</td></tr>
     <tr><td>Хеш для защиты пробного периода</td><td>Бессрочно, без возможности восстановить ID</td></tr>
   </tbody></table>
   <p>Данные хранятся на сервере в Республике Казахстан.</p>
@@ -982,6 +1145,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
     <tr><td>Subscription data: keys and their expiry, device names you set, your internal VPN address (10.66.66.x), WireGuard encryption keys for your devices</td><td>To connect your devices to the VPN</td></tr>
     <tr><td>Balance and transaction history: top-ups, purchases, renewals, gifts, promo codes, bonuses</td><td>Payment records, receipts, refunds</td></tr>
     <tr><td>Partner program: who invited whom, earnings, payout requests and the payout details you provide</td><td>To credit and pay partner earnings</td></tr>
+    <tr><td>Fortune: spins and winnings; if you win an item — the recipient's name, phone and delivery address you enter yourself</td><td>To run the prize draw and ship your prize</td></tr>
     <tr><td>Messages and photos you send to support</td><td>To answer your questions</td></tr>
     <tr><td>Daily traffic volume per key (in bytes) and the time of the last connection</td><td>To show you statistics and online status, and to keep usage fair</td></tr>
     <tr><td>Cabinet settings: language, theme, full screen (stored on your device and in Telegram cloud storage)</td><td>To remember your choices</td></tr>
@@ -1004,6 +1168,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
     <li><b>Telegram</b> — the platform the bot and cabinet run on; it processes data under its own privacy policy.</li>
     <li><b>Hosting provider</b> — our server is located in Almaty, Republic of Kazakhstan.</li>
     <li><b>Payment service</b> — when you pay, to the extent needed to process the payment.</li>
+    <li><b>Delivery service</b> — the recipient's name, phone and address, only to deliver a prize won in Fortune.</li>
     <li><b>Authorities</b> — only upon a lawful request and only data we actually have (we keep no browsing logs).</li>
   </ul>
   <p>We do not sell data or share it for advertising.</p>
@@ -1014,6 +1179,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
     <tr><td>Expired key record on the key server</td><td>30 days after expiry</td></tr>
     <tr><td>Payment records</td><td>Without ID and name, as long as the law requires (up to 5 years)</td></tr>
     <tr><td>An unfinished payout request</td><td>Until the payout is completed</td></tr>
+    <tr><td>A Fortune prize delivery address</td><td>Until the prize is shipped and 30 days after, then erased</td></tr>
     <tr><td>Trial-protection hash</td><td>Indefinitely, the ID cannot be recovered from it</td></tr>
   </tbody></table>
   <p>Data is stored on a server in the Republic of Kazakhstan.</p>
@@ -1049,11 +1215,13 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
     <li>Баланс, партнёрский заработок и неиспользованные дни подписки — без возврата. Если нужен возврат, сначала запросите его по <a data-doc="refund">Политике возврата</a>.</li>
     <li>Переписка с поддержкой и отправленные фото.</li>
     <li>Связи партнёрской программы и имя в отправленных вами подарках.</li>
+    <li>Прокруты Фортуны и адреса доставки призов (кроме приза, который уже собираем к отправке).</li>
   </ul>
   <h2>Что остаётся</h2>
   <ul>
     <li>Записи об оплатах — без ID и имени, столько, сколько требует закон (до 5 лет).</li>
     <li>Незавершённая заявка на выплату — до её завершения, чтобы мы могли перевести вам деньги.</li>
+    <li>Адрес приза Фортуны, который уже собираем к отправке, — до отправки, затем стирается.</li>
     <li>Необратимый хеш ID — чтобы пробный период не выдавался повторно.</li>
     <li>Статистика трафика по удалённым ключам — обезличена и стирается автоматически в течение 62 дней.</li>
   </ul>
@@ -1082,11 +1250,13 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
     <li>Balance, partner earnings and unused subscription days — without a refund. If you need a refund, request it first under the <a data-doc="refund">Refund Policy</a>.</li>
     <li>Your support chat and photos you sent.</li>
     <li>Partner program links and your name on gifts you sent.</li>
+    <li>Fortune spins and prize delivery addresses (except a prize already being prepared for shipping).</li>
   </ul>
   <h2>What remains</h2>
   <ul>
     <li>Payment records — without ID and name, as long as the law requires (up to 5 years).</li>
     <li>An unfinished payout request — until it is completed, so we can send you the money.</li>
+    <li>The address of a Fortune prize already being prepared for shipping — until it is shipped, then erased.</li>
     <li>An irreversible ID hash — so the trial isn't given again.</li>
     <li>Traffic statistics of deleted keys — anonymous and erased automatically within 62 days.</li>
   </ul>
@@ -1758,6 +1928,104 @@ const L = {
 "au.paid": ["Это оплата — учесть в выручке", "Бұл төлем — түсімге есептеу", "This is a payment — count as revenue"],
 "au.credit_n": ["Человек получит сообщение о пополнении. Списать больше, чем на балансе, нельзя.", "Адамға толықтыру туралы хабарлама келеді. Баланстағыдан артық шегеруге болмайды.", "The person gets a top-up message. You can't deduct more than the balance."],
 
+// ── Фортуна ──
+"fo.title": ["Фортуна", "Фортуна", "Fortune"],
+"fo.sound": ["Звук", "Дыбыс", "Sound"],
+"fo.live": ["Выигрыши", "Ұтыстар", "Wins"],
+"fo.tk_empty": ["Главные призы ещё ждут победителя — может, это вы?", "Басты жүлделер әлі жеңімпазын күтуде — бәлкім, бұл сіз шығарсыз?", "The top prizes are still waiting for a winner — maybe it's you?"],
+"fo.spin": ["Крутить", "Айналдыр", "Spin"],
+"fo.luck": ["Удачи!", "Сәттілік!", "Good luck!"],
+"fo.hub0": ["Пополни", "Толықтыр", "Top up"],
+"fo.hub0_s": ["от {m} ₽", "{m} ₽-ден", "from {m} ₽"],
+"fo.cta": ["Крутить Фортуну", "Фортунаны айналдыру", "Spin the Fortune"],
+"fo.cta0": ["Пополнить от {m} ₽ и крутить", "{m} ₽-ден толықтырып, айналдыру", "Top up from {m} ₽ and spin"],
+"fo.spinning": ["Крутим… удачи!", "Айналып жатыр… сәттілік!", "Spinning… good luck!"],
+"fo.spins_w": [["прокрут", "прокрута", "прокрутов"], ["айналдыру"], ["spin", "spins"]],
+"fo.have": ["У вас {s}", "Сізде {s}", "You have {s}"],
+"fo.got": ["Всего получено: {n}", "Барлығы алынды: {n}", "Received in total: {n}"],
+"fo.no_spins": ["Прокрутов нет — пополните баланс от {m} ₽", "Айналдыру жоқ — балансты {m} ₽-ден толықтырыңыз", "No spins — top up from {m} ₽"],
+"fo.bn_t": ["Разыгрываем {x}", "{x} ұтып алыңыз", "Win {x}"],
+"fo.and": [" и ", " және ", " and "],
+"fo.bn_s0": ["+{s} за каждое пополнение от {m} ₽", "{m} ₽-ден әр толықтыруға +{s}", "+{s} for every top-up from {m} ₽"],
+"fo.bn_s1": ["У вас {s} — крутите!", "Сізде {s} бар — айналдырыңыз!", "You have {s} — spin now!"],
+"fo.strip": ["+{s} Фортуны за пополнение от {m} ₽", "{m} ₽-ден толықтыруға Фортунаның +{s}", "+{s} of Fortune for a top-up from {m} ₽"],
+"fo.strip_ok": ["Этот платёж даст +{s} Фортуны", "Бұл төлем Фортунаның +{s} береді", "This payment gives +{s} of Fortune"],
+"fo.paid_btn": ["Крутить Фортуну · ×{n}", "Фортунаны айналдыру · ×{n}", "Spin the Fortune · ×{n}"],
+"fo.odds": ["Призы и шансы", "Жүлделер мен мүмкіндіктер", "Prizes and odds"],
+"fo.odds_s": ["Сектора на колесе одинаковые — для красоты. Настоящие шансы здесь: их считает сервер, для всех одинаково.", "Дөңгелектегі секторлар бірдей — әдемілік үшін. Нақты мүмкіндіктер осында: оларды сервер есептейді, бәріне бірдей.", "The wheel's sectors are equal just for looks. The real odds are here: the server calculates them, the same for everyone."],
+"fo.any": ["Шанс выиграть хоть что-то — {p}%", "Бірдеңе ұту мүмкіндігі — {p}%", "Chance to win something — {p}%"],
+"fo.one_in": ["1 из {n}", "{n} ішінен 1", "1 in {n}"],
+"fo.left": ["осталось {a} из {b}", "{b} ішінен {a} қалды", "{a} of {b} left"],
+"fo.sold_all": ["все {b} разыграны", "{b} түгел ұтылды", "all {b} won"],
+"fo.sold_short": ["РАЗОБРАЛИ", "ТАУСЫЛДЫ", "SOLD OUT"],
+"fr.legend": ["Легенда", "Аңыз", "Legend"],
+"fr.epic": ["Эпик", "Эпик", "Epic"],
+"fr.rare": ["Редкий", "Сирек", "Rare"],
+"fr.common": ["Частый", "Жиі", "Common"],
+"fr.empty": ["Пусто", "Бос", "Empty"],
+"fr.sold": ["Разобрали", "Таусылды", "Sold out"],
+"fo.empty": ["Пустой ящик", "Бос жәшік", "Empty box"],
+"fo.empty_short": ["ПУСТО", "БОС", "EMPTY"],
+"fo.days_n": ["+{d} VPN", "+{d} VPN", "+{d} of VPN"],
+"fp.iphone": ["iPhone", "iPhone", "iPhone"],
+"fp.airpods": ["AirPods", "AirPods", "AirPods"],
+"fp.hoodie": ["Худи MAGGA", "MAGGA худиі", "MAGGA hoodie"],
+"fp.cap": ["Кепка MAGGA", "MAGGA кепкасы", "MAGGA cap"],
+"fp.mug": ["Термокружка MAGGA", "MAGGA термокружкасы", "MAGGA travel mug"],
+"fp.socks": ["Носки с мишкой", "Аю суреті бар шұлық", "Bear socks"],
+"fp.stickers": ["Наклейки MAGGA", "MAGGA жапсырмалары", "MAGGA stickers"],
+"fps.hoodie": ["Худи", "Худи", "Hoodie"],
+"fps.cap": ["Кепка", "Кепка", "Cap"],
+"fps.mug": ["Кружка", "Кружка", "Mug"],
+"fps.socks": ["Носки", "Шұлық", "Socks"],
+"fps.stickers": ["Стикеры", "Стикер", "Stickers"],
+"fo.how": ["Как получить прокрут", "Айналдыруды қалай алуға болады", "How to get a spin"],
+"fo.how1": ["Пополните баланс от {m} ₽ — по СБП или картой", "Балансты {m} ₽-ден толықтырыңыз — СБП немесе карта арқылы", "Top up your balance from {m} ₽ — via SBP or card"],
+"fo.how2": ["За каждое такое пополнение — +{s}", "Әр осындай толықтыруға — +{s}", "Every such top-up gives +{s}"],
+"fo.how3": ["Крутите, когда удобно: прокруты не сгорают", "Ыңғайлы кезде айналдырыңыз: айналдырулар жанып кетпейді", "Spin whenever you like: spins never expire"],
+"fo.topup": ["Пополнить от {m} ₽", "{m} ₽-ден толықтыру", "Top up from {m} ₽"],
+"fo.rules": ["Деньги из Фортуны зачисляются на баланс VPN: ими можно оплатить подписку, но нельзя вывести. Дни VPN сразу добавляются к подписке. Вещи отправляем бесплатно, когда вы укажете адрес.", "Фортунадағы ақша VPN балансына түседі: онымен жазылымға төлеуге болады, бірақ шығаруға болмайды. VPN күндері жазылымға бірден қосылады. Заттарды мекенжайды көрсеткен соң тегін жібереміз.", "Fortune money goes to your VPN balance: you can pay for a subscription with it, but you can't withdraw it. VPN days are added to your subscription right away. Items ship for free once you enter your address."],
+"fo.total": ["Всего крутили: {n}.", "Барлығы айналдырды: {n}.", "Total spins: {n}."],
+"fo.bank_t": ["{d} ждут вас", "{d} сізді күтуде", "{d} waiting for you"],
+"fo.bank_s": ["Вы выиграли дни, когда подписки не было. Заберите — продлим подписку или пришлём ключ.", "Жазылым жоқ кезде күндер ұттыңыз. Алыңыз — жазылымды ұзартамыз немесе кілт жібереміз.", "You won days while you had no subscription. Claim them — we'll extend your subscription or send a key."],
+"fo.bank_go": ["Забрать {d}", "{d} алу", "Claim {d}"],
+"fo.mine": ["Мои призы", "Менің жүлделерім", "My prizes"],
+"fo.st_info": ["Нужен адрес", "Мекенжай керек", "Address needed"],
+"fo.st_accepted": ["Готовим отправку", "Жіберуге дайындап жатырмыз", "Preparing to ship"],
+"fo.st_sent": ["Отправлено", "Жіберілді", "Shipped"],
+"fo.addr_btn": ["Указать адрес", "Мекенжайды көрсету", "Enter address"],
+"fo.addr_t": ["Куда доставить {x}?", "{x} қайда жеткізейік?", "Where should we send {x}?"],
+"fo.addr_s": ["Отправим бесплатно и напишем в боте, когда посылка уйдёт.", "Тегін жібереміз және сәлемдеме кеткенде ботқа жазамыз.", "Shipping is free — we'll message you in the bot when it's sent."],
+"fo.f_name": ["Получатель: имя и фамилия", "Алушы: аты-жөні", "Recipient: full name"],
+"fo.f_phone": ["Телефон для доставки", "Жеткізу үшін телефон", "Phone for delivery"],
+"fo.f_addr": ["Адрес доставки", "Жеткізу мекенжайы", "Delivery address"],
+"fo.f_addr_ph": ["Город, улица, дом, квартира, индекс", "Қала, көше, үй, пәтер, индекс", "City, street, house, apartment, postcode"],
+"fo.f_go": ["Отправить адрес", "Мекенжайды жіберу", "Send address"],
+"fo.f_note": ["Адрес увидит только администратор — чтобы отправить приз.", "Мекенжайды тек әкімші көреді — жүлдені жіберу үшін.", "Only the admin sees your address — to ship your prize."],
+"fo.e_name": ["Напишите имя получателя", "Алушының атын жазыңыз", "Enter the recipient's name"],
+"fo.e_phone": ["Проверьте номер телефона", "Телефон нөмірін тексеріңіз", "Check the phone number"],
+"fo.e_addr": ["Напишите адрес полностью: город, улица, дом", "Мекенжайды толық жазыңыз: қала, көше, үй", "Enter the full address: city, street, house"],
+"t.fo_addr": ["Адрес принят — отправим и напишем в боте", "Мекенжай қабылданды — жіберіп, ботқа жазамыз", "Address received — we'll ship it and message you in the bot"],
+"fo.win": ["Выигрыш!", "Ұтыс!", "You won!"],
+"fo.jackpot": ["Джекпот!", "Джекпот!", "Jackpot!"],
+"fo.r_money": ["{s} уже на балансе VPN — можно оплатить подписку.", "{s} VPN балансыңызда — жазылымға төлеуге болады.", "{s} is already on your VPN balance — use it for your subscription."],
+"fo.r_days": ["Подписка продлена до {d}.", "Жазылым {d} дейін ұзартылды.", "Your subscription now runs until {d}."],
+"fo.r_bank": ["Подписки сейчас нет — дни ждут вас в Фортуне. Заберите их, и придёт ключ.", "Қазір жазылым жоқ — күндер Фортунада күтуде. Алыңыз, кілт келеді.", "You have no subscription right now — the days are waiting in Fortune. Claim them and you'll get a key."],
+"fo.r_item": ["Напишите, куда доставить, — отправим бесплатно.", "Қайда жеткізу керегін жазыңыз — тегін жібереміз.", "Tell us where to send it — shipping is free."],
+"fo.again": ["Крутить ещё · ×{n}", "Тағы айналдыру · ×{n}", "Spin again · ×{n}"],
+"fo.more": ["Ещё прокрут — пополнить от {m} ₽", "Тағы айналдыру — {m} ₽-ден толықтыру", "One more spin — top up from {m} ₽"],
+"fo.e1": ["Ящик открыли — а там только воздух и немного надежды.", "Жәшікті аштық — ішінде тек ауа мен аздаған үміт.", "We opened the box — just air and a little hope inside."],
+"fo.e2": ["Пусто! Зато главные призы всё ещё в игре.", "Бос! Есесіне басты жүлделер әлі ойында.", "Empty! But the top prizes are still in play."],
+"fo.e3": ["Мишка заглянул в ящик: ничего. Даже крошек.", "Аю жәшікке қарады: ештеңе жоқ. Тіпті үгінді де.", "The bear checked the box: nothing. Not even crumbs."],
+"fo.e4": ["Удача ушла на кофе. Скоро вернётся!", "Сәттілік кофе ішуге кетті. Жақында оралады!", "Luck went out for coffee. Back soon!"],
+"fo.e5": ["Почти! Следующий ящик выглядит увереннее.", "Сәл қалды! Келесі жәшік сенімдірек көрінеді.", "So close! The next box looks more promising."],
+"op.fortune": ["Фортуна · {x}", "Фортуна · {x}", "Fortune · {x}"],
+"op.fortune_claim": ["Дни из Фортуны получены", "Фортуна күндері алынды", "Fortune days claimed"],
+"op.bank_fo": ["ждёт в «Фортуне»", "«Фортунада» күтуде", "waiting in Fortune"],
+"adm.fo": ["Фортуна", "Фортуна", "Fortune"],
+"adm.fo_s": ["крутили {n} · на балансы {s}", "айналдырды {n} · балансқа {s}", "spins {n} · to balances {s}"],
+"adm.fo_wait": ["Ждут адрес: {a} · к отправке: {b}", "Мекенжай күтуде: {a} · жіберуге: {b}", "Waiting for address: {a} · to ship: {b}"],
+"adm.fo_hint": ["Адреса для доставки приходят вам в бот — с кнопкой «Отправлено».", "Жеткізу мекенжайлары ботқа келеді — «Жіберілді» батырмасымен.", "Delivery addresses come to you in the bot — with a “Shipped” button."],
 // ── Сообщения ──
 "t.copied": ["Скопировано", "Көшірілді", "Copied"],
 "t.copy_fail": ["Не удалось скопировать", "Көшіру мүмкін болмады", "Couldn't copy"],
@@ -1794,7 +2062,7 @@ const L = {
 // api: адрес API бота по HTTPS, без слэша в конце. Пусто = демо-режим.
 const CFG = { api:"https://195-210-47-36.sslip.io", bot:"maggavpnbot", web:"https://bahytbaek2314.github.io/magga-app/" };
 // Кто оказывает услугу — для документов. Имени владельца нет: в документах «сервис MAGGA VPN».
-const SELLER = { name:"", iin:"", email:"maggasuport@gmail.com", date:{ru:"6 декабря 2026 г.", kk:"2026 жылғы 6 желтоқсан", en:"6 December 2026"} };
+const SELLER = { name:"", iin:"", email:"maggasuport@gmail.com", date:{ru:"13 декабря 2026 г.", kk:"2026 жылғы 13 желтоқсан", en:"13 December 2026"} };
 const STORE = { ios:"https://apps.apple.com/app/wireguard/id1441195209", mac:"https://apps.apple.com/app/wireguard/id1451685025",
                 win:"https://download.wireguard.com/windows-client/wireguard-installer.exe" };
 
@@ -1824,7 +2092,8 @@ const IC = {
  percent:"M19 5 5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
  signal:"M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16", server:"M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01", up:"M12 19V5M5 12l7-7 7 7", dn:"M12 5v14M19 12l-7 7-7-7",
  sparkle:"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z",
- ext:"M14 3h7v7M10 14 21 3M21 14v7H3V3h7", dots:"M5 12h.01M12 12h.01M19 12h.01", moon:"M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z", sbp:"M4 4l8 4.5L20 4v16l-8-4.5L4 20zM12 8.5v7"
+ ext:"M14 3h7v7M10 14 21 3M21 14v7H3V3h7", dots:"M5 12h.01M12 12h.01M19 12h.01", moon:"M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z", sbp:"M4 4l8 4.5L20 4v16l-8-4.5L4 20zM12 8.5v7",
+ vol:"M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13", mute:"M11 5 6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5"
 };
 const icon = (n, cls) => '<svg viewBox="0 0 24 24" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '><path d="' + (IC[n] || IC.info) + '"/></svg>';
 function icons(root){ (root || document).querySelectorAll("i[data-ic]").forEach(el => { el.outerHTML = icon(el.dataset.ic); }); }
@@ -2109,7 +2378,7 @@ function demoState(){
       {id: 12, ts: ts(-70), kind: "trial", rub: -10, days: 7, devs: 1},
     ],
     gifts: [{code: "GDEMO12345", days: 30, devs: 1, ts: ts(-9), rub: 299, used: false, used_name: "", link: "https://t.me/" + CFG.bot + "?start=gift_GDEMO12345", note: ""}],
-    wheel: {can: true, next: 0, sub: true, prizes: [0, 1, 2, 3, 7], last: 2, won: 2},
+    wheel: {can: true, next: 0, sub: true, prizes: [0, 1, 2, 3, 7], last: 2, won: 2}, fortune: foDemoInfo(),
     achievements: [{id: "start", p: 1, t: 1}, {id: "month", p: 30, t: 30}, {id: "quarter", p: 64, t: 90}, {id: "year", p: 64, t: 365}, {id: "friend", p: 1, t: 1}, {id: "friends3", p: 3, t: 3},
       {id: "friends10", p: 4, t: 10}, {id: "gift", p: 1, t: 1}, {id: "lucky", p: 1, t: 1}, {id: "family", p: 2, t: 3}, {id: "loyal", p: 1, t: 1}],
     downloads: {android: "#", windows: "#"}, card: true, pay_methods: ["sbp", "card"],
@@ -2159,7 +2428,7 @@ async function loadTraffic(){
 const TABS = ["home", "plans", "wallet", "friends", "help"];
 let curTab = "home", prevTab = "home";
 const curView = {home: "main", plans: "list", wallet: "main", friends: "main", help: "main", profile: "main", admin: "main"};
-const PARENT = { home: {connect: "main", wheel: "main", gift: "main", ach: "main"}, plans: {checkout: "list"}, wallet: {pay: "main"},
+const PARENT = { home: {connect: "main", wheel: "main", fortune: "main", gift: "main", ach: "main"}, plans: {checkout: "list"}, wallet: {pay: "main"},
                  help: {chat: "main", docs: "main", doc: "docs", sup: "main"}, admin: {payouts: "main", broadcast: "main", promos: "main", user: "main"} };
 const DEFAULT_VIEW = {plans: "list"};
 let payBack = null;  // куда вернуться после пополнения
@@ -2218,7 +2487,8 @@ function onView(tab, v){
   app.classList.toggle("chatmode", tab === "help" && v === "chat");
   app.classList.toggle("paymode", tab === "plans" && v === "checkout");
   if (tab !== "help" || v !== "chat") SUP.timerOff = true;
-  if (tab === "home") { if (v === "main") renderHome(); if (v === "connect") renderConnect(); if (v === "wheel") renderWheel(); if (v === "ach") renderAch(); }
+  foMode(tab === "home" && v === "fortune");
+  if (tab === "home") { if (v === "main") renderHome(); if (v === "connect") renderConnect(); if (v === "wheel") renderWheel(); if (v === "fortune") renderFortune(); if (v === "ach") renderAch(); }
   if (tab === "plans") { if (v === "list") { renderDevices(); loadTraffic(); } if (v === "checkout") renderCheckout(); }
   if (tab === "wallet") { if (v === "main") renderWallet(); if (v === "pay") renderPay(); }
   if (tab === "friends") { renderFriends(); loadPartner(); }
@@ -2237,7 +2507,7 @@ document.addEventListener("click", e => {
   if (act && ACT[act.dataset.a]) { e.preventDefault(); return ACT[act.dataset.a](act, e); }
 });
 document.addEventListener("pointerdown", e => {
-  if (e.target.closest(".btn,.tile,.qa button,.per,button.li,.seg button,.themes button,.ib,.me-btn,.preset,.method,.dev .acts button,.linkbtn,.step button")) H.tap();
+  if (e.target.closest(".btn,.tile,.fo-bn,.qa button,.per,button.li,.seg button,.themes button,.ib,.me-btn,.preset,.method,.dev .acts button,.linkbtn,.step button")) H.tap();
 }, {passive: true});
 $("scroller").addEventListener("scroll", () => $("top").classList.toggle("sh", $("scroller").scrollTop > 4), {passive: true});
 
@@ -2245,7 +2515,7 @@ $("scroller").addEventListener("scroll", () => $("top").classList.toggle("sh", $
 function renderAll(){
   renderTop();
   const v = curView[curTab];
-  if (curTab === "home") { if (v === "main") renderHome(); if (v === "connect") renderConnect(); if (v === "wheel") renderWheel(); if (v === "ach") renderAch(); if (v === "gift") renderGift(); }
+  if (curTab === "home") { if (v === "main") renderHome(); if (v === "connect") renderConnect(); if (v === "wheel") renderWheel(); if (v === "fortune") renderFortune(); if (v === "ach") renderAch(); if (v === "gift") renderGift(); }
   if (curTab === "plans") { if (v === "list") renderDevices(); else renderCheckout(); }
   if (curTab === "wallet") { if (v === "main") renderWallet(); else renderPay(); }
   if (curTab === "friends") renderFriends();
@@ -2307,7 +2577,7 @@ function renderHome(){
   const done = (S.achievements || []).filter(a => a.p >= a.t).length, all = (S.achievements || []).length || ACH_LIST.length;
   const w = S.wheel || {};
   let h = '<h1>' + esc(name ? t("home.hello", {name}) : t("home.hello0")) + '</h1>';
-  h += LOADED ? heroHtml() : '<div class="card hero c"><div class="ringw skel" style="border-radius:50%"></div><div class="skel" style="height:48px"></div></div>';
+  h += LOADED ? heroHtml() + foBannerHtml() : '<div class="card hero c"><div class="ringw skel" style="border-radius:50%"></div><div class="skel" style="height:48px"></div></div>';
   h += '<div class="qa">' +
     '<button data-go="home/connect"><span class="qi blue">' + icon("bolt") + '</span><b>' + esc(t("qa.connect")) + '</b><span>' + esc(t("qa.connect_s")) + '</span></button>' +
     '<button data-go="home/wheel"><span class="qi gold">' + icon("wheel") + '</span><b>' + esc(t("qa.wheel")) + '</b><span>' + esc(w.can ? t("qa.wheel_can") : w.sub ? t("qa.wheel_wait", {t: countdown(w.next)}) : t("qa.wheel_s")) + '</span>' +
@@ -2425,6 +2695,383 @@ async function spin(btn){
     if (!LIVE) S.devices.forEach(d => d.until_iso = new Date(new Date(d.until_iso).getTime() + r.days * 86400000).toISOString());
   } else { H.warn(); sheet('<div class="c"><h2>' + esc(t("wheel.miss_t")) + '</h2><div class="mut">' + esc(t("wheel.miss_s")) + '</div><button class="btn o mt2" data-a="sheetX">' + esc(t("a.ok")) + '</button></div>'); }
   renderWheel(); if (LIVE) refresh(true);
+}
+
+// ── Фортуна: прокрут за каждое пополнение от 100 ₽, большое колесо, честные шансы ──
+// Шансы и остатки присылает сервер (FORTUNE_PRIZES в bot.py). Сектора одинаковые для красоты, выигрыш решает сервер.
+const FO0 = {spins: 0, got: 0, bank: 0, min: 100, per: 1, prizes: [], recent: [], claims: [], total: 0};
+const FO = () => Object.assign({}, FO0, S.fortune || {});
+const foPrize = id => (FO().prizes || []).find(p => p.id === id) || null;
+const spinsTxt = n => n + " " + t("fo.spins_w", {n});
+const nb = s => String(s).replace(/ ₽/g, "\u00a0₽");  // «₽» не переносится на отдельную строку
+// Редкость по шансу: легенда ≤ 0,01 %, эпик ≤ 0,1 %, редкий ≤ 1 %, остальное — частый
+function foTier(p){
+  if (!p || p.kind === "empty") return "empty";
+  if (p.left === 0) return "sold";
+  const c = Number(p.chance) || 0;
+  return c <= 0.01 ? "legend" : c <= 0.1 ? "epic" : c <= 1 ? "rare" : "common";
+}
+function foName(p){
+  if (!p) return "";
+  if (p.kind === "money") return money(p.value);
+  if (p.kind === "days") return t("fo.days_n", {d: days(p.value)});
+  if (p.kind === "empty") return t("fo.empty");
+  return L["fp." + p.id] ? t("fp." + p.id) : (p.title || p.id);
+}
+function foShort(p){
+  if (p.kind === "money") return p.value >= 1000 ? +(p.value / 1000).toFixed(1) + "K ₽" : p.value + " ₽";
+  if (p.kind === "days") return "+" + p.value + " " + t("u.days_short", {n: p.value});
+  if (p.kind === "empty") return t("fo.empty_short");
+  return L["fps." + p.id] ? t("fps." + p.id) : foName(p);
+}
+function foPct(c){
+  c = Number(c) || 0;
+  let s = c >= 10 ? c.toFixed(1) : c >= 1 ? c.toFixed(2) : c > 0 ? c.toPrecision(2) : "0";
+  if (/e/i.test(s)) s = c.toFixed(6);
+  if (s.includes(".")) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  return LANG === "en" ? s : s.replace(".", ",");
+}
+// Сектора: призы по порядку из bot.py, пустой ящик — после каждого четвёртого
+function foSegs(){
+  const all = FO().prizes || [], P = all.filter(p => p.kind !== "empty" && (p.chance > 0 || p.left === 0));
+  if (!P.length) return [];
+  const E = all.find(p => p.kind === "empty") || {id: "empty", kind: "empty", value: 0, emoji: "📦", chance: 0};
+  const nE = E.chance > 0 ? Math.max(1, Math.round(P.length / 4)) : 0, step = nE ? Math.ceil(P.length / nE) : 0;
+  let out = [];
+  P.forEach((p, i) => { out.push(p); if (step && (i + 1) % step === 0) out.push(E); });
+  if (nE && !out.some(s => s.kind === "empty")) out.push(E);
+  while (out.length < 8) out = out.concat(out.slice(0, 8 - out.length));
+  return out;
+}
+const FO_FILL = {legend: ["#5c3300", "#d99a12", "#ffd659", "#fff2bd"], epic: ["#40052b", "#ad1176", "#ff3fa4", "#ffa8d6"], rare: ["#150b40", "#4628c8", "#8b68ff", "#cdbcff"],
+  c1: ["#2e030d", "#991134", "#df254e", "#ff8a9f"], c2: ["#021e26", "#0a6070", "#139cab", "#8ee6ec"], empty: ["#060308", "#120b16", "#201726", "#33283b"], sold: ["#0a0a0c", "#19191d", "#28282e", "#3a3a42"]};
+const FO_INK = {legend: "#2a1500", epic: "#fff", rare: "#fff", c1: "#fff", c2: "#fff", empty: "#a897b2", sold: "#86818c"};
+function foWheelSvg(segs, mini){
+  const n = segs.length, A = 360 / n, R = 182, pre = mini ? "fom" : "fo";
+  const xy = (r, a) => [(200 + r * Math.sin(a * Math.PI / 180)).toFixed(2), (200 - r * Math.cos(a * Math.PI / 180)).toFixed(2)];
+  let defs = "", wedges = "", sep = "", pins = "", txt = "", cc = 0;
+  for (const k in FO_FILL) { const c = FO_FILL[k];
+    defs += '<radialGradient id="' + pre + k + '" cx="200" cy="200" r="' + R + '" gradientUnits="userSpaceOnUse"><stop offset=".2" stop-color="' + c[0] + '"/><stop offset=".56" stop-color="' + c[1] + '"/><stop offset=".88" stop-color="' + c[2] + '"/><stop offset="1" stop-color="' + c[3] + '"/></radialGradient>'; }
+  segs.forEach((p, i) => {
+    const tier = foTier(p), k = tier === "common" ? (cc++ % 2 ? "c2" : "c1") : tier, a0 = i * A, m = a0 + A / 2, s0 = xy(R, a0), s1 = xy(R, a0 + A);
+    wedges += '<path d="M200 200L' + s0.join(" ") + 'A' + R + ' ' + R + ' 0 0 1 ' + s1.join(" ") + 'Z" fill="url(#' + pre + k + ')"/>';
+    sep += 'M200 200L' + s0.join(" ");
+    if (mini) return;
+    const pn = xy(171, a0), e = xy(150, m), l = xy(104, m), label = tier === "sold" ? t("fo.sold_short") : foShort(p);
+    pins += '<circle cx="' + pn[0] + '" cy="' + pn[1] + '" r="3.3"/>';
+    txt += '<text class="fe' + (tier === "sold" ? " off" : "") + '" x="' + e[0] + '" y="' + e[1] + '" transform="rotate(' + m.toFixed(2) + ' ' + e.join(" ") + ')">' + esc(p.emoji) + '</text>' +
+      '<text class="fl" x="' + l[0] + '" y="' + l[1] + '" fill="' + FO_INK[k] + '" transform="rotate(' + (m - 90).toFixed(2) + ' ' + l.join(" ") + ')"' +
+      (label.length > 6 ? ' textLength="' + Math.min(58, label.length * 8.4).toFixed(0) + '" lengthAdjust="spacingAndGlyphs"' : '') + '>' + esc(label) + '</text>';
+  });
+  return '<svg viewBox="0 0 400 400" aria-hidden="true"><defs>' + defs + '</defs>' + wedges +
+    '<path d="' + sep + '" stroke="rgba(255,222,140,.6)" stroke-width="' + (mini ? 3 : 1.4) + '"/>' +
+    (mini ? '' : '<g fill="#ffe08a" stroke="#6b3900" stroke-width="1">' + pins + '</g>' + txt) + '</svg>';
+}
+function foRimSvg(){
+  let s = '<defs><linearGradient id="foRimG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".28" stop-color="#ffc93c"/><stop offset=".55" stop-color="#a86200"/>' +
+    '<stop offset=".8" stop-color="#ffd45e"/><stop offset="1" stop-color="#7d4700"/></linearGradient></defs>' +
+    '<circle cx="200" cy="200" r="190" fill="none" stroke="url(#foRimG)" stroke-width="19"/>' +
+    '<circle cx="200" cy="200" r="199" fill="none" stroke="#4a2400" stroke-width="2"/><circle cx="200" cy="200" r="180.5" fill="none" stroke="#4a2400" stroke-width="2.4"/>';
+  for (let k = 0; k < 24; k++) {
+    const a = k * 15 * Math.PI / 180, x = (200 + 190 * Math.sin(a)).toFixed(1), y = (200 - 190 * Math.cos(a)).toFixed(1);
+    s += '<circle cx="' + x + '" cy="' + y + '" r="7.6" fill="rgba(255,236,170,.2)"/><circle class="bb b' + (k % 2) + '" cx="' + x + '" cy="' + y + '" r="4.4"/>';
+  }
+  return s;
+}
+
+// Колесо собираем заново только когда меняется набор секторов (и никогда — во время прокрута)
+let FO_SPIN = false, FO_ROT = 0, FO_SEGS = [], FO_SIG = "", FO_TK = "", FO_WAS = false;
+function foApply(){ $("foRot").style.transform = "rotate(" + FO_ROT.toFixed(3) + "deg)"; }
+function foBuild(force){
+  if (FO_SPIN && !force) return;
+  const segs = foSegs(), sig = segs.map(s => s.id + (s.left === 0 ? "!" : "")).join(",") + "|" + LANG;
+  if (!$("foRim").firstChild) $("foRim").innerHTML = foRimSvg();
+  if (sig === FO_SIG && $("foRot").firstChild) return;
+  if (!FO_SEGS.length && segs.length && !FO_ROT) FO_ROT = 360 - 180 / segs.length;
+  FO_SIG = sig; FO_SEGS = segs;
+  $("foRot").innerHTML = segs.length ? foWheelSvg(segs) : "";
+  foApply(); foPtr();
+}
+function foPtr(){
+  if (!FO_SEGS.length) return;
+  const fr = ((FO_ROT / (360 / FO_SEGS.length)) % 1 + 1) % 1;
+  const lift = fr > .72 ? (fr - .72) / .28 : fr < .12 ? -.35 * (1 - fr / .12) : 0;
+  $("foPtr").style.transform = "rotate(" + (-24 * lift).toFixed(2) + "deg)";
+}
+// Звук: короткие щелчки и мелодия выигрыша, синтез без файлов. Выключается кнопкой, запоминается.
+const FOA = {ctx: null, on: true};
+try { FOA.on = localStorage.getItem("magga.fo_snd") !== "0"; } catch(e){}
+function foAudio(){
+  if (!FOA.on) return null;
+  try { if (!FOA.ctx) FOA.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (FOA.ctx.state === "suspended") FOA.ctx.resume(); } catch(e){ FOA.ctx = null; }
+  return FOA.ctx;
+}
+function foBeep(f, dur, type, vol, when){
+  const c = FOA.ctx; if (!c || !FOA.on) return;
+  try {
+    const t0 = c.currentTime + (when || 0), o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(vol || .05, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + .03);
+  } catch(e){}
+}
+function foSfx(kind){
+  if (kind === "jackpot") [523, 659, 784, 1047, 784, 1047, 1319, 1568].forEach((f, i) => foBeep(f, .26, "triangle", .07, i * .085));
+  else if (kind === "win") [523, 659, 784, 1047].forEach((f, i) => foBeep(f, .24, "triangle", .065, i * .09));
+  else if (kind === "empty") [392, 330, 262].forEach((f, i) => foBeep(f, .3, "sawtooth", .025, i * .17));
+}
+function foSndBtn(){ const b = $("foSnd"); if (b) { b.innerHTML = icon(FOA.on ? "vol" : "mute"); b.classList.toggle("off", !FOA.on); } }
+
+function foHub(){
+  const f = FO(), hub = $("foHub"), w = $("foWheel"); if (!hub) return;
+  const can = f.spins > 0 && FO_SEGS.length > 0;
+  w.classList.toggle("ready", can && !FO_SPIN);
+  if (FO_SPIN) { hub.dataset.a = "foWheel"; hub.innerHTML = '<span class="fht' + (t("fo.luck").length > 7 ? " long" : "") + '">' + esc(t("fo.luck")) + '</span>'; return; }
+  hub.dataset.a = can ? "foSpin" : "foTopup";
+  const w1 = can ? t("fo.spin") : t("fo.hub0"), cls = "fht" + (w1.length > 7 ? " long" : "");
+  hub.innerHTML = can ? '<span class="' + cls + '">' + esc(w1) + '</span><span class="fhn">×' + f.spins + '</span>'
+    : '<span class="' + cls + '">' + esc(w1) + '</span><span class="fhs">' + esc(nb(t("fo.hub0_s", {m: num(f.min)}))) + '</span>';
+}
+function foCta(){
+  const f = FO(), el = $("foCta"); if (!el) return;
+  const stat = '<div class="fo-stat"><span>' + esc(t("fo.have", {s: spinsTxt(f.spins)})) + '</span>' + (f.got ? '<span>' + esc(t("fo.got", {n: f.got})) + '</span>' : '') + '</div>';
+  if (FO_SPIN) { el.innerHTML = '<button class="btn fo-cta" disabled>' + esc(t("fo.spinning")) + '</button>' + stat; return; }
+  el.innerHTML = f.spins > 0 && FO_SEGS.length
+    ? '<button class="btn fo-cta" data-a="foSpin"><span>🎰</span>' + esc(t("fo.cta")) + '<span class="fo-n">×' + f.spins + '</span></button>' + stat
+    : '<button class="btn fo-cta zero" data-a="foTopup">' + icon("wallet") + esc(nb(t("fo.cta0", {m: num(f.min)}))) + '</button>' +
+      '<div class="fo-stat"><span>' + esc(nb(t("fo.bn_s0", {s: spinsTxt(f.per || 1), m: num(f.min)}))) + '</span></div>';
+}
+function foTicker(){
+  const R = (FO().recent || []).map(w => ({w, p: foPrize(w.id)})).filter(x => x.p);
+  const sig = LANG + R.map(x => x.w.id + x.w.ts).join(",");
+  if (sig === FO_TK) return; FO_TK = sig;
+  const head = '<span class="fo-live"><i></i>' + esc(t("fo.live")) + '</span>';
+  if (!R.length) { $("foTk").innerHTML = head + '<div class="fo-tkw"><span class="fo-tk0">' + esc(t("fo.tk_empty")) + '</span></div>'; return; }
+  const items = R.map(x => '<span>' + esc(x.p.emoji) + ' <b>' + esc(x.w.name) + '</b> · ' + esc(foName(x.p)) + ' · ' + esc(ago(x.w.ts)) + '</span>').join("");
+  $("foTk").innerHTML = head + '<div class="fo-tkw"><div class="fo-tki" style="animation-duration:' + Math.max(16, R.length * 6) + 's">' + items + items + '</div></div>';
+}
+function foRow(p){
+  const tier = foTier(p), sold = tier === "sold";
+  const one = !sold && p.kind !== "empty" && p.chance > 0 && p.chance < 50 ? '<span>' + esc(t("fo.one_in", {n: num(Math.round(100 / p.chance))})) + '</span>' : '';
+  const stock = p.stock == null ? '' : '<span>' + esc(sold ? t("fo.sold_all", {b: p.stock}) : t("fo.left", {a: p.left, b: p.stock})) + '</span>' +
+    '<span class="fo-stk"><i style="width:' + Math.round(100 * (p.left || 0) / Math.max(1, p.stock)) + '%"></i></span>';
+  return '<div class="fo-or t-' + tier + '"><span class="fo-oi t-' + tier + '">' + esc(p.emoji) + '</span><span class="fo-on"><b>' + esc(foName(p)) + '</b>' +
+    '<span class="fo-tag"><span class="fo-rar t-' + tier + '">' + esc(t("fr." + tier)) + '</span>' + one + '</span></span>' +
+    '<span class="fo-pc"><b>' + (sold ? "—" : esc(foPct(p.chance)) + "%") + '</b>' + stock + '</span></div>';
+}
+function foBodyHtml(){
+  const f = FO(), P = f.prizes || [];
+  let h = "";
+  if (f.bank > 0) h += '<div class="card fo-bank"><div class="rowl"><span class="fo-oi t-legend">⏳</span><div class="col"><b>' + esc(t("fo.bank_t", {d: days(f.bank)})) + '</b>' +
+    '<span class="mut sm">' + esc(t("fo.bank_s")) + '</span></div></div><button class="btn g mt" data-a="foDays">' + icon("sparkle") + esc(t("fo.bank_go", {d: days(f.bank)})) + '</button></div>';
+  const C = f.claims || [];
+  if (C.length) {
+    const st = {info: ["warn", t("fo.st_info")], accepted: ["acc", t("fo.st_accepted")], sent: ["ok", t("fo.st_sent")]};
+    h += '<h2>' + esc(t("fo.mine")) + '</h2><div class="fo-odds">' + C.map(c => { const p = foPrize(c.id) || {id: c.id, kind: "item", title: c.title}, s = st[c.status] || st.info;
+      return '<div class="fo-or"><span class="fo-oi t-' + (c.status === "sent" ? "rare" : "legend") + '">' + esc(c.emoji) + '</span><span class="fo-on"><b>' + esc(foName(p)) + '</b><span class="fo-tag">' + esc(fmtShort(c.ts)) + '</span></span>' +
+        (c.status === "info" ? '<button class="btn g xs" data-a="foClaim" data-x="' + c.wid + '">' + esc(t("fo.addr_btn")) + '</button>' : '<span class="chip ' + s[0] + '">' + (c.status === "sent" ? icon("check") : '') + esc(s[1]) + '</span>') + '</div>'; }).join("") + '</div>';
+  }
+  if (P.length) {
+    const rank = p => p.kind === "empty" ? 3 : p.left === 0 ? 2 : 1;
+    const rows = P.filter(p => p.chance > 0 || p.left === 0).sort((a, b) => rank(a) - rank(b) || a.chance - b.chance);
+    const any = P.filter(p => p.kind !== "empty").reduce((s, p) => s + (Number(p.chance) || 0), 0);
+    h += '<h2 id="foOdds">' + esc(t("fo.odds")) + '</h2><div class="fo-any"><span>🍀</span>' + esc(t("fo.any", {p: foPct(any)})) + '</div>' +
+      '<div class="fo-odds">' + rows.map(foRow).join("") + '</div><div class="note fo-honest">' + icon("shieldok") + ' ' + esc(t("fo.odds_s")) + '</div>';
+  }
+  h += '<div class="card fo-how"><b>' + esc(t("fo.how")) + '</b><ol class="fo-steps">' +
+    [nb(t("fo.how1", {m: num(f.min)})), t("fo.how2", {s: spinsTxt(f.per || 1)}), t("fo.how3")].map((x, i) => '<li><span>' + (i + 1) + '</span>' + esc(x) + '</li>').join("") + '</ol>' +
+    '<button class="btn fo-cta2" data-a="foTopup">' + icon("wallet") + esc(nb(t("fo.topup", {m: num(f.min)}))) + '</button></div>';
+  h += '<div class="note fo-rules">' + esc(t("fo.rules")) + (f.total ? ' ' + esc(t("fo.total", {n: num(f.total)})) : '') + '</div>';
+  return h;
+}
+function renderFortune(){
+  foBuild(); foSndBtn(); foHub(); foCta();
+  if (!FO_SPIN) { foTicker(); $("foBody").innerHTML = foBodyHtml(); }
+}
+// Глобальный вид «казино» и цвет шапки Telegram — только пока открыта Фортуна
+function foMode(on){
+  if (on === FO_WAS) return; FO_WAS = on;
+  document.body.classList.toggle("fomode", on);
+  const c = on ? "#1c0312" : THEMES[document.documentElement.dataset.theme] || THEMES.violet;
+  try { tg.setHeaderColor(c); tg.setBackgroundColor(c); } catch(e){}
+}
+function foBannerHtml(){
+  const f = FO(), segs = foSegs(); if (!segs.length) return "";
+  const P = (f.prizes || []).filter(p => p.chance > 0);
+  const top = P.filter(p => p.kind === "item").sort((a, b) => a.chance - b.chance).slice(0, 2).concat(P.filter(p => p.kind === "money").sort((a, b) => b.value - a.value).slice(0, 1)).map(foName);
+  const list = top.length > 1 ? top.slice(0, -1).join(", ") + t("fo.and") + top[top.length - 1] : top[0] || foName(P[0]);
+  return '<button class="fo-bn" data-go="home/fortune"><span class="fo-bn-w"><span class="fo-bn-r">' + foWheelSvg(segs, true) + '</span><i></i></span>' +
+    '<span class="fo-bn-t"><span class="fo-bn-k">' + esc(t("fo.title")) + '</span><b>' + esc(t("fo.bn_t", {x: list})) + '</b>' +
+    '<span class="fo-bn-s">' + esc(f.spins > 0 ? t("fo.bn_s1", {s: spinsTxt(f.spins)}) : nb(t("fo.bn_s0", {s: spinsTxt(f.per || 1), m: num(f.min)}))) + '</span></span>' +
+    (f.spins > 0 ? '<span class="fo-bn-n">×' + f.spins + '</span>' : icon("chev", "fo-bn-c")) + '</button>';
+}
+function payFo(){
+  const el = $("payFo"), f = FO(); if (!el) return;
+  if (!foSegs().length || !(f.per > 0)) { el.hidden = true; return; }
+  const ok = payAmount() >= f.min;
+  el.hidden = false; el.classList.toggle("on", ok);
+  el.innerHTML = '<span>🎰</span><span>' + esc(ok ? t("fo.strip_ok", {s: spinsTxt(f.per)}) : nb(t("fo.strip", {s: spinsTxt(f.per), m: num(f.min)}))) + '</span>' + (ok ? icon("check") : '');
+}
+
+// Прокрут: колесо разгоняется сразу, сервер решает приз, колесо плавно тормозит точно на нём
+function foTarget(id){
+  let idx = FO_SEGS.map((s, i) => s.id === id ? i : -1).filter(i => i >= 0);
+  if (!idx.length) idx = [0];
+  const i = idx[Math.floor(Math.random() * idx.length)], A = 360 / FO_SEGS.length;
+  return {i, a: (i + .5) * A + (Math.random() - .5) * A * .6};
+}
+async function foSpin(){
+  try { await foSpinRun(); }
+  catch(e){ FO_SPIN = false; $("foWheel").classList.remove("going", "win", "lose"); foHub(); foCta(); toast((e && e.message) || t("err.retry"), true); }
+}
+async function foSpinRun(){
+  const f = FO();
+  if (FO_SPIN || !LOADED) return;
+  if (!(f.spins > 0) || !FO_SEGS.length) return foNope();
+  FO_SPIN = true; foAudio(); H.heavy();
+  $("foWheel").classList.add("going"); foHub(); foCta();
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const v0 = reduce ? 520 : 1150, acc = reduce ? .15 : .55, want = reduce ? 1.3 : 5.4, N = 4;
+  let res = null, bad = null, before = null, aim = null, phase = 1, d0 = 0, D = 0, T = 0, t2 = 0;
+  const t0 = performance.now(), th0 = FO_ROT;
+  let seg = Math.floor(FO_ROT / (360 / FO_SEGS.length)), lastTick = 0;
+  (LIVE ? api("/api/fortune/spin", {}) : foDemoSpin()).then(r => {
+    before = foPrize(r.prize.id);
+    if (!FO_SEGS.some(s => s.id === r.prize.id)) { S.fortune = r.fortune; foBuild(true); }  // приз появился в настройках только что
+    res = r; S.fortune = r.fortune;
+    if (r.prize.balance != null) S.balance = r.prize.balance;
+    foHub();
+  }, e => { bad = e; });
+  await new Promise(done => {
+    const frame = now => { try {
+      const s = (now - t0) / 1000;
+      if (phase === 1) {
+        FO_ROT = s < acc ? th0 + .5 * (v0 / acc) * s * s : th0 + .5 * v0 * acc + v0 * (s - acc);
+        if (s >= acc && (res || bad)) {
+          phase = 2; t2 = now; d0 = FO_ROT;
+          if (res) {
+            aim = foTarget(res.prize.id);
+            const base = ((-aim.a - d0) % 360 + 720) % 360;
+            D = base + 360 * Math.max(2, Math.round((v0 * want / N - base) / 360)); T = N * D / v0;
+          } else { D = v0 * 1.2 / N; T = 1.2; }
+        }
+      } else {
+        const x = Math.min(1, (now - t2) / 1000 / T);
+        FO_ROT = d0 + D * (1 - Math.pow(1 - x, N));
+        if (x >= 1) { foApply(); foPtr(); return done(); }
+      }
+      foApply(); foPtr();
+      const k = Math.floor(FO_ROT / (360 / FO_SEGS.length));
+      if (k !== seg) { seg = k; if (now - lastTick > 45) { lastTick = now; foBeep(1700 + Math.random() * 400, .028, "square", .02); H.sel(); } }
+      requestAnimationFrame(frame);
+    } catch(e){ bad = bad || e; done(); } };
+    requestAnimationFrame(frame);
+  });
+  FO_ROT %= 360; foApply();
+  FO_SPIN = false; $("foWheel").classList.remove("going");
+  if (bad) { foHub(); foCta(); toast(bad.message, true); if (LIVE) refresh(true); return; }
+  const tier = foTier(Object.assign({}, before || res.prize, {left: null}));
+  const svg = $("foRot").querySelector("svg"), A = 360 / FO_SEGS.length;
+  if (svg && aim) {
+    const xy = a => (200 + 182 * Math.sin(a * Math.PI / 180)).toFixed(2) + " " + (200 - 182 * Math.cos(a * Math.PI / 180)).toFixed(2);
+    svg.insertAdjacentHTML("beforeend", '<path class="fw" d="M200 200L' + xy(aim.i * A) + 'A182 182 0 0 1 ' + xy((aim.i + 1) * A) + 'Z"/>');
+  }
+  $("foWheel").classList.add(res.prize.kind === "empty" ? "lose" : "win");
+  setTimeout(() => {
+    $("foWheel").classList.remove("win", "lose");
+    FO_SIG = ""; foBuild(); renderFortune(); renderTop();
+    foResult(res.prize, tier);
+    if (LIVE) refresh(true);
+  }, res.prize.kind === "empty" ? 650 : 1100);
+}
+function foNope(){
+  const w = $("foWheel"); w.classList.remove("nope"); void w.offsetWidth; w.classList.add("nope");
+  H.warn(); toast(nb(t("fo.no_spins", {m: num(FO().min)})));
+}
+function foAgainHtml(primary){
+  const f = FO();
+  return f.spins > 0 ? '<button class="btn ' + (primary ? "fo-cta mt2" : "o mt") + '" data-a="foAgain">🎰 ' + esc(t("fo.again", {n: f.spins})) + '</button>'
+    : '<button class="btn ' + (primary ? "fo-cta2 mt2" : "o mt") + '" data-a="foTopup">' + icon("wallet") + esc(nb(t("fo.more", {m: num(f.min)}))) + '</button>';
+}
+function foResult(p, tier){
+  if (p.kind === "empty") {
+    foSfx("empty"); H.warn();
+    const lines = [t("fo.e1"), t("fo.e2"), t("fo.e3"), t("fo.e4"), t("fo.e5")];
+    sheet('<div class="fo-res t-empty"><div class="fo-box">📦</div><h2>' + esc(t("fo.empty")) + '</h2><div class="mut">' + esc(lines[Math.floor(Math.random() * lines.length)]) + '</div></div>' + foAgainHtml(true));
+    return;
+  }
+  foSfx(tier === "legend" ? "jackpot" : "win"); confetti(); if (tier === "legend" || tier === "epic") setTimeout(confetti, 900);
+  let sub = "", act = "";
+  if (p.kind === "money") sub = nb(t("fo.r_money", {s: money(p.value)}));
+  else if (p.kind === "days") {
+    if (p.until_iso) sub = t("fo.r_days", {d: fmtDate(p.until_iso)});
+    else { sub = t("fo.r_bank"); act = '<button class="btn g mt2" data-a="foDays">' + icon("sparkle") + esc(t("fo.bank_go", {d: days(FO().bank || p.value)})) + '</button>'; }
+  } else if (p.kind === "item") { sub = t("fo.r_item"); act = '<button class="btn g mt2" data-a="foClaim" data-x="' + p.wid + '">' + icon("send") + esc(t("fo.addr_btn")) + '</button>'; }
+  sheet('<div class="fo-res t-' + tier + '"><div class="fo-rays"></div><div class="fo-res-e">' + esc(p.emoji) + '</div>' +
+    '<div class="fo-res-k">' + esc(tier === "legend" ? t("fo.jackpot") : t("fo.win")) + '</div><h2>' + esc(foName(foPrize(p.id) || p)) + '</h2><div class="mut">' + esc(sub) + '</div></div>' +
+    act + foAgainHtml(!act));
+}
+// Адрес для вещи: имя, телефон, адрес. Номер приводим к +7…, если это РФ/КЗ; иностранный оставляем как есть.
+function normPhone(v){
+  const raw = String(v || "").trim(); let d = raw.replace(/\D/g, "");
+  if (d.length === 11 && d[0] === "8") d = "7" + d.slice(1);
+  else if (d.length === 10 && !raw.startsWith("+")) d = "7" + d;
+  return d.length === 11 && d[0] === "7" ? fmtPhone(d) : (d ? "+" + d : "");
+}
+function foClaimSheet(wid){
+  const c = (FO().claims || []).find(x => x.wid === wid); if (!c) return;
+  const p = foPrize(c.id) || {id: c.id, kind: "item", title: c.title};
+  const nm = [TGU.first_name, TGU.last_name].filter(Boolean).join(" ");
+  sheet('<h2>' + esc(t("fo.addr_t", {x: c.emoji + " " + foName(p)})) + '</h2><div class="mut">' + esc(t("fo.addr_s")) + '</div>' +
+    '<label class="lbl" for="fc_name">' + esc(t("fo.f_name")) + '</label><input id="fc_name" autocomplete="name" maxlength="80" value="' + esc(nm) + '">' +
+    '<label class="lbl" for="fc_phone">' + esc(t("fo.f_phone")) + '</label><input id="fc_phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+7 900 123-45-67">' +
+    '<label class="lbl" for="fc_addr">' + esc(t("fo.f_addr")) + '</label><textarea id="fc_addr" rows="3" maxlength="300" autocomplete="street-address" placeholder="' + esc(t("fo.f_addr_ph")) + '"></textarea>' +
+    '<button class="btn g mt2" data-a="foClaimGo" data-x="' + wid + '">' + icon("send") + esc(t("fo.f_go")) + '</button><div class="note mt">' + icon("lock") + ' ' + esc(t("fo.f_note")) + '</div>');
+  const ph = $("fc_phone");
+  ph.addEventListener("input", () => { ph.value = ph.value.replace(/[^\d+()\s-]/g, ""); });
+  ph.addEventListener("blur", () => { if (ph.value.trim()) ph.value = normPhone(ph.value); });
+  document.querySelectorAll("#sheetIn input,#sheetIn textarea").forEach(i => i.addEventListener("input", () => i.classList.remove("bad")));
+}
+
+// Демо: та же таблица, что в bot.py (FORTUNE_PRIZES), чтобы видно было, как всё работает
+const FO_DEMO = [["cash100k", "money", 100000, "💰", "100 000 ₽", .0005, 1], ["days1", "days", 1, "⏳", "+1 день VPN", 15, null], ["iphone", "item", 0, "📱", "iPhone", .001, 4],
+  ["cash50", "money", 50, "👛", "50 ₽", 3, null], ["airpods", "item", 0, "🎧", "AirPods", .01, 12], ["days3", "days", 3, "🔥", "+3 дня VPN", 10, null], ["cash10k", "money", 10000, "💎", "10 000 ₽", .005, 5],
+  ["socks", "item", 0, "🧦", "Носки с мишкой", .1, 100], ["hoodie", "item", 0, "🧥", "Худи MAGGA", .02, 30], ["days7", "days", 7, "⚡", "+7 дней VPN", 4, null], ["cap", "item", 0, "🧢", "Кепка MAGGA", .05, 50],
+  ["cash100", "money", 100, "💸", "100 ₽", 1, null], ["mug", "item", 0, "☕", "Термокружка MAGGA", .05, 50], ["stickers", "item", 0, "🐻", "Наклейки MAGGA", .3, 300],
+  ["cash1k", "money", 1000, "💵", "1 000 ₽", .05, null], ["days30", "days", 30, "🚀", "+30 дней VPN", .5, null]];
+const FO_GIVEN = {iphone: 1, airpods: 3, hoodie: 4, socks: 12, cap: 6, mug: 3, stickers: 37, cash10k: 0, cash100k: 0};
+function foDemoTable(){
+  let used = 0;
+  const out = FO_DEMO.map(([id, kind, value, emoji, title, chance, stock]) => {
+    const left = stock == null ? null : Math.max(0, stock - (FO_GIVEN[id] || 0)), ch = left === null || left > 0 ? chance : 0;
+    used += ch; return {id, kind, value, emoji, title, chance: ch, stock, left};
+  });
+  out.push({id: "empty", kind: "empty", value: 0, emoji: "📦", title: "Пустой ящик", chance: +(100 - used).toFixed(6), stock: null, left: null});
+  return out;
+}
+function foDemoInfo(){
+  const ts = d => Math.floor(Date.now() / 1000 + d * 86400);
+  return {spins: 3, got: 5, bank: 0, min: 100, per: 1, total: 1873, prizes: foDemoTable(),
+    recent: [{name: "А•••", id: "airpods", ts: ts(-0.02)}, {name: "Д•••", id: "days7", ts: ts(-0.08)}, {name: "М•••", id: "cash1k", ts: ts(-0.3)}, {name: "Е•••", id: "hoodie", ts: ts(-0.9)},
+      {name: "Н•••", id: "days30", ts: ts(-1.4)}, {name: "С•••", id: "iphone", ts: ts(-2.2)}],
+    claims: [{wid: 2, id: "hoodie", title: "Худи MAGGA", emoji: "🧥", ts: ts(-0.5), status: "info"}, {wid: 1, id: "stickers", title: "Наклейки MAGGA", emoji: "🐻", ts: ts(-12), status: "sent"}]};
+}
+function foDemoSpin(){
+  const f = S.fortune, tab = foDemoTable();
+  let x = Math.random() * tab.reduce((s, p) => s + p.chance, 0), p = tab[tab.length - 1];
+  for (const q of tab) { if (q.chance <= 0) continue; x -= q.chance; if (x < 0) { p = q; break; } }
+  f.spins--; f.total++;
+  const res = {id: p.id, kind: p.kind, value: p.value, emoji: p.emoji, title: p.title};
+  if (p.stock != null) FO_GIVEN[p.id] = (FO_GIVEN[p.id] || 0) + 1;
+  if (p.kind === "money") { S.balance = (Number(S.balance) || 0) + p.value; res.balance = S.balance; }
+  if (p.kind === "days") {
+    if (active().length) { S.devices.forEach(d => d.until_iso = new Date(new Date(d.until_iso).getTime() + p.value * 864e5).toISOString()); res.until_iso = subUntil().until_iso; }
+    else { f.bank += p.value; res.bank = f.bank; }
+  }
+  if (p.kind === "item") { const wid = 100 + f.total; f.claims.unshift({wid, id: p.id, title: p.title, emoji: p.emoji, ts: Date.now() / 1000, status: "info"}); res.wid = wid; }
+  if (p.kind !== "empty") f.recent.unshift({name: (S.name || "M")[0] + "•••", id: p.id, ts: Date.now() / 1000});
+  f.prizes = foDemoTable();
+  return sleep(450).then(() => ({prize: res, fortune: JSON.parse(JSON.stringify(f))}));
 }
 
 // ── Достижения ──
@@ -2677,21 +3324,30 @@ const OPK = {
   gift_buy: ["op.gift_buy", "gift"], gift_get: ["op.gift_get", "gift"], gift_refund: ["op.gift_refund", "refund"], promo: ["op.promo", "tag"], wheel: ["op.wheel", "wheel"],
   bonus: ["op.bonus", "star"], refund: ["op.refund", "refund"], admin: ["op.admin", "wallet"], ref: ["op.ref", "users"], payout_req: ["op.payout_req", "send"],
   payout: ["op.payout", "check"], payout_back: ["op.payout_back", "refund"], to_balance: ["op.to_balance", "wallet"], from_partner: ["op.from_partner", "users"],
-  ref_days: ["op.ref_days", "users"], ref_claim: ["op.ref_claim", "gift"],
+  ref_days: ["op.ref_days", "users"], ref_claim: ["op.ref_claim", "gift"], fortune: ["op.fortune", "sparkle"], fortune_claim: ["op.fortune_claim", "gift"],
 };
+function foOpName(o){
+  const p = foPrize(o.prize);
+  if (p) return foName(p);
+  if (o.rub > 0) return money(o.rub);
+  if (o.days) return t("fo.days_n", {d: days(o.days)});
+  return String(o.title || "").replace(/^Фортуна:\s*/, "").replace(/\s*·.*$/, "");
+}
 function opTitle(o){
   const k = OPK[o.kind]; if (!k) return o.title || o.kind;
-  return t(k[0], {p: o.days ? period(o.days) : "", n: o.devs || 1, d: o.days ? days(o.days) : "", c: o.code || o.promo || "", note: o.title || ""});
+  return t(k[0], {p: o.days ? period(o.days) : "", n: o.devs || 1, d: o.days ? days(o.days) : "", c: o.code || o.promo || "", note: o.title || "", x: o.kind === "fortune" ? foOpName(o) : ""});
 }
 function opSub(o){
   const parts = [fmtTime(o.ts)];
   if (o.kind === "buy" || o.kind === "renew" || o.kind === "gift_buy") parts.push(devsTxt(o.devs || 1));
-  if (o.days && ["promo", "wheel", "bonus", "gift_get", "ref_days", "ref_claim"].includes(o.kind)) parts.push("+" + days(o.days));
+  if (o.days && ["promo", "wheel", "bonus", "gift_get", "ref_days", "ref_claim", "fortune", "fortune_claim"].includes(o.kind)) parts.push("+" + days(o.days));
   if (o.kind === "ref_days" && o.bank) parts.push(t("op.bank"));
+  if (o.kind === "fortune" && o.bank) parts.push(t("op.bank_fo"));
   if (o.pct) parts.push(t("op.discount", {p: o.pct}));
   return parts.join(" · ");
 }
 function amountHtml(o){
+  if (!o.rub && !o.days && o.kind === "fortune") { const p = foPrize(o.prize); return '<span class="amt">' + esc(p ? p.emoji : "🎁") + '</span>'; }
   if (!o.rub) return o.days ? '<span class="amt ok">+' + o.days + ' ' + esc(t("u.days_short", {n: o.days})) + '</span>' : '<span class="amt mut">0 ₽</span>';
   return '<span class="amt ' + (o.rub > 0 ? "ok" : "") + '">' + (o.rub > 0 ? "+" : "−") + money(Math.abs(o.rub)) + '</span>';
 }
@@ -2762,6 +3418,7 @@ function renderPay(){
   $("payMethods").innerHTML = '<h2>' + esc(t("pay.method")) + '</h2><div class="pms">' + payList().map(k => { const x = PAYM[k];
     return '<button class="pm' + (k === m ? " on" : "") + '" data-a="payPick" data-x="' + k + '"><span class="mic ' + x.cls + '">' + icon(x.ic) + '</span>' +
       '<span class="grow col"><b>' + esc(t(x.t)) + '</b><span class="mut sm">' + esc(t(x.s)) + '</span></span>' + (S.card ? '<span class="rad"></span>' : '<span class="chip">' + esc(t("w.soon")) + '</span>') + '</button>'; }).join("") + '</div>';
+  payFo();
   $("payTrust").innerHTML = [["bolt", "pay.tr1"], ["shieldok", "pay.tr2"], ["percent", "pay.tr3"]].map(([i, k]) => '<span>' + icon(i) + esc(t(k)) + '</span>').join("");
   renderPayWait();
 }
@@ -2774,18 +3431,19 @@ function renderPayWait(){
     '<button class="btn s o mt" data-a="payReopen">' + icon("ext") + esc(t("pay.reopen")) + '</button></div>';
 }
 function paidSheet(got){
-  const sub = active().length > 0;
+  const sub = active().length > 0, fs = FO().spins > 0 ? FO().spins : 0;
   sheet('<div class="paidok"><div class="okc">' + icon("check") + '</div><h2>' + esc(t("pay.ok_t")) + '</h2><div class="okamt">+' + money(got) + '</div>' +
     '<div class="mut">' + esc(t("pay.ok_bal", {s: money(S.balance)})) + '</div></div>' +
-    (sub ? '' : '<button class="btn mt2" data-a="paidBuy">' + icon("sparkle") + esc(t("a.buy_sub")) + '</button>') +
-    '<button class="btn ' + (sub ? "mt2" : "o mt") + '" data-a="sheetX">' + esc(t("pay.ok_done")) + '</button>');
+    (fs ? '<button class="btn fo-cta mt2" data-a="foGo">🎰 ' + esc(t("fo.paid_btn", {n: fs})) + '</button>' : '') +
+    (sub ? '' : '<button class="btn ' + (fs ? "o mt" : "mt2") + '" data-a="paidBuy">' + icon("sparkle") + esc(t("a.buy_sub")) + '</button>') +
+    '<button class="btn ' + (sub && !fs ? "mt2" : "o mt") + '" data-a="sheetX">' + esc(t("pay.ok_done")) + '</button>');
 }
 $("amount").addEventListener("input", () => {
   const el = $("amount");
   if (el.value.length > 6) el.value = el.value.slice(0, 6);
   const a = payAmount();
   document.querySelectorAll("#presets button").forEach(p => p.classList.toggle("on", +p.dataset.x === a));
-  sizeAmount(); payHint(); payButton();
+  sizeAmount(); payHint(); payButton(); payFo();
 });
 $("amount").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
 
@@ -2975,7 +3633,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 12.12 04:33 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 13.12 03:21 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
@@ -2994,7 +3652,10 @@ async function loadAdmin(){
   try {
     ADM = LIVE ? await api("/api/admin/stats") : {users: 1284, new: {today: 17, d7: 142, d30: 521}, active_users: 611, keys: 803, free_slots: 12, expiring: 37, money: {today: 4200, month: 96400, all: 512300},
       sales: {today: 3890, month: 88100, all: 470050}, series: Array.from({length: 14}, (_, i) => [Date.now() / 1000 - (13 - i) * 86400, 5 + Math.round(Math.random() * 25), 1500 + Math.round(Math.random() * 6000)]),
-      payouts: {count: 2, sum: 1350}, owed: 8400, balances: 23100, gifts_open: 9, server: {ok: true, load: 23, online: 37}};
+      payouts: {count: 2, sum: 1350}, owed: 8400, balances: 23100, gifts_open: 9, server: {ok: true, load: 23, online: 37},
+      fortune: {spins: 1873, money: 24350, wait_info: 1, to_send: 2, items: [["iphone", "📱", "iPhone", 1, 4], ["airpods", "🎧", "AirPods", 3, 12], ["hoodie", "🧥", "Худи MAGGA", 4, 30],
+        ["cap", "🧢", "Кепка MAGGA", 6, 50], ["mug", "☕", "Термокружка MAGGA", 3, 50], ["socks", "🧦", "Носки с мишкой", 12, 100], ["stickers", "🐻", "Наклейки MAGGA", 37, 300],
+        ["cash10k", "💎", "10 000 ₽", 0, 5], ["cash100k", "💰", "100 000 ₽", 0, 1]].map(([id, emoji, title, given, stock]) => ({id, emoji, title, given, stock}))}};
   } catch(e){ $("admBody").innerHTML = hrow(t("adm.title")) + '<div class="card c">' + esc(e.message) + '</div>'; return; }
   renderAdmin();
 }
@@ -3011,6 +3672,11 @@ function renderAdmin(){
        '</div><div class="mut xs">' + esc(t("adm.chart_l")) + '</div></div>';
   h += '<div class="kv" style="margin:0 0 12px"><div><span>' + esc(t("adm.expiring")) + '</span><b>' + num(A.expiring) + '</b></div><div><span>' + esc(t("adm.owed")) + '</span><b>' + money(A.owed) + '</b></div><div><span>' + esc(t("adm.balances")) + '</span><b>' + money(A.balances) + '</b></div></div>';
   if (!A.card) h += '<div class="box sm warnc">' + icon("info") + ' ' + esc(t("adm.card_off")) + '</div>';
+  const F = A.fortune;
+  if (F) h += '<div class="card fo-adm"><div class="row"><b>🎰 ' + esc(t("adm.fo")) + '</b><span class="mut xs">' + esc(t("adm.fo_s", {n: num(F.spins), s: money(F.money)})) + '</span></div>' +
+    '<div class="fo-adm-i">' + (F.items || []).map(i => '<span class="chip' + (i.given >= i.stock ? " bad" : i.given ? " gold" : "") + '" title="' + esc(i.title) + '">' + esc(i.emoji) + ' ' + i.given + '/' + i.stock + '</span>').join("") + '</div>' +
+    (F.wait_info || F.to_send ? '<div class="sm mt ' + (F.to_send ? "warnc" : "mut") + '">' + esc(t("adm.fo_wait", {a: F.wait_info, b: F.to_send})) + '</div>' : '') +
+    '<div class="mut xs mt">' + esc(t("adm.fo_hint")) + '</div></div>';
   const tile = (go, ic, cls, title, sub, n) => '<button class="tile plain" data-go="' + go + '"><span class="ti ' + cls + '">' + icon(ic) + '</span><span class="tt"><b>' + esc(title) + '</b><span class="mut sm">' + esc(sub) + '</span></span>' + (n ? '<span class="bdg">' + n + '</span>' : '') + icon("chev") + '</button>';
   h += tile("admin/payouts", "card", "gold", t("adm.payouts"), A.payouts.count ? t("adm.payouts_s", {n: A.payouts.count, s: money(A.payouts.sum)}) : t("adm.payouts_0"), A.payouts.count) +
        tile("admin/broadcast", "megaphone", "", t("adm.broadcast"), t("adm.broadcast_s")) +
@@ -3134,6 +3800,41 @@ const ACT = {
   payReopen: () => { if (PAYWAIT && PAYWAIT.link) openLink(PAYWAIT.link); },
   payHide: () => { PAYWAIT = null; clearTimeout(payTimer); renderPayWait(); },
   paidBuy: () => { closeSheet(); openCheckout("buy", ["wallet", "main"]); },
+  foSpin: () => { foSpin(); },
+  foWheel: () => { if (!FO_SPIN) foSpin(); },
+  foAgain: () => { closeSheet(); if (curTab !== "home" || curView.home !== "fortune") show("home", "fortune"); setTimeout(foSpin, 420); },
+  foGo: () => { closeSheet(); show("home", "fortune"); },
+  foTopup: () => {
+    closeSheet(); const m = Math.max(FO().min || 100, S.topup_min || 10);
+    if (payAmount() < m) $("amount").value = m;
+    payBack = ["home", "fortune"]; show("wallet", "pay");
+  },
+  foSound: () => { FOA.on = !FOA.on; try { localStorage.setItem("magga.fo_snd", FOA.on ? "1" : "0"); } catch(e){} foSndBtn(); if (FOA.on && foAudio()) foBeep(1320, .08, "triangle", .05); H.sel(); },
+  foClaim: el => foClaimSheet(+el.dataset.x),
+  foClaimGo: btn => run(btn, async () => {
+    const wid = +btn.dataset.x, val = id => ($(id).value || "").trim().replace(/\s+/g, " ");
+    const name = val("fc_name"), phone = normPhone(val("fc_phone")), address = val("fc_addr"), pd = phone.replace(/\D/g, "").length;
+    const bad = name.length < 2 ? "name" : pd < 10 || pd > 15 ? "phone" : address.length < 8 ? "addr" : "";
+    if (bad) { H.warn(); const el = $("fc_" + bad); el.classList.add("bad"); el.focus(); return toast({name: t("fo.e_name"), phone: t("fo.e_phone"), addr: t("fo.e_addr")}[bad], true); }
+    if (!LIVE) { const c = (S.fortune.claims || []).find(x => x.wid === wid); if (c) c.status = "accepted"; }
+    else {
+      try { S.fortune = await api("/api/fortune/claim", {wid, name, phone, address}); }
+      catch(e){
+        const k = {fc_name: "name", fc_phone: "phone", fc_addr: "addr"}[e.code];
+        if (k && $("fc_" + k)) { $("fc_" + k).classList.add("bad"); $("fc_" + k).focus(); }
+        if (e.code === "fc_done") { closeSheet(); refresh(true); }
+        throw e;
+      }
+    }
+    closeSheet(); H.ok(); toast(t("t.fo_addr"));
+    if (curTab === "home" && curView.home === "fortune") renderFortune();
+  }),
+  foDays: btn => run(btn, async () => {
+    if (!LIVE) { closeSheet(); return toast(t("t.demo")); }
+    const r = await api("/api/fortune/claim_days", {});
+    closeSheet(); await refresh(true); H.ok(); confetti();
+    toast(r.status === "sent" ? t("t.claimed_new", {d: days(r.days)}) : t("t.claimed", {d: days(r.days)}));
+  }),
   receipt: el => receipt(el.dataset.x),
   toBalance: btn => {
     if (!(S.partner > 0)) return;
@@ -3519,7 +4220,7 @@ function renderDoc(kind, el, inApp, lang){
   const P = S.prices, M = lang === "en" ? {30: "1 month", 90: "3 months", 180: "6 months", 360: "12 months"} : {30: "1 месяц", 90: "3 месяца", 180: "6 месяцев", 360: "12 месяцев"};
   const vals = { name: SELLER.name || (lang === "en" ? "the MAGGA VPN service" : "сервис MAGGA VPN"), name_g: SELLER.name || "сервиса MAGGA VPN", bot: CFG.bot, date: SELLER.date[lang], extra: S.extra_device, maxdev: S.max_devices,
                  trialdays: lang === "en" ? S.trial.days + (S.trial.days === 1 ? " day" : " days") : ruDays(S.trial.days), trialprice: S.trial.price, wmin: S.withdraw_min,
-                 refdays: lang === "en" ? (S.ref_days || 5) + " days" : ruDays(S.ref_days || 5), refpct: S.ref_pct || 25, web: CFG.web };
+                 refdays: lang === "en" ? (S.ref_days || 5) + " days" : ruDays(S.ref_days || 5), refpct: S.ref_pct || 25, fomin: (S.fortune && S.fortune.min) || 100, web: CFG.web };
   el.querySelectorAll("[data-s]").forEach(n => { if (vals[n.dataset.s] !== undefined) n.textContent = vals[n.dataset.s]; });
   el.querySelectorAll("[data-s-mail]").forEach(n => { n.textContent = SELLER.email; n.href = "mailto:" + SELLER.email; });
   el.querySelectorAll("[data-prices]").forEach(tb => { tb.innerHTML = Object.keys(P).map(d => "<tr><td>" + (M[d] || d) + "</td><td>" + Number(P[d]).toLocaleString("ru-RU") + " ₽</td></tr>").join(""); });
@@ -3576,6 +4277,7 @@ if (DOC) {
     else if (OPEN === "profile") show("plans", "list");
     else if (OPEN === "gift" && Q0.get("code")) openGift(Q0.get("code"));
     else if (OPEN === "wheel") show("home", "wheel");
+    else if (OPEN === "fortune") show("home", "fortune");
     else if (OPEN === "friends") show("friends", "main");
     else if (["offer", "refund", "privacy", "delete"].includes(OPEN)) { renderDoc(OPEN, $("docIn"), true); show("help", "doc"); }
     else if (OPEN === "admin_payouts" && S.admin) show("admin", "payouts");
