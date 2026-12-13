@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="13.12 04:59">
+<meta name="magga-build" content="13.12 16:30">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -531,6 +531,14 @@ body.fomode .top{background:rgba(28,3,18,.55)}
 .fo .ib{background:rgba(255,207,74,.07);border-color:var(--fline);color:var(--fgd)}
 .fo .ib.off{color:var(--fmut)}
 .fo .back{color:var(--fgd)}
+/* срок розыгрыша */
+.fo-when{display:flex;align-items:center;gap:9px;margin:-6px 0 10px;padding:9px 10px 9px 12px;border-radius:14px;background:linear-gradient(90deg,rgba(255,207,74,.15),rgba(255,46,99,.1));border:1px solid rgba(255,207,74,.34)}
+.fo-when:empty{display:none}
+.fo-when-i{font-size:17px;line-height:1;flex:none}
+.fo-when b{flex:1;min-width:0;font-size:14px;line-height:1.3;color:#ffe7a6}
+.fo-left{flex:none;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:9px;color:#2a1400;background:linear-gradient(150deg,#ffe07a,#ff9f1c);white-space:nowrap}
+.fo-when.over{background:rgba(255,255,255,.05);border-color:var(--fline)}
+.fo-when.over b{color:#fff}
 /* лента выигрышей */
 .fo-tk{display:flex;align-items:center;gap:10px;height:36px;padding:0 0 0 11px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--fline);overflow:hidden;margin:-2px 0 0}
 .fo-live{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#ff6b8f;flex:none}
@@ -587,13 +595,10 @@ body.fomode .top{background:rgba(28,3,18,.55)}
 .btn.fo-cta.zero{color:#fff;font-size:16px;background:linear-gradient(90deg,#ff3d6e,#c2185b);box-shadow:0 10px 30px rgba(255,46,99,.3)}
 .fo-cta .fo-n{margin-left:4px;padding:2px 9px;border-radius:9px;background:rgba(60,25,0,.85);color:#ffd45c;font-size:15px}
 .fo-stat{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--fmut);margin:10px 0 4px;text-align:center}
-/* призы, шансы, мои призы */
-.fo-any{display:flex;align-items:center;gap:8px;margin:-2px 2px 10px;font-size:13.5px;font-weight:700;color:#ffe7a6}
+/* мои призы */
 .fo-odds{border-radius:20px;overflow:hidden;border:1px solid var(--fline);background:var(--fcard);margin:0 0 10px}
 .fo-or{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid rgba(255,207,74,.09)}
 .fo-or:first-child{border-top:0}
-.fo-or.t-legend{background:linear-gradient(90deg,rgba(255,207,74,.13),transparent 65%)}
-.fo-or.t-sold{opacity:.55}
 .fo-oi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:none}
 .fo-oi.t-legend{background:linear-gradient(150deg,#ffe48a,#dc9300);box-shadow:0 0 16px rgba(255,190,40,.4)}
 .fo-oi.t-epic{background:linear-gradient(150deg,#ff73c2,#a0106b)}
@@ -604,22 +609,26 @@ body.fomode .top{background:rgba(28,3,18,.55)}
 .fo-on{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .fo-on b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fo-tag{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;font-size:11.5px;color:var(--fmut)}
-.fo-rar{font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:2px 6px;border-radius:6px}
-.fo-rar.t-legend{color:#2a1500;background:#ffcf4a}.fo-rar.t-epic{color:#fff;background:#cc1a84}.fo-rar.t-rare{color:#fff;background:#5a3be0}
-.fo-rar.t-common{color:#ffd3dc;background:rgba(232,53,92,.32)}.fo-rar.t-empty{color:#bba9c4;background:rgba(255,255,255,.08)}.fo-rar.t-sold{color:#ddd;background:#4a4a50}
-.fo-pc{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
-.fo-pc b{font-size:15px;font-variant-numeric:tabular-nums}
-.fo-or.t-legend .fo-pc b{color:#ffd45c}
-.fo-pc span{font-size:11px;color:var(--fmut);white-space:nowrap}
-.fo-stk{display:block;width:74px;height:4px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden}
-.fo-stk i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#ffcf4a,#ff8a1c)}
-.fo-honest{display:flex;gap:8px;align-items:flex-start;margin:0 4px 16px;font-size:12.5px}
-.fo-honest svg{flex:none;margin-top:2px;color:#3ddc84}
 .fo-bank{border-color:rgba(255,207,74,.45)!important;box-shadow:0 10px 30px -12px rgba(255,180,40,.4)}
-.fo-how b{font-size:15.5px}
-.fo-steps{list-style:none;margin:12px 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
-.fo-steps li{display:flex;align-items:center;gap:11px;font-size:13.5px;line-height:1.35}
-.fo-steps span{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:13px;color:#2a1400;background:linear-gradient(150deg,#ffe07a,#ff9f1c)}
+/* прокруты за подписку */
+.fo-how>b{font-size:15.5px}
+.fo-tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}
+.fo-tier{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--fline)}
+.fo-tier span{font-size:12px;color:var(--fmut)}
+.fo-tier b{font-size:14.5px;color:#ffe7a6;white-space:nowrap}
+.fo-how-s{margin:0 2px 12px;line-height:1.45}
+/* призы — без шансов: фото, название, сколько есть */
+.fo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.fo-gi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 10px;border-radius:16px;background:var(--fcard);border:1px solid var(--fline);text-align:center;min-width:0}
+.fo-gi.t-legend{border-color:rgba(255,207,74,.55);background:radial-gradient(90% 70% at 50% 22%,rgba(255,207,74,.18),transparent 72%),var(--fcard)}
+.fo-gi.t-epic{border-color:rgba(255,90,170,.42);background:radial-gradient(90% 70% at 50% 22%,rgba(255,90,170,.15),transparent 72%),var(--fcard)}
+.fo-gi.t-rare{border-color:rgba(139,104,255,.42);background:radial-gradient(90% 70% at 50% 22%,rgba(139,104,255,.15),transparent 72%),var(--fcard)}
+.fo-gimg{height:58px;display:grid;place-items:center;font-size:40px;line-height:1}
+.fo-gimg .fo-pic{width:58px;height:58px}
+.fo-gi b{font-size:13.5px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fo-gc{font-size:11px;color:var(--fmut)}
+.fo-gi.gone{opacity:.5}
+.fo-gi.gone .fo-gimg{filter:grayscale(1)}
 .btn.fo-cta2{color:#fff;background:linear-gradient(90deg,#ff3d6e,#c2185b);box-shadow:0 8px 24px rgba(255,46,99,.28)}
 .fo-rules{margin:4px 4px 8px;font-size:12px}
 /* баннер на главной */
@@ -638,7 +647,8 @@ body.fomode .top{background:rgba(28,3,18,.55)}
 .fo-bn-s{font-size:12px;color:#e9bcd1;line-height:1.3}
 .fo-bn-n{position:relative;flex:none;min-width:46px;height:34px;padding:0 10px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#2a1400;background:linear-gradient(150deg,#ffe07a,#ff9f1c);box-shadow:0 0 18px rgba(255,180,40,.55);animation:bob 2.4s ease-in-out infinite}
 .fo-bn-c{position:relative;color:#ffcf4a;font-size:20px}
-/* пополнение: подсказка про прокрут */
+/* оформление подписки: сколько прокрутов Фортуны даст срок */
+.fo-chip{display:inline-block;vertical-align:1px;margin-left:5px;padding:1px 7px;border-radius:8px;font-size:11px;font-weight:800;color:#2a1400;background:linear-gradient(150deg,#ffe07a,#ff9f1c);white-space:nowrap}
 .fo-strip{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;padding:9px 12px;border-radius:12px;font-size:12.5px;font-weight:700;color:#ffcf4a;background:rgba(255,178,4,.07);border:1px dashed rgba(255,207,74,.4);transition:background .2s,border-color .2s,color .2s}
 .fo-strip.on{border-style:solid;color:#ffe7a6;background:linear-gradient(90deg,rgba(255,46,99,.17),rgba(255,178,4,.17))}
 .fo-strip svg{color:#3ddc84;stroke-width:2.6}
@@ -699,6 +709,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
       <div class="view fo" data-v="fortune">
         <div class="hrow"><h1 class="fo-h"><span data-t="fo.title"></span></h1>
           <div class="rowl"><button class="ib fo-snd" data-a="foSound" id="foSnd" data-tl="fo.sound"></button><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div></div>
+        <div class="fo-when" id="foWhen"></div>
         <div class="fo-tk" id="foTk"></div>
         <div class="fo-stage">
           <div class="fo-wheel" id="foWheel" data-a="foWheel">
@@ -733,6 +744,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
         <div id="coHint"></div>
         <div class="mut sm" style="margin:2px 2px 10px" data-t="co.period"></div>
         <div class="plist" id="coPeriods"></div>
+        <div class="fo-strip on" id="coFo" hidden></div>
         <div id="coDevs"></div>
         <div class="card flat mt" id="coGiftNote" hidden>
           <b data-t="gift.note"></b>
@@ -767,7 +779,6 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
           <label class="amtbig"><input id="amount" type="number" inputmode="numeric" min="10" step="1" placeholder="0" enterkeyhint="done"><span>₽</span></label>
           <div class="payhint" id="payHint"></div>
           <div class="presets" id="presets"></div>
-          <div class="fo-strip" id="payFo" hidden></div>
         </div>
         <div id="payMethods"></div>
         <button class="btn paygo" id="payGo" data-a="topup"></button>
@@ -916,7 +927,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>6.2. <b>Промокоды</b> дают скидку при оплате, дни доступа или бонус на баланс. Каждый промокод используется одним Пользователем один раз, если не указано иное; у промокода может быть срок действия и лимит активаций.</p>
   <p>6.3. <b>Колесо бонусов</b> доступно при активной подписке раз в 7 дней, участие бесплатное и не требует оплаты. Возможный выигрыш — дополнительные дни доступа к Сервису; денежных призов нет. Вероятности выигрыша определяет Исполнитель и может их менять.</p>
   <p>6.4. Бонусы, промо-дни, достижения и выигрыши не имеют денежной стоимости, не обмениваются на деньги и не возвращаются. Исполнитель вправе изменить или прекратить бонусные механики, сохранив уже начисленные дни доступа.</p>
-  <p>6.5. <b>Фортуна</b> — розыгрыш призов за пополнения баланса. За каждое пополнение от <span data-s="fomin"></span> ₽ Пользователь получает прокрут; прокруты не сгорают. Отдельной платы за участие нет: пополненные деньги остаются на балансе Пользователя и тратятся на услуги Сервиса. Список призов, вероятности их выпадения и остаток вещей опубликованы в Кабинете (раздел «Фортуна») и одинаковы для всех; результат каждого прокрута случайным образом определяет сервер Исполнителя. Денежные призы зачисляются на баланс Сервиса: ими можно оплачивать услуги, но их нельзя вывести или обменять на деньги. Дни доступа добавляются к подписке, а без подписки сохраняются в Кабинете до активации. Чтобы получить вещь, Пользователь пишет в поддержку (кнопка «Написать в поддержку» в Кабинете); Исполнитель согласует с ним способ получения и бесплатно отправляет или передаёт приз; если вещи нет в наличии, Исполнитель вправе заменить её равноценной. Налоги, если они возникают у Пользователя в связи с получением приза, Пользователь уплачивает самостоятельно. Исполнитель вправе менять призы и вероятности или прекратить розыгрыш, сохранив уже начисленные прокруты и выигрыши.</p>
+  <p>6.5. <b>Фортуна</b> — рекламный розыгрыш призов для Пользователей, оплативших подписку. За каждую оплаченную подписку (покупку, продление или подарок) Пользователь получает прокруты колеса — их число зависит от срока подписки. Отдельной платы за участие нет: цена подписки с розыгрышем и без него одинакова. Срок розыгрыша, число прокрутов, призы, вероятности выигрыша и порядок получения призов установлены <a data-doc="fortune">Правилами «Фортуны»</a>, которые являются частью настоящей оферты. Результат каждого прокрута случайным образом определяет сервер Исполнителя. Денежные призы зачисляются на баланс Сервиса: ими можно оплачивать услуги, но их нельзя вывести или обменять на деньги. Налоги, если они возникают у Пользователя в связи с получением приза, Пользователь уплачивает самостоятельно.</p>
   <h2>7. Бонусы за друзей и партнёрская программа</h2>
   <p>7.1. Пользователь получает персональную ссылку. Если новый человек пришёл по ссылке (или по подарку Пользователя), за каждую его покупку в Кабинете (подписка, продление, пробный период, дополнительное устройство, активированный подарок) Пользователю начисляется <span data-s="refdays"></span> доступа к Сервису: действующая подписка продлевается, а при её отсутствии дни сохраняются в Кабинете до активации Пользователем.</p>
   <p>7.1.1. Партнёрская программа — по заявке в Кабинете. Исполнитель вправе одобрить или отклонить заявку без объяснения причин, а также прекратить участие Пользователя в партнёрской программе. Партнёру вместо дней начисляется <span data-s="refpct"></span>% от каждой оплаты приглашённых им людей на партнёрский баланс.</p>
@@ -980,7 +991,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>6.2. <b>Promo codes</b> give a discount at checkout, days of access or a balance bonus. Each promo code can be used once per User unless stated otherwise; codes may have an expiry date and a usage limit.</p>
   <p>6.3. <b>The bonus wheel</b> is available with an active subscription once every 7 days; participation is free and requires no payment. Possible winnings are extra days of access to the Service; there are no cash prizes. The Provider sets and may change the odds.</p>
   <p>6.4. Bonuses, promo days, achievements and winnings have no cash value, cannot be exchanged for money and are not refundable. The Provider may change or end bonus features while keeping days already granted.</p>
-  <p>6.5. <b>Fortune</b> is a prize draw for balance top-ups. Each top-up from <span data-s="fomin"></span> ₽ gives the User one spin; spins do not expire. There is no separate fee to take part: the topped-up money stays on the User's balance and is spent on the Service. The list of prizes, their odds and the items left are published in the Cabinet (the “Fortune” section) and are the same for everyone; the result of each spin is determined at random by the Provider's server. Cash prizes are credited to the Service balance: they can be used to pay for services but cannot be withdrawn or exchanged for money. Days of access are added to the subscription, and without one they are kept in the Cabinet until activated. To get an item, the User messages support (the “Message support” button in the Cabinet); the Provider agrees on how to hand it over and ships or delivers the prize free of charge; if an item is out of stock, the Provider may replace it with an equivalent one. The User pays any taxes that arise for them from receiving a prize. The Provider may change the prizes and odds or end the draw, keeping spins and winnings already granted.</p>
+  <p>6.5. <b>Fortune</b> is a promotional prize draw for Users who pay for a subscription. Each paid subscription (a purchase, renewal or gift) gives the User spins of the wheel — how many depends on the subscription period. There is no separate fee to take part: a subscription costs the same with or without the draw. The draw period, the number of spins, the prizes, the odds and how prizes are handed over are set out in the <a data-doc="fortune">Fortune Rules</a>, which are part of this offer. The result of each spin is determined at random by the Provider's server. Cash prizes are credited to the Service balance: they can be used to pay for services but cannot be withdrawn or exchanged for money. The User pays any taxes that arise for them from receiving a prize.</p>
   <h2>7. Friend bonuses and partner program</h2>
   <p>7.1. The User gets a personal link. When a new person joins via the link (or via the User's gift), for each of that person's purchases in the Cabinet (subscription, renewal, trial, extra device, activated gift) the User is credited <span data-s="refdays"></span> of access to the Service: an active subscription is extended, and without one the days are kept in the Cabinet until the User activates them.</p>
   <p>7.1.1. The partner program is by application in the Cabinet. The Provider may approve or decline an application without giving reasons and may end the User's participation in the partner program. Instead of days, a partner is credited <span data-s="refpct"></span>% of each payment made by the people they invited to the partner balance.</p>
@@ -1263,6 +1274,75 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   </ul>
   <h2>App on your device</h2>
   <p>The MAGGA VPN app's key and settings are stored only on your device — uninstall the app and they're gone. Deleting your Telegram account does not automatically delete data held by us — use one of the options above.</p>
+  <h2>Contacts</h2>
+  <div class="req" data-req></div>
+</template>
+
+<!-- ═══════════════ ПРАВИЛА «ФОРТУНЫ» ═══════════════ -->
+<template id="doc-fortune-ru">
+  <h1>Правила розыгрыша «Фортуна»</h1>
+  <div class="dmeta">MAGGA VPN · редакция от <span data-s="date"></span></div>
+  <h2>1. Что это</h2>
+  <p>1.1. «Фортуна» — рекламный розыгрыш призов для пользователей MAGGA VPN, оплативших подписку. Организатор — <span data-s="name"></span> (далее — «Организатор»), контакты указаны в конце документа.</p>
+  <p>1.2. Розыгрыш проходит в личном кабинете Telegram-бота @<span data-s="bot"></span>, раздел «Фортуна». Участвуя, вы соглашаетесь с этими правилами и с <a data-doc="offer">Публичной офертой</a>.</p>
+  <h2>2. Срок</h2>
+  <p>2.1. Розыгрыш идёт до <b><span data-s="foend"></span></b> включительно.</p>
+  <p>2.2. Прокруты, не использованные к этому времени, сгорают. Выигранные призы остаются за победителями.</p>
+  <h2>3. Как получить прокруты</h2>
+  <p>3.1. Прокруты начисляются автоматически сразу после оплаты подписки — покупки, продления или подписки в подарок другому человеку (прокруты получает тот, кто оплатил):</p>
+  <table><thead><tr><th>Срок подписки</th><th>Прокрутов</th></tr></thead><tbody data-fo-spins></tbody></table>
+  <p>3.2. Отдельной платы за участие нет: цена подписки с розыгрышем и без него одинакова.</p>
+  <p>3.3. Прокруты не начисляются за пополнение баланса, пробный период, дополнительное устройство, бонусные и подаренные вам дни. Прокруты нельзя купить отдельно, передать другому человеку или обменять на деньги.</p>
+  <p>3.4. Если деньги за подписку возвращены, начисленные за неё прокруты аннулируются, а призы, выигранные с их помощью, Организатор вправе не выдавать.</p>
+  <h2>4. Призы и шансы</h2>
+  <p>4.1. Призовой фонд и вероятность выпадения каждого приза за один прокрут:</p>
+  <table><thead><tr><th>Приз</th><th>Количество</th><th>Шанс за прокрут</th></tr></thead><tbody data-fo-prizes></tbody></table>
+  <p>4.2. Шансы одинаковы для всех и не зависят от срока подписки, числа прокрутов и прошлых результатов. Когда приз заканчивается, его шанс переходит пустому ящику.</p>
+  <p>4.3. Результат каждого прокрута случайным образом определяет сервер Организатора; колесо только показывает уже определённый результат. Сектора на колесе одинакового размера и показывают состав призов, а не шансы.</p>
+  <h2>5. Как получить приз</h2>
+  <p>5.1. Денежный приз сразу зачисляется на баланс MAGGA VPN. Им можно оплатить подписку и другие услуги сервиса, но его нельзя вывести, перевести другому человеку или обменять на деньги.</p>
+  <p>5.2. Чтобы получить iPhone или AirPods, напишите в поддержку: в кабинете есть кнопка «Написать в поддержку» (раздел «Фортуна» → «Мои призы»). Мы договоримся о способе получения и бесплатно отправим приз. Для доставки понадобятся имя, телефон и адрес получателя — только для отправки приза (подробнее — в <a data-doc="privacy">Политике конфиденциальности</a>).</p>
+  <p>5.3. Модель, цвет и объём памяти устройства определяет Организатор. Если приза нет в наличии, Организатор вправе заменить его равноценным. Если победитель не вышел на связь в течение 30 дней после окончания розыгрыша, приз может быть аннулирован.</p>
+  <h2>6. Честная игра</h2>
+  <p>6.1. Запрещено использовать несколько аккаунтов, ботов, ошибки сервиса и другие способы нечестно получить прокруты или призы. В таком случае Организатор вправе аннулировать прокруты и призы.</p>
+  <h2>7. Прочее</h2>
+  <p>7.1. Налоги, если они возникают у победителя в связи с получением приза, победитель уплачивает самостоятельно.</p>
+  <p>7.2. Организатор вправе изменить правила, срок, призы и шансы, опубликовав изменения в кабинете. Выигранные призы при этом сохраняются за победителями.</p>
+  <p>7.3. Вопросы по розыгрышу — в чат поддержки в кабинете или на почту <a data-s-mail></a>.</p>
+  <h2>Контакты</h2>
+  <div class="req" data-req></div>
+</template>
+
+<template id="doc-fortune-en">
+  <h1>Fortune Prize Draw Rules</h1>
+  <div class="dmeta">MAGGA VPN · version of <span data-s="date"></span></div>
+  <h2>1. What it is</h2>
+  <p>1.1. “Fortune” is a promotional prize draw for MAGGA VPN users who pay for a subscription. The organizer is <span data-s="name"></span> (the “Organizer”); contacts are at the end of this document.</p>
+  <p>1.2. The draw takes place in the cabinet of the Telegram bot @<span data-s="bot"></span>, in the “Fortune” section. By taking part you agree to these rules and to the <a data-doc="offer">Terms of Service</a>.</p>
+  <h2>2. Dates</h2>
+  <p>2.1. The draw runs until <b><span data-s="foend"></span></b> inclusive.</p>
+  <p>2.2. Spins not used by then expire. Prizes already won stay with the winners.</p>
+  <h2>3. How to get spins</h2>
+  <p>3.1. Spins are credited automatically right after you pay for a subscription — a purchase, a renewal or a subscription gifted to someone else (the person who paid gets the spins):</p>
+  <table><thead><tr><th>Subscription</th><th>Spins</th></tr></thead><tbody data-fo-spins></tbody></table>
+  <p>3.2. There is no separate fee to take part: a subscription costs the same with or without the draw.</p>
+  <p>3.3. No spins are given for balance top-ups, the trial, extra devices, or bonus and gifted days. Spins cannot be bought separately, transferred to another person or exchanged for money.</p>
+  <p>3.4. If the payment for a subscription is refunded, the spins it gave are cancelled, and the Organizer may withhold prizes won with them.</p>
+  <h2>4. Prizes and odds</h2>
+  <p>4.1. The prize pool and the chance of each prize per spin:</p>
+  <table><thead><tr><th>Prize</th><th>Quantity</th><th>Chance per spin</th></tr></thead><tbody data-fo-prizes></tbody></table>
+  <p>4.2. The odds are the same for everyone and do not depend on the subscription period, the number of spins or past results. When a prize runs out, its chance goes to the empty box.</p>
+  <p>4.3. The result of each spin is determined at random by the Organizer's server; the wheel only shows a result that has already been decided. The wheel's sectors are equal in size and show which prizes are in the draw, not the odds.</p>
+  <h2>5. How to get a prize</h2>
+  <p>5.1. A cash prize is credited to your MAGGA VPN balance right away. You can pay for a subscription and other services with it, but you cannot withdraw it, transfer it to another person or exchange it for money.</p>
+  <p>5.2. To get an iPhone or AirPods, message support: the cabinet has a “Message support” button (“Fortune” → “My prizes”). We will agree on how to hand it over and ship the prize free of charge. For delivery we need the recipient's name, phone number and address — only to send the prize (see the <a data-doc="privacy">Privacy Policy</a>).</p>
+  <p>5.3. The Organizer chooses the model, color and storage size of the device. If a prize is out of stock, the Organizer may replace it with an equivalent one. If a winner does not get in touch within 30 days after the draw ends, the prize may be cancelled.</p>
+  <h2>6. Fair play</h2>
+  <p>6.1. Using several accounts, bots, bugs or any other way to get spins or prizes unfairly is prohibited. In that case the Organizer may cancel the spins and prizes.</p>
+  <h2>7. Other terms</h2>
+  <p>7.1. The winner pays any taxes that arise for them from receiving a prize.</p>
+  <p>7.2. The Organizer may change the rules, dates, prizes and odds by publishing the changes in the cabinet. Prizes already won stay with the winners.</p>
+  <p>7.3. Questions about the draw — in the support chat in the cabinet or by email at <a data-s-mail></a>.</p>
   <h2>Contacts</h2>
   <div class="req" data-req></div>
 </template>
@@ -1818,6 +1898,8 @@ const L = {
 "doc.privacy_s": ["Что храним и чего не храним", "Не сақтаймыз және не сақтамаймыз", "What we keep and what we don't"],
 "doc.delete": ["Удаление аккаунта и данных", "Аккаунт пен деректерді жою", "Account and data deletion"],
 "doc.delete_s": ["Как удалить всё о себе", "Өзіңіз туралы бәрін қалай жоюға болады", "How to delete everything about you"],
+"doc.fortune": ["Правила «Фортуны»", "«Фортуна» ережелері", "Fortune Rules"],
+"doc.fortune_s": ["Срок, призы и шансы", "Мерзім, жүлделер және мүмкіндіктер", "Dates, prizes and odds"],
 
 // ── Профиль ──
 "prof.title": ["Профиль", "Профиль", "Profile"],
@@ -1936,35 +2018,31 @@ const L = {
 "fo.tk_empty": ["Главные призы ещё ждут победителя — может, это вы?", "Басты жүлделер әлі жеңімпазын күтуде — бәлкім, бұл сіз шығарсыз?", "The top prizes are still waiting for a winner — maybe it's you?"],
 "fo.spin": ["Крутить", "Айналдыр", "Spin"],
 "fo.luck": ["Удачи!", "Сәттілік!", "Good luck!"],
-"fo.hub0": ["Пополни", "Толықтыр", "Top up"],
-"fo.hub0_s": ["от {m} ₽", "{m} ₽-ден", "from {m} ₽"],
+"fo.hub0": ["Получить", "Алу", "Get"],
+"fo.hub0_s": ["прокруты", "айналдыру", "spins"],
+"fo.hub_over": ["Финиш", "Мәре", "Finish"],
 "fo.cta": ["Крутить Фортуну", "Фортунаны айналдыру", "Spin the Fortune"],
-"fo.cta0": ["Пополнить от {m} ₽ и крутить", "{m} ₽-ден толықтырып, айналдыру", "Top up from {m} ₽ and spin"],
+"fo.cta0": ["Оформить подписку и крутить", "Жазылым рәсімдеп, айналдыру", "Subscribe and spin"],
+"fo.cta0r": ["Продлить подписку и крутить", "Жазылымды ұзартып, айналдыру", "Renew and spin"],
 "fo.spinning": ["Крутим… удачи!", "Айналып жатыр… сәттілік!", "Spinning… good luck!"],
 "fo.spins_w": [["прокрут", "прокрута", "прокрутов"], ["айналдыру"], ["spin", "spins"]],
 "fo.have": ["У вас {s}", "Сізде {s}", "You have {s}"],
 "fo.got": ["Всего получено: {n}", "Барлығы алынды: {n}", "Received in total: {n}"],
-"fo.no_spins": ["Прокрутов нет — пополните баланс от {m} ₽", "Айналдыру жоқ — балансты {m} ₽-ден толықтырыңыз", "No spins — top up from {m} ₽"],
+"fo.no_spins": ["Прокрутов нет — оформите подписку: {x}", "Айналдыру жоқ — жазылым рәсімдеңіз: {x}", "No spins — get a subscription: {x}"],
 "fo.bn_t": ["Разыгрываем {x}", "{x} ұтып алыңыз", "Win {x}"],
 "fo.and": [" и ", " және ", " and "],
-"fo.bn_s0": ["+{s} за каждое пополнение от {m} ₽", "{m} ₽-ден әр толықтыруға +{s}", "+{s} for every top-up from {m} ₽"],
-"fo.bn_s1": ["У вас {s} — крутите!", "Сізде {s} бар — айналдырыңыз!", "You have {s} — spin now!"],
-"fo.strip": ["+{s} Фортуны за пополнение от {m} ₽", "{m} ₽-ден толықтыруға Фортунаның +{s}", "+{s} of Fortune for a top-up from {m} ₽"],
-"fo.strip_ok": ["Этот платёж даст +{s} Фортуны", "Бұл төлем Фортунаның +{s} береді", "This payment gives +{s} of Fortune"],
-"fo.paid_btn": ["Крутить Фортуну · ×{n}", "Фортунаны айналдыру · ×{n}", "Spin the Fortune · ×{n}"],
-"fo.odds": ["Призы и шансы", "Жүлделер мен мүмкіндіктер", "Prizes and odds"],
-"fo.odds_s": ["Сектора на колесе одинаковые — для красоты. Настоящие шансы здесь: их считает сервер, для всех одинаково.", "Дөңгелектегі секторлар бірдей — әдемілік үшін. Нақты мүмкіндіктер осында: оларды сервер есептейді, бәріне бірдей.", "The wheel's sectors are equal just for looks. The real odds are here: the server calculates them, the same for everyone."],
-"fo.any": ["Шанс выиграть хоть что-то — {p}% · 1 из {n}", "Бірдеңе ұту мүмкіндігі — {p}% · {n} ішінен 1", "Chance to win something — {p}% · 1 in {n}"],
-"fo.one_in": ["1 из {n}", "{n} ішінен 1", "1 in {n}"],
-"fo.left": ["осталось {a} из {b}", "{b} ішінен {a} қалды", "{a} of {b} left"],
-"fo.sold_all": ["все {b} разыграны", "{b} түгел ұтылды", "all {b} won"],
+"fo.bn_s0": ["Прокруты — за подписку", "Айналдыру — жазылым үшін", "Spins come with a subscription"],
+"fo.until": ["до {d}", "{d} дейін", "until {d}"],
+"fo.when": ["Розыгрыш идёт {u}", "Ұтыс {u} жалғасады", "The draw runs {u}"],
+"fo.when_open": ["Розыгрыш идёт", "Ұтыс жүріп жатыр", "The draw is on"],
+"fo.days_left": ["ещё {d}", "тағы {d}", "{d} left"],
+"fo.last_day": ["последний день", "соңғы күн", "last day"],
+"fo.over": ["Розыгрыш завершился {d}", "Ұтыс аяқталды · {d}", "The draw ended on {d}"],
+"fo.over_btn": ["Розыгрыш завершён", "Ұтыс аяқталды", "The draw is over"],
+"fo.thanks": ["Спасибо всем, кто участвовал!", "Қатысқандардың бәріне рақмет!", "Thanks to everyone who took part!"],
+"fo.co_strip": ["+{s} Фортуны в подарок", "Фортунаға +{s} сыйлыққа", "Bonus: +{s} on the Fortune wheel"],
+"fo.paid_hint": ["Подписка на месяц — это ещё и +{s} Фортуны", "Бір айлық жазылым — Фортунаға тағы +{s}", "A 1-month subscription also gives +{s} on the Fortune wheel"],
 "fo.sold_short": ["РАЗОБРАЛИ", "ТАУСЫЛДЫ", "SOLD OUT"],
-"fr.legend": ["Легенда", "Аңыз", "Legend"],
-"fr.epic": ["Эпик", "Эпик", "Epic"],
-"fr.rare": ["Редкий", "Сирек", "Rare"],
-"fr.common": ["Частый", "Жиі", "Common"],
-"fr.empty": ["Пусто", "Бос", "Empty"],
-"fr.sold": ["Разобрали", "Таусылды", "Sold out"],
 "fo.empty": ["Пустой ящик", "Бос жәшік", "Empty box"],
 "fo.empty_short": ["ПУСТО", "БОС", "EMPTY"],
 "fo.days_n": ["+{d} VPN", "+{d} VPN", "+{d} of VPN"],
@@ -1980,12 +2058,18 @@ const L = {
 "fps.mug": ["Кружка", "Кружка", "Mug"],
 "fps.socks": ["Носки", "Шұлық", "Socks"],
 "fps.stickers": ["Стикеры", "Стикер", "Stickers"],
-"fo.how": ["Как получить прокрут", "Айналдыруды қалай алуға болады", "How to get a spin"],
-"fo.how1": ["Пополните баланс от {m} ₽ — по СБП или картой", "Балансты {m} ₽-ден толықтырыңыз — СБП немесе карта арқылы", "Top up your balance from {m} ₽ — via SBP or card"],
-"fo.how2": ["За каждое такое пополнение — +{s}", "Әр осындай толықтыруға — +{s}", "Every such top-up gives +{s}"],
-"fo.how3": ["Крутите, когда удобно: прокруты не сгорают", "Ыңғайлы кезде айналдырыңыз: айналдырулар жанып кетпейді", "Spin whenever you like: spins never expire"],
-"fo.topup": ["Пополнить от {m} ₽", "{m} ₽-ден толықтыру", "Top up from {m} ₽"],
-"fo.rules": ["Деньги из Фортуны зачисляются на баланс VPN: ими можно оплатить подписку, но нельзя вывести. Чтобы получить iPhone или AirPods, напишите в поддержку — отправим бесплатно.", "Фортунадағы ақша VPN балансына түседі: онымен жазылымға төлеуге болады, бірақ шығаруға болмайды. iPhone немесе AirPods алу үшін қолдауға жазыңыз — тегін жібереміз.", "Fortune money goes to your VPN balance: you can pay for a subscription with it, but you can't withdraw it. To get the iPhone or AirPods, message support — we'll ship it for free."],
+"fo.how": ["Прокруты за подписку", "Жазылым үшін айналдыру", "Spins for a subscription"],
+"fo.how_s": ["Начисляем сразу после оплаты — за покупку, продление и подарок другу.", "Төлегеннен кейін бірден береміз — сатып алу, ұзарту және досқа сыйлық үшін.", "Credited right after payment — for a purchase, a renewal or a gift to a friend."],
+"fo.how_u": ["Крутить можно {u}.", "{u} айналдыруға болады.", "Spin {u}."],
+"fo.buy": ["Оформить подписку", "Жазылым рәсімдеу", "Get a subscription"],
+"fo.renew": ["Продлить подписку", "Жазылымды ұзарту", "Renew subscription"],
+"fo.prizes": ["Призы", "Жүлделер", "Prizes"],
+"fo.pcs": ["{n} шт.", "{n} дана", "×{n}"],
+"fo.prize_w": [["приз", "приза", "призов"], ["жүлде"], ["prize", "prizes"]],
+"fo.left_n": ["осталось {n}", "{n} қалды", "{n} left"],
+"fo.gone": ["Разыграно", "Ұтылды", "All won"],
+"fo.rules_link": ["Правила розыгрыша", "Ұтыс ережелері", "Draw rules"],
+"fo.rules": ["Победителей выбирает сервер случайным образом. Деньги зачисляются на баланс VPN: ими можно оплатить подписку, но нельзя вывести. iPhone и AirPods получают через поддержку — отправим бесплатно.", "Жеңімпаздарды сервер кездейсоқ таңдайды. Ақша VPN балансына түседі: онымен жазылымға төлеуге болады, бірақ шығаруға болмайды. iPhone мен AirPods қолдау арқылы беріледі — тегін жібереміз.", "Winners are picked at random by the server. Money goes to your VPN balance: you can pay for a subscription with it, but you can't withdraw it. iPhones and AirPods are claimed through support — we ship them for free."],
 "fo.total": ["Всего крутили: {n}.", "Барлығы айналдырды: {n}.", "Total spins: {n}."],
 "fo.bank_t": ["{d} ждут вас", "{d} сізді күтуде", "{d} waiting for you"],
 "fo.bank_s": ["Вы выиграли дни, когда подписки не было. Заберите — продлим подписку или пришлём ключ.", "Жазылым жоқ кезде күндер ұттыңыз. Алыңыз — жазылымды ұзартамыз немесе кілт жібереміз.", "You won days while you had no subscription. Claim them — we'll extend your subscription or send a key."],
@@ -2003,7 +2087,7 @@ const L = {
 "fo.get": ["Получить", "Алу", "Get it"],
 "fo.sup_msg": ["Здравствуйте! Мне выпал приз в Фортуне: {x} (№{n}). Как его получить?", "Сәлеметсіз бе! Фортунада маған жүлде түсті: {x} (№{n}). Оны қалай алуға болады?", "Hi! I won a prize in Fortune: {x} (No. {n}). How do I get it?"],
 "fo.again": ["Крутить ещё · ×{n}", "Тағы айналдыру · ×{n}", "Spin again · ×{n}"],
-"fo.more": ["Ещё прокрут — пополнить от {m} ₽", "Тағы айналдыру — {m} ₽-ден толықтыру", "One more spin — top up from {m} ₽"],
+"fo.more": ["Получить ещё прокруты", "Тағы айналдыру алу", "Get more spins"],
 "fo.e1": ["Ящик открыли — а там только воздух и немного надежды.", "Жәшікті аштық — ішінде тек ауа мен аздаған үміт.", "We opened the box — just air and a little hope inside."],
 "fo.e2": ["Пусто! Зато главные призы всё ещё в игре.", "Бос! Есесіне басты жүлделер әлі ойында.", "Empty! But the top prizes are still in play."],
 "fo.e3": ["Мишка заглянул в ящик: ничего. Даже крошек.", "Аю жәшікке қарады: ештеңе жоқ. Тіпті үгінді де.", "The bear checked the box: nothing. Not even crumbs."],
@@ -2200,7 +2284,7 @@ function t(key, v){
   const row = L[key];
   let s = row ? (row[{ru:0, kk:1, en:2}[LANG]] ?? row[0]) : key;
   if (Array.isArray(s)) s = plural(s, v && v.n);
-  if (v) s = s.replace(/\{(\w+)\}/g, (m, k) => v[k] !== undefined ? v[k] : m);
+  if (v) s = s.replace(/\{(\w+)\}/g, (m, k) => v[k] !== undefined ? v[k] : m).replace(/ (г|ж)\.\./g, " $1.");  // «2026 г..» → «2026 г.»
   return s;
 }
 function plural(forms, n){
@@ -2689,10 +2773,24 @@ async function spin(btn){
 
 // ── Фортуна: прокрут за каждое пополнение от 100 ₽, большое колесо, честные шансы ──
 // Шансы и остатки присылает сервер (FORTUNE_PRIZES в bot.py). Сектора одинаковые для красоты, выигрыш решает сервер.
-const FO0 = {spins: 0, got: 0, bank: 0, min: 100, per: 1, prizes: [], recent: [], claims: [], total: 0};
+const FO0 = {spins: 0, got: 0, bank: 0, end: "2027-01-15T23:59:00+05:00", over: false, by_days: [[30, 3], [90, 6], [180, 9], [360, 12]], prizes: [], recent: [], claims: [], total: 0};
 const FO = () => Object.assign({}, FO0, S.fortune || {});
 const foPrize = id => (FO().prizes || []).find(p => p.id === id) || null;
 const spinsTxt = n => n + " " + t("fo.spins_w", {n});
+// Срок розыгрыша (время Алматы): «15 января» / «15 қаңтар(ға)» / «January 15»
+const FO_MON = {ru: "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" "),
+  kk: "қаңтар ақпан наурыз сәуір мамыр маусым шілде тамыз қыркүйек қазан қараша желтоқсан".split(" "),
+  kk_to: "қаңтарға ақпанға наурызға сәуірге мамырға маусымға шілдеге тамызға қыркүйекке қазанға қарашаға желтоқсанға".split(" "),
+  en: "January February March April May June July August September October November December".split(" ")};
+const foEndMs = () => { const e = Date.parse(FO().end || ""); return isNaN(e) ? 0 : e; };
+function foDate(to){  // to — казахский дательный падеж для «… дейін»
+  const ms = foEndMs(); if (!ms) return "";
+  const e = new Date(ms + 5 * 3600e3), d = e.getUTCDate(), m = e.getUTCMonth();  // поля UTC = время Алматы
+  return LANG === "en" ? FO_MON.en[m] + "\u00a0" + d : d + "\u00a0" + FO_MON[LANG === "kk" ? (to ? "kk_to" : "kk") : "ru"][m];
+}
+const foUntil = () => foEndMs() ? t("fo.until", {d: foDate(true)}).replace(/ /g, "\u00a0") : "";   // «до 15 января» одной строкой; без срока — пусто
+const foOver = () => !!FO().over || (!!foEndMs() && Date.now() > foEndMs());
+const foSubSpins = d => { const r = (FO().by_days || []).find(x => +x[0] === +d); return r && !S.admin && !foOver() && foSegs().length ? +r[1] : 0; };
 const nb = s => String(s).replace(/ ₽/g, "\u00a0₽");  // «₽» не переносится на отдельную строку
 // Фото призов: сборка кладёт сюда картинки из cabinet/prizes/<id>.webp|png (например, iphone.webp). Нет фото — рисуем эмодзи.
 const FO_PIC = {"airpods": "data:image/webp;base64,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", "iphone": "data:image/webp;base64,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", "iphone_big": "data:image/webp;base64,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"};
@@ -2818,24 +2916,34 @@ function foSfx(kind){
 }
 function foSndBtn(){ const b = $("foSnd"); if (b) { b.innerHTML = icon(FOA.on ? "vol" : "mute"); b.classList.toggle("off", !FOA.on); } }
 
+function foWhen(){
+  const el = $("foWhen"); if (!el) return;
+  const ms = foEndMs(), over = foOver(), dayN = x => Math.floor((x + 5 * 3600e3) / 864e5), left = dayN(ms) - dayN(Date.now());  // календарные дни по Алматы
+  const tail = over || !ms ? "" : '<span class="fo-left">' + esc(left <= 0 ? t("fo.last_day") : t("fo.days_left", {d: days(left)})) + '</span>';
+  el.className = "fo-when" + (over ? " over" : "");
+  el.innerHTML = '<span class="fo-when-i">' + (over ? "🏁" : "⏳") + '</span><b>' + esc(over ? t("fo.over", {d: foDate(false)}) : ms ? t("fo.when", {u: foUntil()}) : t("fo.when_open")) + '</b>' + tail;
+}
 function foHub(){
   const f = FO(), hub = $("foHub"), w = $("foWheel"); if (!hub) return;
-  const can = f.spins > 0 && FO_SEGS.length > 0;
+  const over = foOver(), can = !over && f.spins > 0 && FO_SEGS.length > 0;
   w.classList.toggle("ready", can && !FO_SPIN);
-  if (FO_SPIN) { hub.dataset.a = "foWheel"; hub.innerHTML = '<span class="fht' + (t("fo.luck").length > 7 ? " long" : "") + '">' + esc(t("fo.luck")) + '</span>'; return; }
-  hub.dataset.a = can ? "foSpin" : "foTopup";
-  const w1 = can ? t("fo.spin") : t("fo.hub0"), cls = "fht" + (w1.length > 7 ? " long" : "");
-  hub.innerHTML = can ? '<span class="' + cls + '">' + esc(w1) + '</span><span class="fhn">×' + f.spins + '</span>'
-    : '<span class="' + cls + '">' + esc(w1) + '</span><span class="fhs">' + esc(nb(t("fo.hub0_s", {m: num(f.min)}))) + '</span>';
+  const big = (a, b) => '<span class="fht' + (a.length > 7 ? " long" : "") + '">' + esc(a) + '</span>' + (b || "");
+  if (FO_SPIN) { hub.dataset.a = "foWheel"; hub.innerHTML = big(t("fo.luck")); return; }
+  hub.dataset.a = can ? "foSpin" : over ? "foWheel" : "foBuy";
+  hub.innerHTML = can ? big(t("fo.spin"), '<span class="fhn">×' + f.spins + '</span>')
+    : over ? big(t("fo.hub_over"), '<span class="fhs">' + esc(foDate(false)) + '</span>')
+    : big(t("fo.hub0"), '<span class="fhs">' + esc(t("fo.hub0_s")) + '</span>');
 }
 function foCta(){
   const f = FO(), el = $("foCta"); if (!el) return;
+  if (foOver()) { el.innerHTML = '<button class="btn fo-cta zero" disabled>' + esc(t("fo.over_btn")) + '</button><div class="fo-stat"><span>' + esc(t("fo.thanks")) + '</span></div>'; return; }
   const stat = '<div class="fo-stat"><span>' + esc(t("fo.have", {s: spinsTxt(f.spins)})) + '</span>' + (f.got ? '<span>' + esc(t("fo.got", {n: f.got})) + '</span>' : '') + '</div>';
   if (FO_SPIN) { el.innerHTML = '<button class="btn fo-cta" disabled>' + esc(t("fo.spinning")) + '</button>' + stat; return; }
+  const by = f.by_days || [], a = by[0], b = by[by.length - 1];
   el.innerHTML = f.spins > 0 && FO_SEGS.length
     ? '<button class="btn fo-cta" data-a="foSpin"><span>🎰</span>' + esc(t("fo.cta")) + '<span class="fo-n">×' + f.spins + '</span></button>' + stat
-    : '<button class="btn fo-cta zero" data-a="foTopup">' + icon("wallet") + esc(nb(t("fo.cta0", {m: num(f.min)}))) + '</button>' +
-      '<div class="fo-stat"><span>' + esc(nb(t("fo.bn_s0", {s: spinsTxt(f.per || 1), m: num(f.min)}))) + '</span></div>';
+    : '<button class="btn fo-cta zero" data-a="foBuy">' + icon("sparkle") + esc(t(active().length ? "fo.cta0r" : "fo.cta0")) + '</button>' +
+      (a ? '<div class="fo-stat"><span>' + esc(period(a[0]) + " — " + spinsTxt(a[1])) + '</span>' + (b !== a ? '<span>' + esc(period(b[0]) + " — " + spinsTxt(b[1])) + '</span>' : '') + '</div>' : '');
 }
 function foTicker(){
   const R = (FO().recent || []).map(w => ({w, p: foPrize(w.id)})).filter(x => x.p);
@@ -2846,43 +2954,38 @@ function foTicker(){
   const items = R.map(x => '<span>' + esc(x.p.emoji) + ' <b>' + esc(x.w.name) + '</b> · ' + esc(foName(x.p)) + ' · ' + esc(ago(x.w.ts)) + '</span>').join("");
   $("foTk").innerHTML = head + '<div class="fo-tkw"><div class="fo-tki" style="animation-duration:' + Math.max(16, R.length * 6) + 's">' + items + items + '</div></div>';
 }
-function foRow(p){
-  const tier = foTier(p), sold = tier === "sold";
-  const one = !sold && p.kind !== "empty" && p.chance > 0 && p.chance < 50 ? '<span>' + esc(t("fo.one_in", {n: num(Math.round(100 / p.chance))})) + '</span>' : '';
-  const stock = p.stock == null ? '' : '<span>' + esc(sold ? t("fo.sold_all", {b: p.stock}) : t("fo.left", {a: p.left, b: p.stock})) + '</span>' +
-    '<span class="fo-stk"><i style="width:' + Math.round(100 * (p.left || 0) / Math.max(1, p.stock)) + '%"></i></span>';
-  return '<div class="fo-or t-' + tier + '"><span class="fo-oi t-' + tier + '">' + foIco(p.id, p.emoji) + '</span><span class="fo-on"><b>' + esc(foName(p)) + '</b>' +
-    '<span class="fo-tag"><span class="fo-rar t-' + tier + '">' + esc(t("fr." + tier)) + '</span>' + one + '</span></span>' +
-    '<span class="fo-pc"><b>' + (sold ? "—" : esc(foPct(p.chance)) + "%") + '</b>' + stock + '</span></div>';
-}
 function foBodyHtml(){
-  const f = FO(), P = f.prizes || [];
+  const f = FO(), over = foOver(), u = foUntil();
   let h = "";
   if (f.bank > 0) h += '<div class="card fo-bank"><div class="rowl"><span class="fo-oi t-legend">⏳</span><div class="col"><b>' + esc(t("fo.bank_t", {d: days(f.bank)})) + '</b>' +
     '<span class="mut sm">' + esc(t("fo.bank_s")) + '</span></div></div><button class="btn g mt" data-a="foDays">' + icon("sparkle") + esc(t("fo.bank_go", {d: days(f.bank)})) + '</button></div>';
   const C = f.claims || [];
   if (C.length) {
     const st = {accepted: ["acc", t("fo.st_accepted")], sent: ["ok", t("fo.st_sent")]};
-    h += '<h2>' + esc(t("fo.mine")) + '</h2><div class="fo-odds">' + C.map(c => { const p = foPrize(c.id) || {id: c.id, kind: "item", title: c.title}, s = st[c.status] || st.info;
+    h += '<h2>' + esc(t("fo.mine")) + '</h2><div class="fo-odds">' + C.map(c => { const p = foPrize(c.id) || {id: c.id, kind: "item", title: c.title};
       return '<div class="fo-or"><span class="fo-oi t-' + (c.status === "sent" ? "rare" : "legend") + '">' + foIco(c.id, c.emoji) + '</span><span class="fo-on"><b>' + esc(foName(p)) + '</b><span class="fo-tag">' + esc(fmtShort(c.ts)) + '</span></span>' +
         (st[c.status] ? '<span class="chip ' + st[c.status][0] + '">' + (c.status === "sent" ? icon("check") : '') + esc(st[c.status][1]) + '</span>'
           : '<button class="btn g xs" data-a="foSup" data-x="' + c.wid + '">' + icon("chat") + esc(t("fo.get")) + '</button>') + '</div>'; }).join("") + '</div>';
   }
-  if (P.length) {
-    const rank = p => p.kind === "empty" ? 3 : p.left === 0 ? 2 : 1;
-    const rows = P.filter(p => p.chance > 0 || p.left === 0).sort((a, b) => rank(a) - rank(b) || a.chance - b.chance);
-    const any = P.filter(p => p.kind !== "empty").reduce((s, p) => s + (Number(p.chance) || 0), 0);
-    h += '<h2 id="foOdds">' + esc(t("fo.odds")) + '</h2><div class="fo-any"><span>🍀</span>' + esc(t("fo.any", {p: foPct(any), n: any > 0 ? num(Math.round(100 / any)) : "—"})) + '</div>' +
-      '<div class="fo-odds">' + rows.map(foRow).join("") + '</div><div class="note fo-honest">' + icon("shieldok") + ' ' + esc(t("fo.odds_s")) + '</div>';
-  }
-  h += '<div class="card fo-how"><b>' + esc(t("fo.how")) + '</b><ol class="fo-steps">' +
-    [nb(t("fo.how1", {m: num(f.min)})), t("fo.how2", {s: spinsTxt(f.per || 1)}), t("fo.how3")].map((x, i) => '<li><span>' + (i + 1) + '</span>' + esc(x) + '</li>').join("") + '</ol>' +
-    '<button class="btn fo-cta2" data-a="foTopup">' + icon("wallet") + esc(nb(t("fo.topup", {m: num(f.min)}))) + '</button></div>';
-  h += '<div class="note fo-rules">' + esc(t("fo.rules")) + (f.total ? ' ' + esc(t("fo.total", {n: num(f.total)})) : '') + '</div>';
+  const by = (f.by_days || []).filter(x => +x[1] > 0);
+  if (!over && by.length && foSegs().length) h += '<div class="card fo-how"><b>' + esc(t("fo.how")) + '</b><div class="fo-tiers">' +
+    by.map(([d, n]) => '<div class="fo-tier"><span>' + esc(period(d)) + '</span><b>🎰 ' + esc(spinsTxt(n)) + '</b></div>').join("") + '</div>' +
+    '<div class="mut sm fo-how-s">' + esc(t("fo.how_s") + (u ? " " + t("fo.how_u", {u}) : "")) + '</div>' +
+    '<button class="btn fo-cta2" data-a="foBuy">' + icon("sparkle") + esc(t(active().length ? "fo.renew" : "fo.buy")) + '</button></div>';
+  const P = (f.prizes || []).filter(p => p.kind !== "empty" && (p.chance > 0 || p.left === 0))
+    .sort((a, b) => (a.kind === "item" ? 0 : 1) - (b.kind === "item" ? 0 : 1) || (a.kind === "item" ? a.chance - b.chance : b.value - a.value));
+  if (P.length) h += '<h2>' + esc(t("fo.prizes")) + '</h2><div class="fo-grid">' + P.map(p => {
+    const gone = p.left === 0, n = p.stock, part = n != null && p.left != null && p.left < n;
+    const cnt = n == null ? "" : gone ? t("fo.gone") : part ? t("fo.left_n", {n: p.left}) : p.kind === "item" ? t("fo.pcs", {n}) : n + " " + t("fo.prize_w", {n});
+    return '<div class="fo-gi t-' + foTier(Object.assign({}, p, {left: null})) + (gone ? " gone" : "") + '"><span class="fo-gimg">' + foIco(p.id, p.emoji) + '</span><b>' + esc(foName(p)) + '</b>' +
+      (cnt ? '<span class="fo-gc">' + esc(cnt) + '</span>' : '') + '</div>';
+  }).join("") + '</div>';
+  h += '<div class="note fo-rules">' + esc(t("fo.rules")) + (f.total ? ' ' + esc(t("fo.total", {n: num(f.total)})) : '') +
+    ' <a href="#" data-a="doc" data-x="fortune">' + esc(t("fo.rules_link")) + '</a></div>';
   return h;
 }
 function renderFortune(){
-  foBuild(); foSndBtn(); foHub(); foCta();
+  foBuild(); foSndBtn(); foWhen(); foHub(); foCta();
   if (!FO_SPIN) { foTicker(); $("foBody").innerHTML = foBodyHtml(); }
 }
 // Глобальный вид «казино» и цвет шапки Telegram — только пока открыта Фортуна
@@ -2893,21 +2996,15 @@ function foMode(on){
   try { tg.setHeaderColor(c); tg.setBackgroundColor(c); } catch(e){}
 }
 function foBannerHtml(){
-  const f = FO(), segs = foSegs(); if (!segs.length) return "";
+  const f = FO(), segs = foSegs(); if (!segs.length || foOver()) return "";
   const P = (f.prizes || []).filter(p => p.chance > 0);
   const top = P.filter(p => p.kind === "item").sort((a, b) => a.chance - b.chance).slice(0, 2).concat(P.filter(p => p.kind === "money").sort((a, b) => b.value - a.value).slice(0, 1)).map(foName);
   const list = top.length > 1 ? top.slice(0, -1).join(", ") + t("fo.and") + top[top.length - 1] : top[0] || foName(P[0]);
+  const u = foUntil(), sub = (f.spins > 0 ? t("fo.have", {s: spinsTxt(f.spins)}) : t("fo.bn_s0")) + (u ? " · " + u : "");
   return '<button class="fo-bn" data-go="home/fortune"><span class="fo-bn-w"><span class="fo-bn-r">' + foWheelSvg(segs, true) + '</span><i></i></span>' +
-    '<span class="fo-bn-t"><span class="fo-bn-k">' + esc(t("fo.title")) + '</span><b>' + esc(t("fo.bn_t", {x: list})) + '</b>' +
-    '<span class="fo-bn-s">' + esc(f.spins > 0 ? t("fo.bn_s1", {s: spinsTxt(f.spins)}) : nb(t("fo.bn_s0", {s: spinsTxt(f.per || 1), m: num(f.min)}))) + '</span></span>' +
+    '<span class="fo-bn-t"><span class="fo-bn-k">' + esc(t("fo.title")) + '</span><b>' + esc(nb(t("fo.bn_t", {x: list}))) + '</b>' +
+    '<span class="fo-bn-s">' + esc(sub) + '</span></span>' +
     (f.spins > 0 ? '<span class="fo-bn-n">×' + f.spins + '</span>' : icon("chev", "fo-bn-c")) + '</button>';
-}
-function payFo(){
-  const el = $("payFo"), f = FO(); if (!el) return;
-  if (!foSegs().length || !(f.per > 0)) { el.hidden = true; return; }
-  const ok = payAmount() >= f.min;
-  el.hidden = false; el.classList.toggle("on", ok);
-  el.innerHTML = '<span>🎰</span><span>' + esc(ok ? t("fo.strip_ok", {s: spinsTxt(f.per)}) : nb(t("fo.strip", {s: spinsTxt(f.per), m: num(f.min)}))) + '</span>' + (ok ? icon("check") : '');
 }
 
 // Прокрут: колесо разгоняется сразу, сервер решает приз, колесо плавно тормозит точно на нём
@@ -2924,7 +3021,7 @@ async function foSpin(){
 async function foSpinRun(){
   const f = FO();
   if (FO_SPIN || !LOADED) return;
-  if (!(f.spins > 0) || !FO_SEGS.length) return foNope();
+  if (foOver() || !(f.spins > 0) || !FO_SEGS.length) return foNope();
   FO_SPIN = true; foAudio(); H.heavy();
   $("foWheel").classList.add("going"); foHub(); foCta();
   const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -2983,12 +3080,13 @@ async function foSpinRun(){
 }
 function foNope(){
   const w = $("foWheel"); w.classList.remove("nope"); void w.offsetWidth; w.classList.add("nope");
-  H.warn(); toast(nb(t("fo.no_spins", {m: num(FO().min)})));
+  const by = (FO().by_days || []).filter(x => +x[1] > 0), a = by[0], b = by[by.length - 1];
+  H.warn(); toast(foOver() ? t("fo.over", {d: foDate(false)}) : t("fo.no_spins", {x: a ? [a].concat(b !== a ? [b] : []).map(x => period(x[0]) + " — " + spinsTxt(x[1])).join(", ") : t("a.buy_sub")}));
 }
 function foAgainHtml(primary){
   const f = FO();
   return f.spins > 0 ? '<button class="btn ' + (primary ? "fo-cta mt2" : "o mt") + '" data-a="foAgain">🎰 ' + esc(t("fo.again", {n: f.spins})) + '</button>'
-    : '<button class="btn ' + (primary ? "fo-cta2 mt2" : "o mt") + '" data-a="foTopup">' + icon("wallet") + esc(nb(t("fo.more", {m: num(f.min)}))) + '</button>';
+    : foOver() ? '' : '<button class="btn ' + (primary ? "fo-cta2 mt2" : "o mt") + '" data-a="foBuy">' + icon("sparkle") + esc(t("fo.more")) + '</button>';
 }
 function foResult(p, tier){
   if (p.kind === "empty") {
@@ -3034,7 +3132,7 @@ function foDemoTable(){
 }
 function foDemoInfo(){
   const ts = d => Math.floor(Date.now() / 1000 + d * 86400);
-  return {spins: 3, got: 5, bank: 0, min: 100, per: 1, total: 1873, prizes: foDemoTable(),
+  return {spins: 3, got: 6, bank: 0, end: FO0.end, over: false, by_days: FO0.by_days, total: 1873, prizes: foDemoTable(),
     recent: [{name: "А•••", id: "airpods", ts: ts(-0.02)}, {name: "Д•••", id: "cash5k", ts: ts(-0.4)}, {name: "М•••", id: "airpods", ts: ts(-1.3)}, {name: "С•••", id: "iphone", ts: ts(-2.2)},
       {name: "Е•••", id: "cash5k", ts: ts(-3.1)}],
     claims: [{wid: 2, id: "airpods", title: "AirPods", emoji: "🎧", ts: ts(-0.5), status: "info"}, {wid: 1, id: "airpods", title: "AirPods", emoji: "🎧", ts: ts(-12), status: "sent"}]};
@@ -3229,9 +3327,12 @@ function renderCheckout(){
   $("coPeriods").innerHTML = Object.keys(S.prices).map(Number).map(d => {
     const sv = saving(d), p = priceOf(d, coDevs()), m = {30: 1, 90: 3, 180: 6, 360: 12}[d] || 1;
     return '<button class="per' + (d === CO.days ? " on" : "") + '" data-a="coDays" data-x="' + d + '">' + (d === 90 ? '<span class="hit">' + esc(t("co.hit")) + '</span>' : '') +
-      '<span class="rad"></span><span class="pt"><b>' + esc(period(d)) + '</b>' + (sv.sv > 0 ? '<span class="save">' + esc(t("co.save", {s: money(sv.sv), p: sv.pct})) + '</span>' : '<span class="mut sm">' + esc(t("co.base")) + '</span>') + '</span>' +
+      '<span class="rad"></span><span class="pt"><b>' + esc(period(d)) + (foSubSpins(d) ? ' <span class="fo-chip">🎰 +' + foSubSpins(d) + '</span>' : '') + '</b>' + (sv.sv > 0 ? '<span class="save">' + esc(t("co.save", {s: money(sv.sv), p: sv.pct})) + '</span>' : '<span class="mut sm">' + esc(t("co.base")) + '</span>') + '</span>' +
       '<span class="pp"><b>' + money(p) + '</b><span class="mut sm">' + esc(t("co.per_month", {p: money(Math.round(p / m))})) + '</span></span></button>';
   }).join("");
+  const fs = foSubSpins(CO.days), u = foUntil();
+  $("coFo").hidden = !fs;
+  $("coFo").innerHTML = fs ? '<span>🎰</span><span>' + esc(t("fo.co_strip", {s: spinsTxt(fs)}) + (u ? " · " + u : "")) + '</span>' : "";
   $("coDevs").innerHTML = CO.mode === "renew" ? "" : '<div class="card flat mt"><div class="row"><div class="col"><b>' + esc(t("co.devices")) + '</b><span class="mut sm">' + esc(t("co.devices_s", {p: S.extra_device, n: S.max_devices})) + '</span></div>' +
     '<div class="step"><button data-a="coDev" data-x="-1" data-tl="a.less">' + icon("minus") + '</button><b>' + CO.devs + '</b><button data-a="coDev" data-x="1" data-tl="a.more">' + icon("plus") + '</button></div></div></div>';
   $("coGiftNote").hidden = CO.mode !== "gift";
@@ -3273,32 +3374,35 @@ async function pay(btn){
     } else if (CO.mode === "renew") {
       const r = await api("/api/renew", body);
       CO.promo = null; await refresh(true);
-      success(t("ok.renew_t"), t("ok.renew_s", {d: fmtDate(r.until_iso)}), ["plans", "list"]);
+      success(t("ok.renew_t"), t("ok.renew_s", {d: fmtDate(r.until_iso)}), ["plans", "list"], null, r.spins);
     } else {
-      await api("/api/buy", body);
+      const r = await api("/api/buy", body);
       CO.promo = null; await refresh(true);
-      success(t("ok.buy_t"), t("ok.buy_s"), ["home", "connect"], t("a.connect_dev"));
+      success(t("ok.buy_t"), t("ok.buy_s"), ["home", "connect"], t("a.connect_dev"), r.spins);
     }
   });
 }
 function demoPay(body){
-  const price = coTotal(); S.balance -= price;
-  if (CO.mode === "gift") return giftDone({code: "GDEMO" + Date.now().toString(36).slice(-5).toUpperCase(), link: "https://t.me/" + CFG.bot + "?start=gift_GDEMO", days: body.days, devs: body.devices});
-  if (CO.mode === "renew") { S.devices.forEach(d => d.until_iso = new Date(new Date(d.until_iso).getTime() + body.days * 86400000).toISOString()); return success(t("ok.renew_t"), t("ok.renew_s", {d: fmtDate(subUntil().until_iso)}), ["plans", "list"]); }
-  success(t("ok.buy_t"), t("ok.buy_s"), ["home", "connect"], t("a.connect_dev"));
+  const price = coTotal(), spins = price > 0 ? foSubSpins(body.days) : 0; S.balance -= price;
+  if (spins && S.fortune) { S.fortune.spins += spins; S.fortune.got += spins; }
+  if (CO.mode === "gift") return giftDone({code: "GDEMO" + Date.now().toString(36).slice(-5).toUpperCase(), link: "https://t.me/" + CFG.bot + "?start=gift_GDEMO", days: body.days, devs: body.devices, spins});
+  if (CO.mode === "renew") { S.devices.forEach(d => d.until_iso = new Date(new Date(d.until_iso).getTime() + body.days * 86400000).toISOString()); return success(t("ok.renew_t"), t("ok.renew_s", {d: fmtDate(subUntil().until_iso)}), ["plans", "list"], null, spins); }
+  success(t("ok.buy_t"), t("ok.buy_s"), ["home", "connect"], t("a.connect_dev"), spins);
 }
-function success(title, text, go, goText){
+// Подписку оплатили — прокруты Фортуны уже начислены: кнопка сразу в колесо
+const foGotBtn = n => n > 0 ? '<button class="btn fo-cta mt" data-a="foGo"><span>🎰</span>' + esc(t("fo.cta")) + '<span class="fo-n">+' + n + '</span></button>' : '';
+function success(title, text, go, goText, spins){
   confetti();
   show(go[0], go[1]);
   sheet('<div class="c"><div class="giftcard" style="background:none;border:0;padding:0"><div class="gi" style="background:linear-gradient(150deg,#4fe39a,#1fa865);color:#fff">' + icon("check") + '</div></div><h2>' + esc(title) + '</h2>' +
-        '<div class="mut">' + esc(text) + '</div><button class="btn mt2" data-a="sheetX">' + esc(goText || t("a.great")) + '</button></div>');
+        '<div class="mut">' + esc(text) + '</div><button class="btn mt2" data-a="sheetX">' + esc(goText || t("a.great")) + '</button>' + foGotBtn(spins) + '</div>');
 }
 function giftDone(r){
   confetti();
   show("wallet", "main");
   sheet('<div class="c"><div class="giftcard" style="background:none;border:0;padding:0"><div class="gi">' + icon("gift") + '</div></div><h2>' + esc(t("ok.gift_t")) + '</h2><div class="mut">' + esc(t("ok.gift_s", {p: period(r.days)})) + '</div>' +
         '<div class="link">' + esc(r.link) + '</div><div class="grid"><button class="btn" data-a="giftShare" data-x="' + esc(r.code) + '" data-l="' + esc(r.link) + '">' + icon("send") + esc(t("a.share")) + '</button>' +
-        '<button class="btn o" data-a="copyText" data-x="' + esc(r.link) + '">' + icon("copy") + esc(t("a.copy")) + '</button></div><div class="note mt">' + esc(t("ok.gift_n")) + '</div></div>');
+        '<button class="btn o" data-a="copyText" data-x="' + esc(r.link) + '">' + icon("copy") + esc(t("a.copy")) + '</button></div><div class="note mt">' + esc(t("ok.gift_n")) + '</div>' + foGotBtn(r.spins) + '</div>');
 }
 
 // ═══════════════════════ Баланс ═══════════════════════
@@ -3401,7 +3505,6 @@ function renderPay(){
   $("payMethods").innerHTML = '<h2>' + esc(t("pay.method")) + '</h2><div class="pms">' + payList().map(k => { const x = PAYM[k];
     return '<button class="pm' + (k === m ? " on" : "") + '" data-a="payPick" data-x="' + k + '"><span class="mic ' + x.cls + '">' + icon(x.ic) + '</span>' +
       '<span class="grow col"><b>' + esc(t(x.t)) + '</b><span class="mut sm">' + esc(t(x.s)) + '</span></span>' + (S.card ? '<span class="rad"></span>' : '<span class="chip">' + esc(t("w.soon")) + '</span>') + '</button>'; }).join("") + '</div>';
-  payFo();
   $("payTrust").innerHTML = [["bolt", "pay.tr1"], ["shieldok", "pay.tr2"], ["percent", "pay.tr3"]].map(([i, k]) => '<span>' + icon(i) + esc(t(k)) + '</span>').join("");
   renderPayWait();
 }
@@ -3414,19 +3517,19 @@ function renderPayWait(){
     '<button class="btn s o mt" data-a="payReopen">' + icon("ext") + esc(t("pay.reopen")) + '</button></div>';
 }
 function paidSheet(got){
-  const sub = active().length > 0, fs = FO().spins > 0 ? FO().spins : 0;
+  const sub = active().length > 0, fs = !sub && foSubSpins(30);
   sheet('<div class="paidok"><div class="okc">' + icon("check") + '</div><h2>' + esc(t("pay.ok_t")) + '</h2><div class="okamt">+' + money(got) + '</div>' +
     '<div class="mut">' + esc(t("pay.ok_bal", {s: money(S.balance)})) + '</div></div>' +
-    (fs ? '<button class="btn fo-cta mt2" data-a="foGo">🎰 ' + esc(t("fo.paid_btn", {n: fs})) + '</button>' : '') +
-    (sub ? '' : '<button class="btn ' + (fs ? "o mt" : "mt2") + '" data-a="paidBuy">' + icon("sparkle") + esc(t("a.buy_sub")) + '</button>') +
-    '<button class="btn ' + (sub && !fs ? "mt2" : "o mt") + '" data-a="sheetX">' + esc(t("pay.ok_done")) + '</button>');
+    (sub ? '' : '<button class="btn mt2" data-a="paidBuy">' + icon("sparkle") + esc(t("a.buy_sub")) + '</button>' +
+      (fs ? '<div class="note c mt">🎰 ' + esc(t("fo.paid_hint", {s: spinsTxt(fs)})) + '</div>' : '')) +
+    '<button class="btn ' + (sub ? "mt2" : "o mt") + '" data-a="sheetX">' + esc(t("pay.ok_done")) + '</button>');
 }
 $("amount").addEventListener("input", () => {
   const el = $("amount");
   if (el.value.length > 6) el.value = el.value.slice(0, 6);
   const a = payAmount();
   document.querySelectorAll("#presets button").forEach(p => p.classList.toggle("on", +p.dataset.x === a));
-  sizeAmount(); payHint(); payButton(); payFo();
+  sizeAmount(); payHint(); payButton();
 });
 $("amount").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
 
@@ -3580,9 +3683,9 @@ function renderHelp(){
        '<button class="tile plain" data-go="home/connect"><span class="ti">' + icon("bolt") + '</span><span class="tt"><b>' + esc(t("conn.title")) + '</b><span class="mut sm">' + esc(t("help.connect_s")) + '</span></span>' + icon("chev") + '</button>';
   $("helpBody").innerHTML = h;
 }
-const DOCS = ["offer", "refund", "privacy", "delete"];
+const DOCS = ["offer", "refund", "privacy", "delete", "fortune"];
 function renderDocsList(){
-  const ic = {offer: ["doc", ""], refund: ["refund", "green"], privacy: ["shield", "blue"], delete: ["trash", "red"]};
+  const ic = {offer: ["doc", ""], refund: ["refund", "green"], privacy: ["shield", "blue"], delete: ["trash", "red"], fortune: ["gift", "gold"]};
   $("docsList").innerHTML = DOCS.map(k => '<button class="tile plain" data-a="doc" data-x="' + k + '"><span class="ti ' + ic[k][1] + '">' + icon(ic[k][0]) + '</span><span class="tt"><b>' + esc(t("doc." + k)) + '</b><span class="mut sm">' + esc(t("doc." + k + "_s")) + '</span></span>' + icon("chev") + '</button>').join("") +
     (LANG === "kk" ? '<div class="note mt">' + esc(t("docs.kk_note")) + '</div>' : '') +
     '<div class="note mt">' + esc(t("docs.public")) + ' <a href="#" data-a="link" data-x="' + esc(CFG.web + "?doc=privacy") + '">' + esc((CFG.web + "?doc=privacy").replace("https://", "")) + '</a></div>';
@@ -3616,7 +3719,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 13.12 04:59 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 13.12 16:30 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
@@ -3786,11 +3889,7 @@ const ACT = {
   foWheel: () => { if (!FO_SPIN) foSpin(); },
   foAgain: () => { closeSheet(); if (curTab !== "home" || curView.home !== "fortune") show("home", "fortune"); setTimeout(foSpin, 420); },
   foGo: () => { closeSheet(); show("home", "fortune"); },
-  foTopup: () => {
-    closeSheet(); const m = Math.max(FO().min || 100, S.topup_min || 10);
-    if (payAmount() < m) $("amount").value = m;
-    payBack = ["home", "fortune"]; show("wallet", "pay");
-  },
+  foBuy: () => { closeSheet(); openCheckout(active().length ? "renew" : "buy", ["home", "fortune"]); },
   foSound: () => { FOA.on = !FOA.on; try { localStorage.setItem("magga.fo_snd", FOA.on ? "1" : "0"); } catch(e){} foSndBtn(); if (FOA.on && foAudio()) foBeep(1320, .08, "triangle", .05); H.sel(); },
   foSup: el => foSup(+el.dataset.x),
   foDays: btn => run(btn, async () => {
@@ -4172,12 +4271,26 @@ function demoSend(text, img){
 
 // ═══════════════════════ Документы ═══════════════════════
 function docLang(){ return LANG === "en" ? "en" : "ru"; }
+// Правила «Фортуны»: срок и таблица призов с шансами — из живых данных бота (на публичной странице — из таблицы как в bot.py)
+function foDocDate(lang){
+  const ms = foEndMs(); if (!ms) return lang === "en" ? "until further notice" : "до отдельного объявления";
+  const e = new Date(ms + 5 * 3600e3), dd = String(e.getUTCDate()).padStart(2, "0"), mm = String(e.getUTCMonth() + 1).padStart(2, "0"), hm = String(e.getUTCHours()).padStart(2, "0") + ":" + String(e.getUTCMinutes()).padStart(2, "0");
+  return dd + "." + mm + "." + e.getUTCFullYear() + " " + hm + (lang === "en" ? " Almaty time (UTC+5)" : " по времени Алматы (UTC+5)");
+}
+function foDocPrizes(lang){
+  const live = (FO().prizes || []).length ? FO().prizes : foDemoTable();
+  const pct = c => { let s = foPct(c); return (lang === "en" ? s.replace(",", ".") : s.replace(".", ",")) + "%"; };
+  const name = p => p.kind === "money" ? Number(p.value).toLocaleString("ru-RU") + " ₽" + (lang === "en" ? " to the VPN balance" : " на баланс VPN") : p.kind === "empty" ? (lang === "en" ? "Empty box (no prize)" : "Пустой ящик (без приза)") : p.title;
+  const rows = live.filter(p => p.kind !== "empty").sort((a, b) => (a.kind === "item" ? 0 : 1) - (b.kind === "item" ? 0 : 1) || (a.kind === "item" ? a.chance - b.chance : b.value - a.value))
+    .concat(live.filter(p => p.kind === "empty"));
+  return rows.map(p => "<tr><td>" + esc(name(p)) + "</td><td>" + (p.stock == null ? "—" : p.stock) + "</td><td>" + (p.kind === "empty" ? pct(p.chance) : p.left === 0 ? (lang === "en" ? "all won" : "разыграны") : pct(p.chance) + (p.chance > 0 ? " · " + (lang === "en" ? "1\u00a0in\u00a0" : "1\u00a0из\u00a0") + Math.round(100 / p.chance).toLocaleString("ru-RU") : "")) + "</td></tr>").join("");
+}
 function renderDoc(kind, el, inApp, lang){
   if (!DOCS.includes(kind)) kind = "offer";
   lang = lang || docLang();
   const tpl = document.getElementById("doc-" + kind + "-" + lang) || document.getElementById("doc-" + kind + "-ru");
   el = el || $("doc");
-  const title = k => ({ru: {offer: "Публичная оферта", refund: "Политика возврата", privacy: "Конфиденциальность", delete: "Удаление данных"}, en: {offer: "Terms of Service", refund: "Refund Policy", privacy: "Privacy Policy", delete: "Data Deletion"}}[lang][k]);
+  const title = k => ({ru: {offer: "Публичная оферта", refund: "Политика возврата", privacy: "Конфиденциальность", delete: "Удаление данных", fortune: "Правила «Фортуны»"}, en: {offer: "Terms of Service", refund: "Refund Policy", privacy: "Privacy Policy", delete: "Data Deletion", fortune: "Fortune Rules"}}[lang][k]);
   el.innerHTML = inApp ? "" : '<div class="dtop"><img class="ava" src="' + AVATAR + '" alt="" style="width:34px;height:34px;border-radius:10px"><b>MAGGA VPN</b><span class="dl"><a href="?doc=' + kind + '&lang=ru"' + (lang === "ru" ? ' class="on"' : '') + '>RU</a><a href="?doc=' + kind + '&lang=en"' + (lang === "en" ? ' class="on"' : '') + '>EN</a></span></div>' +
     '<div class="dnav">' + DOCS.map(k => '<a href="?doc=' + k + '&lang=' + lang + '"' + (k === kind ? ' class="on"' : '') + '>' + title(k) + '</a>').join("") + '</div>';
   el.appendChild(tpl.content.cloneNode(true));
@@ -4185,9 +4298,11 @@ function renderDoc(kind, el, inApp, lang){
   const P = S.prices, M = lang === "en" ? {30: "1 month", 90: "3 months", 180: "6 months", 360: "12 months"} : {30: "1 месяц", 90: "3 месяца", 180: "6 месяцев", 360: "12 месяцев"};
   const vals = { name: SELLER.name || (lang === "en" ? "the MAGGA VPN service" : "сервис MAGGA VPN"), name_g: SELLER.name || "сервиса MAGGA VPN", bot: CFG.bot, date: SELLER.date[lang], extra: S.extra_device, maxdev: S.max_devices,
                  trialdays: lang === "en" ? S.trial.days + (S.trial.days === 1 ? " day" : " days") : ruDays(S.trial.days), trialprice: S.trial.price, wmin: S.withdraw_min,
-                 refdays: lang === "en" ? (S.ref_days || 5) + " days" : ruDays(S.ref_days || 5), refpct: S.ref_pct || 25, fomin: (S.fortune && S.fortune.min) || 100, web: CFG.web };
+                 refdays: lang === "en" ? (S.ref_days || 5) + " days" : ruDays(S.ref_days || 5), refpct: S.ref_pct || 25, web: CFG.web, foend: foDocDate(lang) };
   el.querySelectorAll("[data-s]").forEach(n => { if (vals[n.dataset.s] !== undefined) n.textContent = vals[n.dataset.s]; });
   el.querySelectorAll("[data-s-mail]").forEach(n => { n.textContent = SELLER.email; n.href = "mailto:" + SELLER.email; });
+  el.querySelectorAll("[data-fo-spins]").forEach(tb => { tb.innerHTML = (FO().by_days || []).filter(x => +x[1] > 0).map(([d, n]) => "<tr><td>" + (M[d] || d) + "</td><td>" + n + "</td></tr>").join(""); });
+  el.querySelectorAll("[data-fo-prizes]").forEach(tb => { tb.innerHTML = foDocPrizes(lang); });
   el.querySelectorAll("[data-prices]").forEach(tb => { tb.innerHTML = Object.keys(P).map(d => "<tr><td>" + (M[d] || d) + "</td><td>" + Number(P[d]).toLocaleString("ru-RU") + " ₽</td></tr>").join(""); });
   el.querySelectorAll("a[data-doc]").forEach(a => {
     a.href = "?doc=" + a.dataset.doc + "&lang=" + lang;
