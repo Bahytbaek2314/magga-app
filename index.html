@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="13.12 16:30">
+<meta name="magga-build" content="15.12 15:04">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,6 +182,13 @@ button.li:active{background:var(--soft)}
 .seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin:0 0 14px}
 .seg button{flex:1;border:0;background:transparent;color:var(--mut);font-weight:700;font-size:13.5px;padding:9px 6px;border-radius:10px;transition:background .2s,color .2s;white-space:nowrap}
 .seg button.on{background:var(--pill);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(var(--rgb),.45)}
+/* страны серверов: в окне файла настроек и на странице подключения */
+.seg.locs{margin:2px 0 6px}
+.seg.locs button{position:relative;font-size:14px}
+.locdown{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#ff9f43;box-shadow:0 0 6px #ff9f43}
+.locs-s{margin:0 2px 12px}
+.locbox{display:flex;gap:9px;align-items:flex-start}
+.locbox svg{flex:none;margin-top:2px;color:var(--acc2,#b388ff)}
 .sw{position:relative;width:52px;height:31px;border-radius:16px;border:0;background:rgba(255,255,255,.16);flex:none;transition:background .25s;padding:0}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 .sw.on{background:var(--ok);box-shadow:0 0 14px rgba(61,220,132,.4)}.sw.on::after{transform:translateX(21px)}
@@ -671,6 +678,36 @@ body.fomode .top{background:rgba(28,3,18,.55)}
 /* админка */
 .fo-adm-i{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 textarea.bad{border-color:#ff6b81!important;animation:wdshake .35s}
+
+/* ── «Не подключается?»: проверка глазами сервера ── */
+.fixdev{display:flex;align-items:center;gap:8px;margin:-2px 0 14px;flex-wrap:wrap}
+.fixdev svg{width:16px;height:16px;flex:none}
+.fixdev .mono{font-size:12px;padding:2px 8px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}
+.fixst{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--soft);margin:0 0 12px}
+.fixst b{display:block;margin-bottom:3px;line-height:1.3}
+.fixst .sm{line-height:1.45}
+.fixi{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--soft2);color:var(--fg)}
+.fixi svg{width:20px;height:20px}
+.fixst.ok{border-color:rgba(61,220,132,.35);background:rgba(61,220,132,.07)}.fixst.ok .fixi{background:rgba(61,220,132,.16);color:var(--ok)}
+.fixst.warn{border-color:rgba(255,176,32,.35);background:rgba(255,176,32,.07)}.fixst.warn .fixi{background:rgba(255,176,32,.16);color:var(--warn)}
+.fixst.bad{border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.07)}.fixst.bad .fixi{background:rgba(255,77,109,.16);color:var(--bad)}
+.box.warnb{border-color:rgba(255,176,32,.38);background:rgba(255,176,32,.08);line-height:1.45}
+.box.warnb b{display:block;color:var(--warn);margin-bottom:3px}
+.fixwait{text-align:center;padding:6px 0 10px}
+.fixwait b{display:block;margin-top:14px}
+.fixwait .mono{margin-top:4px;font-variant-numeric:tabular-nums}
+.fixradar{position:relative;width:86px;height:86px;margin:6px auto 0;display:grid;place-items:center}
+.fixradar span{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,var(--acc2),var(--acc));box-shadow:0 8px 24px var(--glow)}
+.fixradar span svg{width:26px;height:26px}
+.fixradar i{position:absolute;inset:15px;border-radius:50%;border:2px solid rgba(var(--rgb2),.55);animation:fixping 2s cubic-bezier(.2,.6,.4,1) infinite}
+.fixradar i+i{animation-delay:1s}
+@keyframes fixping{from{transform:scale(1);opacity:.9}to{transform:scale(1.75);opacity:0}}
+.fixbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fixbtns .btn{width:auto}
+.fixlink{margin-top:8px;font-size:13.5px}
+.fixlink svg{width:16px;height:16px}
+.ncard{border-color:rgba(255,176,32,.35)}
+@media (prefers-reduced-motion:reduce){.fixradar i{animation:none;opacity:.4}}
 </style>
 </head>
 <body>
@@ -1431,7 +1468,7 @@ const L = {
 "home.see_plans": ["Посмотреть тарифы", "Тарифтерді көру", "See plans"],
 "home.ended_t": ["Подписка закончилась", "Жазылым аяқталды", "Subscription ended"],
 "home.nosub_t": ["Нет подписки", "Жазылым жоқ", "No subscription"],
-"home.nosub_s": ["Безлимитный трафик, сервер в Алматы", "Шексіз трафик, сервер Алматыда", "Unlimited traffic, server in Almaty"],
+"home.nosub_s": ["Безлимитный трафик · {x}", "Шексіз трафик · {x}", "Unlimited traffic · {x}"],
 "srv.ok": ["Сервер работает", "Сервер жұмыс істейді", "Server is up"],
 "srv.down": ["Сервер недоступен", "Сервер қолжетімсіз", "Server unavailable"],
 "qa.connect": ["Подключить", "Қосылу", "Connect"],
@@ -1455,7 +1492,6 @@ const L = {
 "conn.nokey_s": ["После оплаты ключ появится здесь и придёт в чат с ботом", "Төлемнен кейін кілт осында пайда болады және ботқа келеді", "After payment the key appears here and in the bot chat"],
 "conn.a1": ["Скачайте MAGGA VPN", "MAGGA VPN жүктеп алыңыз", "Download MAGGA VPN"],
 "conn.get_apk": ["Скачать для Android", "Android үшін жүктеу", "Download for Android"],
-"conn.apk_soon": ["Ссылка скоро появится здесь. Пока — напишите в поддержку, пришлём файл.", "Сілтеме жақында осында болады. Әзірге қолдауға жазыңыз, файлды жібереміз.", "The link will appear here soon. For now, message support and we'll send the file."],
 "conn.a2": ["Скопируйте ключ", "Кілтті көшіріңіз", "Copy your key"],
 "conn.a2s": ["Нажмите на ключ ниже — он скопируется", "Төмендегі кілтті басыңыз — ол көшіріледі", "Tap a key below to copy it"],
 "conn.a3": ["Вставьте ключ и включите VPN", "Кілтті қойып, VPN-ді қосыңыз", "Paste the key and turn on VPN"],
@@ -1481,6 +1517,8 @@ const L = {
 "conn.qr_file": ["QR-код и файл настроек", "QR-код және баптау файлы", "QR code and settings file"],
 "conn.all_free": ["Все места свободны — подключите устройство в разделе «Устройства»", "Барлық орын бос — «Құрылғылар» бөлімінде құрылғы қосыңыз", "All slots are free — connect a device in Devices"],
 "conn.one_key": ["Один ключ — одно устройство. Для второго устройства возьмите другой ключ.", "Бір кілт — бір құрылғы. Екінші құрылғыға басқа кілт алыңыз.", "One key — one device. Use a different key for a second device."],
+"conn.locs": ["Серверы: {x}. Ключ один, а файл у каждой страны свой — откройте устройство ниже и выберите страну. В WireGuard добавьте оба туннеля и включайте нужный.", "Серверлер: {x}. Кілт біреу, ал әр елдің өз файлы бар — төмендегі құрылғыны ашып, елді таңдаңыз. WireGuard-қа екі туннельді де қосып, керегін қосыңыз.", "Servers: {x}. One key, but each country has its own file — open a device below and pick the country. Add both tunnels to WireGuard and turn on the one you need."],
+"conn.locs_app": ["Серверы: {x}. Страну выбирают в приложении — раздел «Локации». Ключ тот же.", "Серверлер: {x}. Елді қолданбада таңдайды — «Локациялар» бөлімі. Кілт сол.", "Servers: {x}. Pick the country in the app — the Locations tab. Same key."],
 
 // ── Колесо ──
 "wheel.title": ["Колесо бонусов", "Бонус дөңгелегі", "Bonus wheel"],
@@ -1581,7 +1619,7 @@ const L = {
 "qr.chat_sub": ["Файл придёт в чат с ботом — оттуда он открывается в WireGuard в пару нажатий", "Файл ботпен чатқа келеді — одан WireGuard-та бірнеше басумен ашылады", "The file arrives in the chat with the bot — from there it opens in WireGuard in a couple of taps"],
 "qr.chat_ok": ["Файл в чате с ботом", "Файл ботпен чатта", "The file is in the chat with the bot"],
 "qr.chat_open": ["Открыть чат с ботом", "Ботпен чатты ашу", "Open the chat with the bot"],
-"qr.c1": ["В чате нажмите на файл MAGGA-VPN.conf", "Чатта MAGGA-VPN.conf файлын басыңыз", "In the chat, tap the MAGGA-VPN.conf file"],
+"qr.c1": ["В чате нажмите на файл {f}", "Чатта {f} файлын басыңыз", "In the chat, tap the {f} file"],
 "qr.c2": ["«Поделиться» ↗ → WireGuard", "«Бөлісу» ↗ → WireGuard", "Share ↗ → WireGuard"],
 "qr.c3": ["Разрешите добавить VPN и включите переключатель", "VPN қосуға рұқсат беріп, ауыстырғышты қосыңыз", "Allow adding the VPN and flip the switch"],
 "qr.other": ["QR-код для другого устройства", "Басқа құрылғыға арналған QR-код", "QR code for another device"],
@@ -1589,10 +1627,16 @@ const L = {
 "qr.file": ["Скачать файл", "Файлды жүктеу", "Download file"],
 "qr.copy": ["Скопировать", "Көшіру", "Copy"],
 "qr.s1": ["Откройте WireGuard → «+»", "WireGuard ашыңыз → «+»", "Open WireGuard → “+”"],
-"qr.s2": ["«Создать из QR-кода» и наведите камеру — или «Создать из файла» и выберите MAGGA-VPN.conf", "«QR-кодтан жасау» және камераны бағыттаңыз — немесе «Файлдан жасау» және MAGGA-VPN.conf таңдаңыз", "“Create from QR code” and point the camera — or “Create from file” and pick MAGGA-VPN.conf"],
+"qr.s2": ["«Создать из QR-кода» и наведите камеру — или «Создать из файла» и выберите {f}", "«QR-кодтан жасау» және камераны бағыттаңыз — немесе «Файлдан жасау» және {f} таңдаңыз", "“Create from QR code” and point the camera — or “Create from file” and pick {f}"],
 "qr.s3": ["Разрешите добавить VPN и включите туннель", "VPN қосуға рұқсат беріп, туннельді қосыңыз", "Allow adding the VPN and turn the tunnel on"],
 "qr.note": ["Не показывайте этот код другим: по нему можно подключиться вместо вас.", "Бұл кодты басқаларға көрсетпеңіз: ол арқылы сіздің орныңызға қосылуға болады.", "Don't share this code: anyone with it can connect instead of you."],
 "qr.saved": ["Файл сохранён", "Файл сақталды", "File saved"],
+"qr.loc_s": ["Для каждой страны — свой файл. В WireGuard добавьте нужные и включайте один из них.", "Әр елге — өз файлы. WireGuard-қа керектерін қосып, біреуін ғана қосыңыз.", "Each country has its own file. Add the ones you need to WireGuard and turn on one at a time."],
+"qr.loc_down": ["Сервер сейчас не отвечает", "Сервер қазір жауап бермейді", "The server isn't responding right now"],
+"loc.kz": ["Алматы", "Алматы", "Almaty"],
+"loc.au": ["Сидней", "Сидней", "Sydney"],
+"loc.ca": ["Канада", "Канада", "Canada"],
+"loc.sg": ["Сингапур", "Сингапур", "Singapore"],
 
 // ── Оформление ──
 "co.t_buy": ["Оформить подписку", "Жазылым рәсімдеу", "Get a subscription"],
@@ -1867,7 +1911,7 @@ const L = {
 "faq.connect": ["Как подключиться?", "Қалай қосылуға болады?", "How do I connect?"],
 "faq.connect_a": ["1. Оформите подписку или пробную неделю.\n2. Откройте «Помощь» → «Подключение» — там пошагово для вашей системы.\n3. На Android вставьте ключ в приложение MAGGA VPN. На iPhone и Mac — добавьте файл настроек в WireGuard.", "1. Жазылым немесе сынақ аптасын рәсімдеңіз.\n2. «Көмек» → «Қосылу» ашыңыз — онда жүйеңізге қадамдап жазылған.\n3. Android-та кілтті MAGGA VPN қолданбасына қойыңыз. iPhone мен Mac-та — баптау файлын WireGuard-қа қосыңыз.", "1. Get a subscription or the trial week.\n2. Open Help → Setup for step-by-step instructions for your system.\n3. On Android paste the key into the MAGGA VPN app. On iPhone and Mac, add the settings file to WireGuard."],
 "faq.nowork": ["VPN включён, но интернет не работает", "VPN қосулы, бірақ интернет жоқ", "VPN is on but there's no internet"],
-"faq.nowork_a": ["Проверьте, что подписка активна (на главной). Выключите и включите VPN, переключитесь между Wi-Fi и мобильным интернетом. Если ключ отключали — подключите устройство заново в «Устройствах». Не помогло — напишите в чат поддержки, приложите скриншот.", "Жазылымның белсенді екенін тексеріңіз (басты бетте). VPN-ді өшіріп-қосыңыз, Wi-Fi мен мобильді интернет арасында ауысыңыз. Кілт ажыратылса — құрылғыны «Құрылғыларда» қайта қосыңыз. Көмектеспесе — қолдау чатына скриншотпен жазыңыз.", "Check that your subscription is active (on Home). Turn VPN off and on, switch between Wi-Fi and mobile data. If the key was disconnected, connect the device again in Devices. Still stuck? Message support with a screenshot."],
+"faq.nowork_a": ["Откройте «Помощь» → «Не подключается?» — кабинет за минуту проверит, видит ли сервер ваше устройство, и подскажет, что делать. Чаще всего помогает сменить интернет (Wi-Fi ↔ мобильный) или страну сервера. Убедитесь, что подписка активна, и выключите другие VPN. Не помогло — напишите в чат поддержки.", "«Көмек» → «Қосылмай тұр ма?» ашыңыз — кабинет сервер құрылғыңызды көретінін бір минутта тексеріп, не істеу керегін айтады. Көбіне интернетті (Wi-Fi ↔ мобильді) немесе сервер елін ауыстыру көмектеседі. Жазылымның белсенді екеніне көз жеткізіп, басқа VPN-дерді өшіріңіз. Көмектеспесе — қолдау чатына жазыңыз.", "Open Help → “Won't connect?” — the cabinet checks in a minute whether the server sees your device and tells you what to do. Switching networks (Wi-Fi ↔ mobile) or the server country helps most often. Make sure your subscription is active and turn off other VPNs. Still stuck? Message support."],
 "faq.devices": ["Сколько устройств можно подключить?", "Қанша құрылғы қосуға болады?", "How many devices can I connect?"],
 "faq.devices_a": ["Один ключ — одно устройство. При покупке выберите нужное число устройств (до {m}), каждое следующее +{e} ₽. Позже можно добавить устройство в «Устройствах» — тоже за {e} ₽ на оставшийся срок.", "Бір кілт — бір құрылғы. Сатып алғанда құрылғы санын таңдаңыз ({m} дейін), әр келесісі +{e} ₽. Кейін «Құрылғыларда» қалған мерзімге {e} ₽-ге құрылғы қосуға болады.", "One key — one device. Choose how many devices you need when buying (up to {m}), each extra +{e} ₽. Later you can add a device in Devices — also {e} ₽ for the remaining period."],
 "faq.renew": ["Как продлить? Ключи поменяются?", "Қалай ұзартамын? Кілттер өзгере ме?", "How do I renew? Will my keys change?"],
@@ -2129,6 +2173,78 @@ const L = {
 "err.code": ["Ошибка {n}", "Қате {n}", "Error {n}"],
 "err.retry": ["Проверьте интернет и попробуйте ещё раз через минуту.", "Интернетті тексеріп, бір минуттан кейін қайталаңыз.", "Check your internet and try again in a minute."],
 "err.no_api": ["Сервер кабинета не настроен", "Кабинет сервері бапталмаған", "The cabinet server isn't configured"],
+// ── «Не подключается?»: проверка глазами сервера ──
+"fix.title": ["Проверка подключения", "Қосылуды тексеру", "Connection check"],
+"fix.pick": ["Какое устройство не подключается?", "Қай құрылғы қосылмай тұр?", "Which device won't connect?"],
+"fix.loading": ["Спрашиваем сервер…", "Серверден сұрап жатырмыз…", "Asking the server…"],
+"fix.online_t": ["Устройство в сети", "Құрылғы желіде", "The device is online"],
+"fix.online_s": ["Сервер {l} видит его прямо сейчас — VPN работает.", "{l} сервері оны дәл қазір көріп тұр — VPN жұмыс істейді.", "The {l} server sees it right now — VPN is working."],
+"fix.seen_s": ["Последний раз — через сервер {l}. Включите VPN, и проверим ещё раз.", "Соңғы рет — {l} сервері арқылы. VPN-ді қосыңыз, қайта тексереміз.", "Last time via the {l} server. Turn VPN on and we'll check again."],
+"fix.never_t": ["Сервер ещё ни разу не видел это устройство", "Сервер бұл құрылғыны әлі бір рет те көрмеген", "The server hasn't seen this device yet"],
+"fix.never_s": ["Значит, VPN на нём ещё не включали или он не может достучаться до сервера. Давайте проверим.", "Демек, онда VPN әлі қосылмаған немесе серверге жете алмайды. Тексеріп көрейік.", "So VPN hasn't been turned on there yet, or it can't reach the server. Let's check."],
+"fix.pending": ["Ключ ещё включается на сервере — подождите минуту и проверьте снова.", "Кілт серверде әлі қосылып жатыр — бір минут күтіп, қайта тексеріңіз.", "The key is still being activated on the server — wait a minute and check again."],
+"fix.s1": ["Откройте {a} и включите VPN", "{a} ашып, VPN-ді қосыңыз", "Open {a} and turn on VPN"],
+"fix.s1s_app": ["Нажмите большую кнопку подключения на главном экране приложения.", "Қолданбаның басты экранындағы үлкен қосылу батырмасын басыңыз.", "Tap the big connect button on the app's main screen."],
+"fix.s1s": ["Если туннелей MAGGA несколько — включите любой.", "MAGGA туннельдері бірнешеу болса — кез келгенін қосыңыз.", "If there are several MAGGA tunnels, turn on any one."],
+"fix.s2": ["Вернитесь сюда — проверка идёт сама", "Осында оралыңыз — тексеру өзі жүреді", "Come back here — the check runs by itself"],
+"fix.s2s": ["Ждём сигнал от устройства около минуты.", "Құрылғыдан белгіні бір минуттай күтеміз.", "We wait about a minute for a signal from the device."],
+"fix.go": ["Начать проверку", "Тексеруді бастау", "Start the check"],
+"fix.howto": ["Инструкция по подключению", "Қосылу нұсқаулығы", "Setup instructions"],
+"fix.wait": ["Ждём сигнал от устройства…", "Құрылғыдан белгі күтіп тұрмыз…", "Waiting for a signal from the device…"],
+"fix.stop": ["Остановить", "Тоқтату", "Stop"],
+"fix.hint": ["Пока ждём: проверьте, что переключатель VPN в {a} включён.", "Күтіп тұрғанда: {a} ішінде VPN ауыстырғышы қосулы екенін тексеріңіз.", "While we wait: make sure the VPN switch in {a} is on."],
+"fix.net_t": ["Нет связи с сервером", "Сервермен байланыс жоқ", "No connection to the server"],
+"fix.net_s": ["Если VPN сейчас включён — значит, он не может достучаться до сервера, и интернет пропал. Выключите VPN и вернитесь сюда — покажем, что делать.", "Қазір VPN қосулы болса — ол серверге жете алмай тұр, сондықтан интернет жоқ. VPN-ді өшіріп, осында оралыңыз — не істеу керегін көрсетеміз.", "If VPN is on right now, it can't reach the server, so the internet is gone. Turn VPN off and come back here — we'll show you what to do."],
+"fix.ok_t": ["Подключено!", "Қосылды!", "Connected!"],
+"fix.ok_s": ["Сервер {l} видит устройство — VPN работает.", "{l} сервері құрылғыны көріп тұр — VPN жұмыс істейді.", "The {l} server sees the device — VPN is working."],
+"fix.ok_tip": ["Если сайты всё равно не открываются: выключите и снова включите VPN, отключите другие VPN и блокировщики рекламы, на Android выключите «Частный DNS», перезапустите браузер.", "Сайттар бәрібір ашылмаса: VPN-ді өшіріп-қосыңыз, басқа VPN мен жарнама бұғаттағыштарын өшіріңіз, Android-та «Жеке DNS»-ті өшіріңіз, браузерді қайта іске қосыңыз.", "If sites still don't open: turn VPN off and on, disable other VPNs and ad blockers, turn off Private DNS on Android and restart the browser."],
+"fix.fail_t": ["Сигнал от устройства не дошёл", "Құрылғыдан белгі жетпеді", "No signal reached the server"],
+"fix.fail_s": ["VPN не смог достучаться до сервера. Чаще всего мешает сеть: оператор или Wi-Fi не пропускает VPN. Что помогает:", "VPN серверге жете алмады. Көбіне желі кедергі жасайды: оператор немесе Wi-Fi VPN-ді өткізбейді. Не көмектеседі:", "VPN couldn't reach the server. Most often the network is the problem: the carrier or Wi-Fi blocks VPN. What helps:"],
+"fix.fail_net": ["Интернет пропадал, пока VPN был включён: сеть не пропускает VPN-подключение. Что помогает:", "VPN қосулы кезде интернет жоғалды: желі VPN қосылымын өткізбейді. Не көмектеседі:", "The internet dropped while VPN was on: the network blocks the VPN connection. What helps:"],
+"fix.f1": ["Смените интернет", "Интернетті ауыстырыңыз", "Switch networks"],
+"fix.f1s": ["С мобильного на Wi-Fi или наоборот — и проверьте ещё раз. Так решается чаще всего.", "Мобильдіден Wi-Fi-ға немесе керісінше — сосын қайта тексеріңіз. Көбіне осылай шешіледі.", "Mobile data to Wi-Fi or the other way round — then check again. This fixes it most often."],
+"fix.f2": ["Попробуйте другую страну", "Басқа елді байқап көріңіз", "Try another country"],
+"fix.f2s_app": ["В приложении: «Локации» → {l}.", "Қолданбада: «Локациялар» → {l}.", "In the app: Locations → {l}."],
+"fix.f2s_wg": ["Добавьте в WireGuard туннель {l} и включите его.", "WireGuard-қа {l} туннелін қосып, оны іске қосыңыз.", "Add the {l} tunnel to WireGuard and turn it on."],
+"fix.f2_btn": ["Файл для {l}", "{l} үшін файл", "File for {l}"],
+"fix.f3": ["Выключите другие VPN", "Басқа VPN-дерді өшіріңіз", "Turn off other VPNs"],
+"fix.f3s": ["Оставьте включённым только MAGGA: другие VPN, прокси и блокировщики рекламы мешают.", "Тек MAGGA қосулы қалсын: басқа VPN, прокси мен жарнама бұғаттағыштары кедергі жасайды.", "Keep only MAGGA on: other VPNs, proxies and ad blockers get in the way."],
+"fix.f3s_a": ["Оставьте включённым только MAGGA. И выключите «Частный DNS»: Настройки → Подключения (Сеть) → Частный DNS → «Выключено».", "Тек MAGGA қосулы қалсын. «Жеке DNS»-ті де өшіріңіз: Баптаулар → Қосылымдар (Желі) → Жеке DNS → «Өшірулі».", "Keep only MAGGA on. And turn off Private DNS: Settings → Connections (Network) → Private DNS → Off."],
+"fix.f4": ["Добавьте настройки заново", "Баптауларды қайта қосыңыз", "Add the settings again"],
+"fix.f4s_app": ["В приложении выйдите из ключа и вставьте его снова.", "Қолданбада кілттен шығып, оны қайта қойыңыз.", "In the app, sign out of the key and paste it again."],
+"fix.f4s_wg": ["Удалите туннель MAGGA в WireGuard и добавьте свежий файл.", "WireGuard-тағы MAGGA туннелін жойып, жаңа файлды қосыңыз.", "Delete the MAGGA tunnel in WireGuard and add a fresh file."],
+"fix.f5": ["Один ключ — одно устройство", "Бір кілт — бір құрылғы", "One key — one device"],
+"fix.f5s": ["Если этот ключ добавлен ещё где-то — выключите VPN там, иначе устройства мешают друг другу.", "Бұл кілт басқа жерге де қосылса — сол жерде VPN-ді өшіріңіз, әйтпесе құрылғылар бір-біріне кедергі жасайды.", "If this key is added somewhere else too, turn VPN off there — otherwise the devices interfere."],
+"fix.again": ["Проверить ещё раз", "Қайта тексеру", "Check again"],
+"fix.sup": ["Написать в поддержку", "Қолдауға жазу", "Message support"],
+"fix.sup_msg": ["Не подключается VPN.\nУстройство: {d} ({k})\nПроверка: {r}\nСистема: {p}", "VPN қосылмайды.\nҚұрылғы: {d} ({k})\nТексеру: {r}\nЖүйе: {p}", "VPN won't connect.\nDevice: {d} ({k})\nCheck: {r}\nSystem: {p}"],
+"fix.r_never": ["сервер ни разу не видел устройство", "сервер құрылғыны бір рет те көрмеген", "the server has never seen the device"],
+"fix.r_seen": ["последний раз в сети {t}, {l}", "соңғы рет {t} желіде, {l}", "last online {t}, {l}"],
+"fix.r_online": ["в сети сейчас, {l}", "қазір желіде, {l}", "online now, {l}"],
+"fix.r_net": ["интернет пропадал при включённом VPN", "VPN қосулы кезде интернет жоғалды", "the internet dropped while VPN was on"],
+"fix.gone": ["Подписка на этом устройстве закончилась — VPN по нему больше не работает.", "Бұл құрылғыдағы жазылым аяқталды — енді VPN жұмыс істемейді.", "The subscription on this device has ended — VPN no longer works on it."],
+"fix.free": ["На этом месте пока нет устройства — подключите новое.", "Бұл орында әзірге құрылғы жоқ — жаңасын қосыңыз.", "There's no device in this slot yet — connect a new one."],
+"fix.menu": ["Проверить подключение", "Қосылуды тексеру", "Check connection"],
+"fix.cta": ["Не получается?", "Шықпай жатыр ма?", "Not working?"],
+"fix.tile": ["Не подключается?", "Қосылмай тұр ма?", "Won't connect?"],
+"fix.tile_s": ["Проверим за минуту, что мешает", "Не кедергі екенін бір минутта тексереміз", "We'll find what's wrong in a minute"],
+"home.nc_t": ["VPN ещё не подключён", "VPN әлі қосылмаған", "VPN isn't connected yet"],
+"home.nc_s": ["Сервер пока не видел «{d}». Подключите за пару минут — или проверим, что мешает.", "Сервер «{d}» құрылғысын әлі көрмеді. Бірнеше минутта қосыңыз — немесе не кедергі екенін тексерейік.", "The server hasn't seen “{d}” yet. Set it up in a couple of minutes — or let's check what's in the way."],
+"conn.gp": ["Открыть Google Play", "Google Play ашу", "Open Google Play"],
+"conn.ag2s": ["Выберите устройство ниже → «Скачать файл» → в WireGuard нажмите «+» → «Импорт из файла» и выберите его. Или «Сканировать QR-код» с экрана компьютера.", "Төменнен құрылғыны таңдаңыз → «Файлды жүктеу» → WireGuard-та «+» → «Файлдан импорттау» және оны таңдаңыз. Немесе компьютер экранынан «QR-кодты сканерлеу».", "Choose a device below → “Download file” → in WireGuard tap “+” → “Import from file” and pick it. Or “Scan from QR code” on a computer screen."],
+"conn.ag3s": ["Разрешите Android создать VPN-подключение и включите переключатель", "Android-қа VPN қосылымын жасауға рұқсат беріп, ауыстырғышты қосыңыз", "Allow Android to create the VPN connection and flip the switch"],
+"conn.or_wg": ["Приложение не подходит? Подключите через WireGuard", "Қолданба келмей ме? WireGuard арқылы қосыңыз", "App not working for you? Connect via WireGuard"],
+"conn.or_app": ["Подключить через приложение MAGGA VPN", "MAGGA VPN қолданбасы арқылы қосу", "Connect with the MAGGA VPN app"],
+"qr.a1": ["Нажмите «Скачать файл» — {f} сохранится в «Загрузки»", "«Файлды жүктеу» басыңыз — {f} «Жүктеулерге» сақталады", "Tap “Download file” — {f} is saved to Downloads"],
+"qr.a2": ["В WireGuard: «+» → «Импорт из файла» → {f}", "WireGuard-та: «+» → «Файлдан импорттау» → {f}", "In WireGuard: “+” → “Import from file” → {f}"],
+"qr.a3": ["Разрешите VPN и включите переключатель", "VPN-ге рұқсат беріп, ауыстырғышты қосыңыз", "Allow VPN and flip the switch"],
+"adm.conn": ["Подключения", "Қосылымдар", "Connections"],
+"adm.conn_s": ["Ни разу не подключались: {n} из {k}", "Бір рет те қосылмаған: {k} ішінен {n}", "Never connected: {n} of {k}"],
+"adm.conn_new": ["за 2 дня: {n}", "2 күнде: {n}", "last 2 days: {n}"],
+"adm.conn_none": ["Все ключи хоть раз подключались 👍", "Барлық кілттер кем дегенде бір рет қосылған 👍", "Every key has connected at least once 👍"],
+"adm.conn_wait": ["Данные появятся через несколько минут после запуска бота", "Деректер бот іске қосылғаннан кейін бірнеше минутта шығады", "Data appears a few minutes after the bot starts"],
+"adm.conn_hint": ["Через 30 минут после выдачи ключа бот сам предлагает человеку проверку. Нажмите на человека — откроется его карточка.", "Кілт берілгеннен кейін 30 минуттан соң бот адамға тексеруді өзі ұсынады. Адамды басыңыз — оның картасы ашылады.", "30 minutes after a key is issued, the bot offers the person a check. Tap a person to open their card."],
+"adm.nudged": ["напомнили", "еске салдық", "reminded"],
 };
 
 "use strict";
@@ -2138,7 +2254,7 @@ const CFG = { api:"https://195-210-47-36.sslip.io", bot:"maggavpnbot", web:"http
 // Кто оказывает услугу — для документов. Имени владельца нет: в документах «сервис MAGGA VPN».
 const SELLER = { name:"", iin:"", email:"maggasuport@gmail.com", date:{ru:"13 декабря 2026 г.", kk:"2026 жылғы 13 желтоқсан", en:"13 December 2026"} };
 const STORE = { ios:"https://apps.apple.com/app/wireguard/id1441195209", mac:"https://apps.apple.com/app/wireguard/id1451685025",
-                win:"https://download.wireguard.com/windows-client/wireguard-installer.exe" };
+                win:"https://download.wireguard.com/windows-client/wireguard-installer.exe", gp:"https://play.google.com/store/apps/details?id=com.wireguard.android" };
 
 // ═══════════════════════ Иконки ═══════════════════════
 const IC = {
@@ -2167,7 +2283,9 @@ const IC = {
  signal:"M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16", server:"M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01", up:"M12 19V5M5 12l7-7 7 7", dn:"M12 5v14M19 12l-7 7-7-7",
  sparkle:"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z",
  ext:"M14 3h7v7M10 14 21 3M21 14v7H3V3h7", dots:"M5 12h.01M12 12h.01M19 12h.01", moon:"M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z", sbp:"M4 4l8 4.5L20 4v16l-8-4.5L4 20zM12 8.5v7",
- vol:"M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13", mute:"M11 5 6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5"
+ vol:"M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13", mute:"M11 5 6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5",
+ tool:"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z",
+ wifi:"M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M12 20h.01"
 };
 const icon = (n, cls) => '<svg viewBox="0 0 24 24" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '><path d="' + (IC[n] || IC.info) + '"/></svg>';
 function icons(root){ (root || document).querySelectorAll("i[data-ic]").forEach(el => { el.outerHTML = icon(el.dataset.ic); }); }
@@ -2439,8 +2557,8 @@ function demoState(){
       : {partner: 0, paid_out: 0, ref_total: 0, ref_days_got: 15, is_partner: false, pship: {status: ""}}), partner_hold: 0, ref_pct: 25, ref_days: 5, ref_bank: 0, partner_admin: Q0.get("demo") === "admin", partner_apps: Q0.get("demo") === "admin" ? 1 : 0,
     free_used: true, days_total: 64, joined: ts(-70), ref_link: "https://t.me/" + CFG.bot + "?start=ref_100500",
     devices: [
-      {sid: "d1", key: "keyX7mQ2pLs9", name: "iPhone", free: false, until: "", until_iso: iso(18), start_iso: iso(-12), devices: 3, device: 1, pushed: true, days: 30},
-      {sid: "d2", key: "keyR4tN8vWq2", name: "Windows", free: false, until: "", until_iso: iso(18), start_iso: iso(-12), devices: 3, device: 2, pushed: true, days: 30},
+      {sid: "d1", key: "keyX7mQ2pLs9", name: "iPhone", free: false, until: "", until_iso: iso(18), start_iso: iso(-12), devices: 3, device: 1, pushed: true, days: 30, seen: ts(0) - 40, seen_loc: "kz", made: ts(-12)},
+      {sid: "d2", key: "keyR4tN8vWq2", name: "Windows", free: false, until: "", until_iso: iso(18), start_iso: iso(-12), devices: 3, device: 2, pushed: true, days: 30, seen: 0, seen_loc: "", made: ts(-0.05)},
       {sid: "d3", key: null, name: "", free: true, until: "", until_iso: iso(18), start_iso: iso(-12), devices: 3, device: 3, pushed: false, days: 30},
     ],
     ops: [
@@ -2455,7 +2573,7 @@ function demoState(){
     wheel: {can: true, next: 0, sub: true, prizes: [0, 1, 2, 3, 7], last: 2, won: 2}, fortune: foDemoInfo(),
     achievements: [{id: "start", p: 1, t: 1}, {id: "month", p: 30, t: 30}, {id: "quarter", p: 64, t: 90}, {id: "year", p: 64, t: 365}, {id: "friend", p: 1, t: 1}, {id: "friends3", p: 3, t: 3},
       {id: "friends10", p: 4, t: 10}, {id: "gift", p: 1, t: 1}, {id: "lucky", p: 1, t: 1}, {id: "family", p: 2, t: 3}, {id: "loyal", p: 1, t: 1}],
-    downloads: {android: "#", windows: "#"}, card: true, pay_methods: ["sbp", "card"],
+    downloads: {android: Q0.get("apk") === "0" ? null : "#", windows: "#"}, card: true, pay_methods: ["sbp", "card"], locs: [{id: "kz", ok: true}, {id: "au", ok: true}], health_at: ts(0),
     support: {online: true, wait: "", unread: 0, waiting: 1, last: null, left: 3, limit: 3, email: SELLER.email}, payouts_waiting: 1,
   };
 }
@@ -2490,9 +2608,9 @@ async function refresh(silent){
 }
 async function loadTraffic(){
   if (!LIVE) {
-    const mk = k => ({today: [k * 1.3e9, k * 8e7], month: [k * 2.6e10, k * 1.4e9], online: k > 1, handshake: Date.now() / 1000 - (k > 1 ? 40 : 4000),
+    const mk = k => ({today: [k * 1.3e9, k * 8e7], month: [k * 2.6e10, k * 1.4e9], online: k > 1, handshake: k > 1 ? Date.now() / 1000 - 40 : 0, loc: k > 1 ? "kz" : "",
       days: Array.from({length: 14}, (_, i) => ["", Math.random() * 2e9 * k, 1e8])});
-    TRAFFIC = {d1: mk(2), d2: mk(1)}; if (curTab === "plans") renderDevices(); return;
+    TRAFFIC = {d1: mk(2), d2: Object.assign(mk(1), {today: [0, 0], month: [0, 0], days: []})}; if (curTab === "plans") renderDevices(); return;
   }
   try { const r = await api("/api/traffic"); TRAFFIC = r.items || {}; } catch(e){}
   if (curTab === "plans" && curView.plans === "list") renderDevices();
@@ -2643,7 +2761,7 @@ function heroHtml(){
   }
   const minP = Math.min(...Object.values(S.prices));
   return '<div class="card hero c"><img class="bear" src="' + AVATAR + '" alt=""><h2 style="margin:12px 0 4px">' + esc(LOADED && (S.ops || []).length ? t("home.ended_t") : t("home.nosub_t")) + '</h2>' +
-    '<div class="mut">' + esc(t("home.nosub_s")) + '</div><div class="price"><small style="font-size:14px;font-weight:600;margin-right:4px">' + esc(t("w.from")) + '</small>' + minP + '<small>₽</small></div>' +
+    '<div class="mut">' + esc(t("home.nosub_s", {x: locList()})) + '</div><div class="price"><small style="font-size:14px;font-weight:600;margin-right:4px">' + esc(t("w.from")) + '</small>' + minP + '<small>₽</small></div>' +
     '<button class="btn" data-a="buy">' + icon("sparkle") + esc(t("a.buy_sub")) + '</button></div>';
 }
 function renderHome(){
@@ -2651,7 +2769,7 @@ function renderHome(){
   const done = (S.achievements || []).filter(a => a.p >= a.t).length, all = (S.achievements || []).length || ACH_LIST.length;
   const w = S.wheel || {};
   let h = '<h1>' + esc(name ? t("home.hello", {name}) : t("home.hello0")) + '</h1>';
-  h += LOADED ? heroHtml() + foBannerHtml() : '<div class="card hero c"><div class="ringw skel" style="border-radius:50%"></div><div class="skel" style="height:48px"></div></div>';
+  h += LOADED ? heroHtml() + ncCard() + foBannerHtml() : '<div class="card hero c"><div class="ringw skel" style="border-radius:50%"></div><div class="skel" style="height:48px"></div></div>';
   h += '<div class="qa">' +
     '<button data-go="home/connect"><span class="qi blue">' + icon("bolt") + '</span><b>' + esc(t("qa.connect")) + '</b><span>' + esc(t("qa.connect_s")) + '</span></button>' +
     '<button data-go="home/wheel"><span class="qi gold">' + icon("wheel") + '</span><b>' + esc(t("qa.wheel")) + '</b><span>' + esc(w.can ? t("qa.wheel_can") : w.sub ? t("qa.wheel_wait", {t: countdown(w.next)}) : t("qa.wheel_s")) + '</span>' +
@@ -2668,7 +2786,7 @@ function renderHome(){
 }
 
 // ── Подключение: инструкция под систему человека ──
-let CONN = PLAT;
+let CONN = PLAT, CONN_WG = false;  // CONN_WG — на Android подключаются через WireGuard, а не через наше приложение
 function connStep(n, title, body){ return '<li><b>' + esc(title) + '</b>' + (body ? '<div class="mut sm" style="margin-top:3px">' + body + '</div>' : '') + '</li>'; }
 function renderConnect(){
   const devs = realDevs(), dl = S.downloads || {};
@@ -2682,23 +2800,31 @@ function renderConnect(){
   const keyList = devs.map(d => '<button class="li" data-a="copyKey" data-x="' + esc(d.key) + '"><span class="ti sm gray">' + icon(devIcon(d)) + '</span><span class="tt"><b>' + esc(devName(d)) + '</b><span class="mono mut">' + esc(d.key) + '</span></span>' + icon("copy", "ch") + '</button>').join("");
   const confList = devs.map(d => '<button class="li" data-a="devQr" data-x="' + d.sid + '"><span class="ti sm gray">' + icon(devIcon(d)) + '</span><span class="tt"><b>' + esc(devName(d)) + '</b><span class="mut sm">' + esc(t("conn.qr_file")) + '</span></span>' + icon("qr", "ch") + '</button>').join("");
   const none = devs.length ? "" : '<div class="li mut sm">' + esc(t("conn.all_free")) + '</div>';
+  // серверов несколько — сразу под шагами: в приложении страну выбирают в «Локациях», в WireGuard — файл на каждую страну
+  const locNote = app => locsAll().length > 1 ? '<div class="box sm locbox">' + icon("globe") + '<span>' + esc(t(app ? "conn.locs_app" : "conn.locs", {x: locList()})) + '</span></div>' : '';
   let steps = "";
-  if (CONN === "android") {
-    steps = connStep(1, t("conn.a1"), dl.android ? '<button class="btn s mt" data-a="download" data-x="android">' + icon("dl") + esc(t("conn.get_apk")) + '</button>' : esc(t("conn.apk_soon"))) +
+  if (CONN === "android" && dl.android && !CONN_WG) {
+    steps = connStep(1, t("conn.a1"), '<button class="btn s mt" data-a="download" data-x="android">' + icon("dl") + esc(t("conn.get_apk")) + '</button>') +
             connStep(2, t("conn.a2"), esc(t("conn.a2s"))) + connStep(3, t("conn.a3"), esc(t("conn.a3s")));
-    h += '<div class="card"><ol class="steps">' + steps + '</ol></div><div class="dayh">' + esc(t("conn.your_keys")) + '</div><div class="lst">' + keyList + none + '</div>';
+    h += '<div class="card"><ol class="steps">' + steps + '</ol><button class="linkbtn mt" data-a="connWg" data-x="1">' + esc(t("conn.or_wg")) + icon("chev") + '</button></div>' +
+         locNote(true) + '<div class="dayh">' + esc(t("conn.your_keys")) + '</div><div class="lst">' + keyList + none + '</div>';
+  } else if (CONN === "android") {  // приложения ещё нет или человек выбрал WireGuard: файл настроек, как на iPhone
+    steps = connStep(1, t("conn.i1"), '<button class="btn s mt" data-a="link" data-x="' + STORE.gp + '">' + icon("ext") + esc(t("conn.gp")) + '</button>') +
+            connStep(2, t("conn.i2"), esc(t("conn.ag2s"))) + connStep(3, t("conn.i3"), esc(t("conn.ag3s")));
+    h += '<div class="card"><ol class="steps">' + steps + '</ol>' + (dl.android ? '<button class="linkbtn mt" data-a="connWg" data-x="0">' + esc(t("conn.or_app")) + icon("chev") + '</button>' : '') + '</div>' +
+         locNote(false) + '<div class="dayh">' + esc(t("conn.your_devs")) + '</div><div class="lst">' + confList + none + '</div>';
   } else if (CONN === "ios" || CONN === "mac") {
     const store = CONN === "ios" ? STORE.ios : STORE.mac;
     steps = connStep(1, t("conn.i1"), '<button class="btn s mt" data-a="link" data-x="' + store + '">' + icon("ext") + esc(t("conn.appstore")) + '</button>') +
             connStep(2, t("conn.i2"), esc(t(CONN === "ios" ? "conn.i2s" : "conn.m2s"))) + connStep(3, t("conn.i3"), esc(t("conn.i3s")));
-    h += '<div class="card"><ol class="steps">' + steps + '</ol></div><div class="dayh">' + esc(t("conn.your_devs")) + '</div><div class="lst">' + confList + none + '</div>';
+    h += '<div class="card"><ol class="steps">' + steps + '</ol></div>' + locNote(false) + '<div class="dayh">' + esc(t("conn.your_devs")) + '</div><div class="lst">' + confList + none + '</div>';
   } else {
     steps = dl.windows
       ? connStep(1, t("conn.w1"), '<button class="btn s mt" data-a="download" data-x="windows">' + icon("dl") + esc(t("conn.get_win")) + '</button>') + connStep(2, t("conn.w2"), esc(t("conn.w2s"))) + connStep(3, t("conn.a3"), esc(t("conn.w3s")))
       : connStep(1, t("conn.wg1"), '<button class="btn s mt" data-a="link" data-x="' + STORE.win + '">' + icon("dl") + esc(t("conn.get_wg")) + '</button>') + connStep(2, t("conn.i2"), esc(t("conn.wg2s"))) + connStep(3, t("conn.i3"), esc(t("conn.wg3s")));
-    h += '<div class="card"><ol class="steps">' + steps + '</ol></div><div class="dayh">' + esc(dl.windows ? t("conn.your_keys") : t("conn.your_devs")) + '</div><div class="lst">' + (dl.windows ? keyList : confList) + none + '</div>';
+    h += '<div class="card"><ol class="steps">' + steps + '</ol></div>' + locNote(!!dl.windows) + '<div class="dayh">' + esc(dl.windows ? t("conn.your_keys") : t("conn.your_devs")) + '</div><div class="lst">' + (dl.windows ? keyList : confList) + none + '</div>';
   }
-  h += '<div class="note c mt">' + esc(t("conn.one_key")) + '</div>';
+  h += fixTile() + '<div class="note c mt">' + esc(t("conn.one_key")) + '</div>';
   $("connBody").innerHTML = h;
 }
 
@@ -3202,6 +3328,15 @@ function renderGift(){
 // ═══════════════════════ Устройства ═══════════════════════
 const devName = d => d.name || t("dev.n", {n: d.device || 1});
 function devIcon(d){ const n = (d.name || "").toLowerCase(); return /mac|windows|win|pc|ноут|laptop|компьют|ноутбук|desktop/.test(n) ? "laptop" : "phone"; }
+// Система устройства по его названию («iPhone мамы», «Ноутбук»): "" — не понять, тогда считаем, что это тот, с которого открыт кабинет
+function devHint(d){
+  const n = String(d && d.name || "").toLowerCase();
+  if (/iphone|ipad|ios|айфон|айпад/.test(n)) return "ios";
+  if (/android|андроид|samsung|самсунг|galaxy|xiaomi|redmi|poco|huawei|honor|realme|pixel|oppo|vivo|oneplus|tecno|infinix/.test(n)) return "android";
+  if (/macbook|imac|\bmac\b|макбук|(^|[^а-яё])мак($|[^а-яё])/.test(n)) return "mac";
+  if (/windows|винд|\bpc\b|(^|[^а-яё])пк($|[^а-яё])|ноут|laptop|компьют|desktop/.test(n)) return "windows";
+  return "";
+}
 function renderDevices(){
   const A = active(), s = subUntil();
   let h = hrow(t("dev.title"), s ? '<span class="chip ' + (left(s.until_iso).days <= 3 ? "bad" : "ok") + '">' + esc(t("dev.until", {d: fmtDate(s.until_iso, {day: "numeric", month: "short"})})) + '</span>' : "");
@@ -3222,10 +3357,10 @@ function renderDevices(){
            '<button class="btn mt" data-a="devNew" data-x="' + d.sid + '">' + icon("plus") + esc(t("dev.connect_new")) + '</button></div>';
       continue;
     }
-    const x = TRAFFIC[d.sid], on = x && x.online;
-    const seen = !x ? t("dev.status_unknown") : on ? t("dev.online") : x.handshake ? t("dev.seen", {t: ago(x.handshake)}) : t("dev.never");
+    const x = TRAFFIC[d.sid], st = devState(d), on = st.on;
+    const where = st.loc && st.hs && locsAll().length > 1 ? " · " + (LOC_FLAG[st.loc] || "") : "";
     h += '<div class="dev"><div class="hd"><div class="di">' + icon(devIcon(d)) + '<span class="dot ' + (on ? "on" : "") + '"></span></div><div class="grow col"><b>' + esc(devName(d)) + '</b>' +
-         '<span class="sm ' + (on ? "ok" : "mut") + '">' + esc(seen) + (d.pushed ? "" : ' · ' + esc(t("dev.pending"))) + '</span></div>' +
+         '<span class="sm ' + (on ? "ok" : "mut") + '">' + esc(st.text + where) + (d.pushed ? "" : ' · ' + esc(t("dev.pending"))) + '</span></div>' +
          '<button class="ib" data-a="devMenu" data-x="' + d.sid + '" data-tl="a.more">' + icon("dots") + '</button></div>';
     if (x) {
       const vals = (x.days || []).slice(-14).map(r => (r[1] || 0) + (r[2] || 0)), mx = Math.max(1, ...vals);
@@ -3233,7 +3368,8 @@ function renderDevices(){
       if (vals.length > 1) h += '<div class="chart">' + vals.map((v, i) => '<i class="' + (v ? "" : "z") + (i === vals.length - 1 ? " today" : "") + '" style="height:' + Math.max(3, Math.round(100 * v / mx)) + '%"></i>').join("") + '</div>';
     }
     h += '<div class="acts"><button class="btn o" data-a="copyKey" data-x="' + esc(d.key) + '">' + icon("key") + '<span class="mono" style="font-size:12px">' + esc(d.key) + '</span></button>' +
-         '<button class="btn o" data-a="devQr" data-x="' + d.sid + '">' + icon("qr") + esc(t("dev.qr")) + '</button></div></div>';
+         '<button class="btn o" data-a="devQr" data-x="' + d.sid + '">' + icon("qr") + esc(t("dev.qr")) + '</button></div>' +
+         (st.known && !st.hs ? '<button class="linkbtn fixlink" data-a="fixOpen" data-x="' + d.sid + '">' + icon("tool") + esc(t("fix.tile")) + icon("chev") + '</button>' : '') + '</div>';
   }
   if (A.length < S.max_devices)
     h += '<button class="tile plain" data-a="devAdd"><span class="ti">' + icon("plus") + '</span><span class="tt"><b>' + esc(t("dev.add")) + '</b><span class="mut sm">' + esc(t("dev.add_s", {p: S.extra_device, d: fmtDate(s.until_iso, {day: "numeric", month: "short"})})) + '</span></span><span class="chip acc">+' + S.extra_device + ' ₽</span></button>';
@@ -3244,7 +3380,8 @@ function renderDevices(){
 function devMenu(sid){
   const d = active().find(x => x.sid === sid); if (!d) return;
   sheet('<h2>' + esc(devName(d)) + '</h2><div class="mut sm" style="margin-bottom:14px">' + esc(t("dev.until", {d: fmtDate(d.until_iso)})) + '</div>' +
-    '<div class="lst"><button class="li" data-a="devRename" data-x="' + sid + '"><span class="ti sm gray">' + icon("edit") + '</span><span class="tt"><b>' + esc(t("dev.rename")) + '</b></span>' + icon("chev", "ch") + '</button>' +
+    '<div class="lst"><button class="li" data-a="fixOpen" data-x="' + sid + '"><span class="ti sm gold">' + icon("tool") + '</span><span class="tt"><b>' + esc(t("fix.menu")) + '</b><span class="mut sm">' + esc(devState(d).text) + '</span></span>' + icon("chev", "ch") + '</button>' +
+    '<button class="li" data-a="devRename" data-x="' + sid + '"><span class="ti sm gray">' + icon("edit") + '</span><span class="tt"><b>' + esc(t("dev.rename")) + '</b></span>' + icon("chev", "ch") + '</button>' +
     '<button class="li" data-a="copyKey" data-x="' + esc(d.key) + '"><span class="ti sm gray">' + icon("copy") + '</span><span class="tt"><b>' + esc(t("dev.copy_key")) + '</b><span class="mono mut">' + esc(d.key) + '</span></span></button>' +
     '<button class="li" data-a="devQr" data-x="' + sid + '"><span class="ti sm gray">' + icon("qr") + '</span><span class="tt"><b>' + esc(t("dev.qr_long")) + '</b></span>' + icon("chev", "ch") + '</button>' +
     '<button class="li" data-a="devOff" data-x="' + sid + '"><span class="ti sm red">' + icon("power") + '</span><span class="tt"><b class="bad">' + esc(t("dev.off")) + '</b><span class="mut sm">' + esc(t("dev.off_s")) + '</span></span></button></div>');
@@ -3255,50 +3392,282 @@ function qrSvg(text){
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + c + " " + r + "h1v1h-1z";
   return '<svg viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges"><path d="' + d + '" fill="#120a1d"/></svg>';
 }
-let CONF = null;
-async function devQr(sid){
+// ── Серверы: Алматы и другие страны. Ключ один, у каждой страны свой файл (в WireGuard — отдельный туннель) ──
+const LOC_FLAG = {kz: "🇰🇿", au: "🇦🇺", ca: "🇨🇦", sg: "🇸🇬"};
+const LOC_FILE = {kz: "Almaty", au: "Sydney", ca: "Canada", sg: "Singapore"};
+const LOC_DEMO = {kz: "195.210.47.36", au: "139.99.171.20"};
+const locsAll = () => (S.locs && S.locs.length ? S.locs : [{id: "kz", ok: true}]);
+const locName = id => L["loc." + id] ? t("loc." + id) : String(id).toUpperCase();
+const locLabel = id => (LOC_FLAG[id] || "🌍") + " " + locName(id);
+const locFile = id => "MAGGA-" + (LOC_FILE[id] || String(id).toUpperCase()) + ".conf";
+const locList = () => locsAll().map(x => locLabel(x.id)).join(" · ");
+let CONF = null, QR_LOC = "kz";
+async function devQr(sid, loc){
   const d = active().find(x => x.sid === sid); if (!d) return;
-  sheet('<h2>' + esc(devName(d)) + '</h2><div class="pload on" style="height:260px"><div class="ring"></div></div>');
+  const all = locsAll();
+  loc = loc || QR_LOC; if (!all.some(x => x.id === loc)) loc = "kz"; QR_LOC = loc;
+  const seg = all.length > 1 ? '<div class="seg locs">' + all.map(x => '<button class="' + (x.id === loc ? "on" : "") + '" data-a="qrLoc" data-x="' + x.id + '">' +
+    esc(locLabel(x.id)) + (x.ok ? '' : '<i class="locdown" title="' + esc(t("qr.loc_down")) + '"></i>') + '</button>').join("") + '</div>' +
+    '<div class="mut xs locs-s">' + esc(t("qr.loc_s")) + '</div>' : '';
+  sheet('<h2>' + esc(devName(d)) + '</h2>' + seg + '<div class="pload on" style="height:260px"><div class="ring"></div></div>');
   try {
-    CONF = LIVE ? await api("/api/device/conf?sid=" + encodeURIComponent(sid)) : {conf: "[Interface]\nPrivateKey = DEMO\nAddress = 10.66.66.7/32\nDNS = 1.1.1.1\nMTU = 1280\n\n[Peer]\nPublicKey = DEMO\nEndpoint = 195.210.47.36:51820\nAllowedIPs = 0.0.0.0/0\n", key: d.key, file: ""};
+    CONF = LIVE ? await api("/api/device/conf?sid=" + encodeURIComponent(sid) + "&loc=" + encodeURIComponent(loc))
+      : {conf: "[Interface]\nPrivateKey = DEMO\nAddress = 10.66.66.7/32\nDNS = 1.1.1.1\nMTU = 1280\n\n[Peer]\nPublicKey = DEMO" + loc.toUpperCase() + "\nEndpoint = " + (LOC_DEMO[loc] || LOC_DEMO.kz) + ":51820\nAllowedIPs = 0.0.0.0/0\n", key: d.key, file: "", file_name: locFile(loc), loc};
   } catch(e){ closeSheet(); return toast(e.message, true); }
-  CONF.sid = sid;
+  if (QR_LOC !== loc) return;  // пока грузилось, выбрали другую страну
+  CONF.sid = sid; CONF.loc = loc;
+  const fname = CONF.file_name || locFile(loc);
   const qr = '<div class="qr">' + qrSvg(CONF.conf) + '</div>';
   const extra = '<div class="grid"><button class="btn o" data-a="confFile">' + icon("dl") + esc(t("qr.file")) + '</button><button class="btn o" data-a="confCopy">' + icon("copy") + esc(t("qr.copy")) + '</button></div>';
-  if (MOBILE) {  // на телефоне свой экран не отсканировать — файл в чат с ботом, оттуда в WireGuard
-    sheet('<h2>' + esc(devName(d)) + '</h2><div class="mut sm">' + esc(t("qr.chat_sub")) + '</div>' +
-      '<button class="btn mt2" data-a="confChat">' + icon("send") + esc(t("qr.chat")) + '</button>' +
-      '<div class="wd-steps">' + ["qr.c1", "qr.c2", "qr.c3"].map((k, i) => '<div><span>' + (i + 1) + '</span>' + esc(t(k)) + '</div>').join("") + '</div>' +
-      (PLAT === "ios" ? '<button class="btn s o mt" data-a="link" data-x="' + STORE.ios + '">' + icon("ext") + esc(t("conn.appstore")) + '</button>' : '') +
+  const away = MOBILE && devHint(d) && devHint(d) !== PLAT;  // настраивают другое устройство — ему нужен QR с этого экрана
+  if (PLAT === "android" && !away) {  // Android: файл сохраняется в «Загрузки», WireGuard берёт его через «Импорт из файла»
+    sheet('<h2>' + esc(devName(d)) + '</h2>' + seg + '<button class="btn mt2" data-a="confFile">' + icon("dl") + esc(t("qr.file")) + '</button>' +
+      '<div class="wd-steps">' + ["qr.a1", "qr.a2", "qr.a3"].map((k, i) => '<div><span>' + (i + 1) + '</span>' + esc(t(k, {f: fname})) + '</div>').join("") + '</div>' +
+      '<div class="grid mt"><button class="btn s o" data-a="link" data-x="' + STORE.gp + '">' + icon("ext") + esc(t("conn.gp")) + '</button>' +
+      '<button class="btn s o" data-a="confChat">' + icon("send") + esc(t("qr.chat")) + '</button></div>' +
       '<details class="qrmore mt2"><summary>' + icon("qr") + esc(t("qr.other")) + icon("down") + '</summary>' + qr + extra +
-      '<ol class="steps mt2"><li>' + esc(t("qr.s1")) + '</li><li>' + esc(t("qr.s2")) + '</li><li>' + esc(t("qr.s3")) + '</li></ol></details>' +
+      '<ol class="steps mt2"><li>' + esc(t("qr.s1")) + '</li><li>' + esc(t("qr.s2", {f: fname})) + '</li><li>' + esc(t("qr.s3")) + '</li></ol></details>' +
       '<div class="note mt">' + esc(t("qr.note")) + '</div>');
     return;
   }
-  sheet('<h2>' + esc(devName(d)) + '</h2><div class="mut sm">' + esc(t("qr.sub")) + '</div>' + qr + extra +
+  if (MOBILE && !away) {  // на телефоне свой экран не отсканировать — файл в чат с ботом, оттуда в WireGuard
+    sheet('<h2>' + esc(devName(d)) + '</h2>' + seg + '<div class="mut sm">' + esc(t("qr.chat_sub")) + '</div>' +
+      '<button class="btn mt2" data-a="confChat">' + icon("send") + esc(t("qr.chat")) + '</button>' +
+      '<div class="wd-steps">' + ["qr.c1", "qr.c2", "qr.c3"].map((k, i) => '<div><span>' + (i + 1) + '</span>' + esc(t(k, {f: fname})) + '</div>').join("") + '</div>' +
+      (PLAT === "ios" ? '<button class="btn s o mt" data-a="link" data-x="' + STORE.ios + '">' + icon("ext") + esc(t("conn.appstore")) + '</button>' : '') +
+      '<details class="qrmore mt2"><summary>' + icon("qr") + esc(t("qr.other")) + icon("down") + '</summary>' + qr + extra +
+      '<ol class="steps mt2"><li>' + esc(t("qr.s1")) + '</li><li>' + esc(t("qr.s2", {f: fname})) + '</li><li>' + esc(t("qr.s3")) + '</li></ol></details>' +
+      '<div class="note mt">' + esc(t("qr.note")) + '</div>');
+    return;
+  }
+  sheet('<h2>' + esc(devName(d)) + '</h2>' + seg + '<div class="mut sm">' + esc(t("qr.sub")) + '</div>' + qr + extra +
     '<button class="btn s o mt" data-a="confChat">' + icon("send") + esc(t("qr.chat")) + '</button>' +
-    '<ol class="steps mt2"><li>' + esc(t("qr.s1")) + '</li><li>' + esc(t("qr.s2")) + '</li><li>' + esc(t("qr.s3")) + '</li></ol>' +
+    '<ol class="steps mt2"><li>' + esc(t("qr.s1")) + '</li><li>' + esc(t("qr.s2", {f: fname})) + '</li><li>' + esc(t("qr.s3")) + '</li></ol>' +
     '<div class="note mt">' + esc(t("qr.note")) + '</div>');
 }
 async function confChat(btn){
   if (!CONF || !CONF.sid) return;
   if (btn.dataset.sent) return S.bot && tg && tg.openTelegramLink ? tg.openTelegramLink("https://t.me/" + S.bot) : null;
   await run(btn, async () => {
-    if (LIVE) await api("/api/device/send", {sid: CONF.sid});
+    if (LIVE) await api("/api/device/send", {sid: CONF.sid, loc: CONF.loc || "kz"});
     H.ok(); toast(t("qr.chat_ok"));
     btn.dataset.sent = "1"; btn.innerHTML = icon("chat") + esc(t("qr.chat_open")); icons(btn);
   });
 }
 function confFile(){
   if (!CONF) return;
-  const url = CONF.file ? absUrl(CONF.file) : "";
+  const url = CONF.file ? absUrl(CONF.file) : "", name = CONF.file_name || locFile(CONF.loc || "kz");
   if (url && tgv("8.0") && typeof tg.downloadFile === "function") {
-    try { tg.downloadFile({url, file_name: "MAGGA-VPN.conf"}, ok => { if (ok) toast(t("qr.saved")); }); return; } catch(e){}
+    try { tg.downloadFile({url, file_name: name}, ok => { if (ok) toast(t("qr.saved")); }); return; } catch(e){}
   }
   if (url && tg) return openLink(url);
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([CONF.conf], {type: "application/octet-stream"})); a.download = "MAGGA-VPN.conf"; a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([CONF.conf], {type: "application/octet-stream"})); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
+
+// ═══════════════════════ «Не подключается?» ═══════════════════════
+// Смотрим глазами сервера: слышит устройство (рукопожатие WireGuard) — ключ и сеть в порядке.
+// Не слышит — VPN не достучался: чаще всего сеть или оператор не пропускают VPN.
+// Пока VPN включён и не работает, интернета нет и у самого кабинета — тогда просим выключить VPN и вернуться.
+const FIX = {sid: "", run: 0, t0: 0, paused: 0, hidAt: 0, net: false, netSeen: false, last: null, kick: null, tick: 0};
+const fixWait = () => LIVE ? 75 : 9;  // сколько секунд ждём сигнал
+const fmtSec = n => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+// Статус устройства: живые данные серверов (TRAFFIC) и то, что бот помнит (seen — раз в 5 минут)
+function devState(d){
+  const x = TRAFFIC[d.sid], xs = x ? Number(x.handshake) || 0 : 0, ds = Number(d.seen) || 0;
+  const hs = Math.max(xs, ds), loc = (xs >= ds ? x && x.loc : d.seen_loc) || d.seen_loc || "";
+  const on = !!(x && x.online) || (hs > 0 && Date.now() / 1000 - hs < 180), known = !!x || Number(S.health_at) > 0;  // 3 минуты, как у сервера
+  return {on, hs, loc, known, text: !known ? t("dev.status_unknown") : on ? t("dev.online") : hs ? t("dev.seen", {t: ago(hs)}) : t("dev.never")};
+}
+// Главная: устройство, которое сервер ни разу не видел (ключ выдан за последние 2 недели)
+function ncCard(){
+  if (!S.health_at) return "";
+  const now = Date.now() / 1000;
+  const d = realDevs().find(x => x.pushed && x.made && now - x.made < 14 * 86400 && !devState(x).hs);
+  if (!d) return "";
+  ncVerify(d);
+  return '<div class="card ncard"><div class="rowl"><span class="ti sm gold">' + icon("signal") + '</span><div class="grow col"><b>' + esc(t("home.nc_t")) + '</b><span class="mut sm">' + esc(t("home.nc_s", {d: devName(d)})) + '</span></div></div>' +
+    '<div class="grid mt"><button class="btn s" data-go="home/connect">' + icon("bolt") + esc(t("a.connect")) + '</button><button class="btn o s" data-a="fixOpen" data-x="' + d.sid + '">' + esc(t("fix.cta")) + '</button></div></div>';
+}
+// Бот узнаёт о подключениях раз в 5 минут — перед тем как пугать «не подключён», спросим сервер сами (один раз за открытие)
+const NC_CHECKED = {};
+function ncVerify(d){
+  if (!LIVE || NC_CHECKED[d.sid]) return;
+  NC_CHECKED[d.sid] = 1;
+  api("/api/device/probe?sid=" + encodeURIComponent(d.sid)).then(p => {
+    if (!p || !p.seen) return;
+    d.seen = p.seen; d.seen_loc = p.seen_loc;
+    if (curTab === "home" && curView.home === "main") renderHome();
+  }).catch(() => {});
+}
+const fixTile = () => active().length ? '<button class="tile plain mt" data-a="fixOpen"><span class="ti gold">' + icon("tool") + '</span><span class="tt"><b>' + esc(t("fix.tile")) + '</b><span class="mut sm">' + esc(t("fix.tile_s")) + '</span></span>' + icon("chev") + '</button>' : '';
+const fixDev = () => active().find(x => x.sid === FIX.sid);
+const fixPlat = () => devHint(fixDev()) || PLAT;
+function fixApp(){
+  const dl = S.downloads || {}, p = fixPlat();
+  if (p === "android") return dl.android && !CONN_WG ? "MAGGA VPN" : "WireGuard";
+  if (p === "windows") return dl.windows ? "MAGGA VPN" : "WireGuard";
+  return "WireGuard";
+}
+const fixUsesApp = () => fixApp() !== "WireGuard";
+function fixLoc(p){
+  const on = (p && p.locs || []).filter(x => x.online).sort((a, b) => b.hs - a.hs)[0];
+  return on ? on.id : (p && p.seen_loc) || "kz";
+}
+function fixHead(d){
+  return '<h2>' + esc(t("fix.title")) + '</h2><div class="mut sm fixdev">' + icon(devIcon(d)) + '<span>' + esc(devName(d)) + '</span>' + (d.key ? '<span class="mono">' + esc(d.key) + '</span>' : '') + '</div>';
+}
+function fixStopAll(){ FIX.run++; clearInterval(FIX.tick); FIX.tick = 0; FIX.kick = null; }
+function fixSleep(ms){
+  return new Promise(r => { const done = () => { clearTimeout(tm); if (FIX.kick === done) FIX.kick = null; r(); }; const tm = setTimeout(done, ms); FIX.kick = done; });
+}
+function fixElapsed(){ return Math.max(0, Math.floor((Date.now() - FIX.t0 - FIX.paused - (FIX.hidAt ? Date.now() - FIX.hidAt : 0)) / 1000)); }
+async function fixProbe(){
+  if (LIVE) return api("/api/device/probe?sid=" + encodeURIComponent(FIX.sid));
+  // Демо: iPhone в сети; Windows подключается через 5 секунд проверки (с ?fix=fail — так и не подключается)
+  await sleep(400);
+  const now = Math.floor(Date.now() / 1000), first = realDevs()[0] && realDevs()[0].sid === FIX.sid;
+  const on = first || (FIX.tick && Q0.get("fix") !== "fail" && fixElapsed() >= 5);
+  return {ok: true, sid: FIX.sid, pushed: true, free: false, locs: [{id: "kz", ok: true, hs: on ? now - 20 : 0, online: !!on}, {id: "au", ok: true, hs: 0, online: false}],
+          seen: on ? now - 20 : 0, seen_loc: on ? "kz" : "", online: !!on, now};
+}
+function fixOpen(sid){
+  fixStopAll();
+  if (!active().length) return sheet('<div class="c"><div class="empty"><div class="ic">' + icon("key") + '</div><b>' + esc(t("conn.nokey")) + '</b><div class="mut sm" style="margin-top:6px">' + esc(t("conn.nokey_s")) + '</div></div></div>' +
+    '<button class="btn" data-a="fixBuy">' + icon("sparkle") + esc(t("a.buy_sub")) + '</button>');
+  const devs = realDevs();
+  if (!sid) {
+    if (devs.length > 1) return fixPick();
+    sid = devs.length ? devs[0].sid : active()[0].sid;
+  }
+  const d = active().find(x => x.sid === sid);
+  if (!d) return fixGone();
+  if (d.free) return sheet('<h2>' + esc(t("fix.title")) + '</h2><div class="fixst warn"><span class="fixi">' + icon("plus") + '</span><div><b>' + esc(t("dev.free")) + '</b><div class="sm mut">' + esc(t("fix.free")) + '</div></div></div>' +
+    '<button class="btn mt" data-go="plans/list">' + icon("plus") + esc(t("dev.connect_new")) + '</button>');
+  if (FIX.sid !== sid) FIX.netSeen = false;
+  FIX.sid = sid; FIX.last = null;
+  fixLoad();
+}
+function fixPick(){
+  const list = realDevs().map(d => { const st = devState(d);
+    return '<button class="li" data-a="fixDev" data-x="' + d.sid + '"><span class="ti sm gray">' + icon(devIcon(d)) + '</span><span class="tt"><b>' + esc(devName(d)) + '</b><span class="sm ' + (st.on ? "ok" : "mut") + '">' + esc(st.text) + '</span></span>' + icon("chev", "ch") + '</button>'; }).join("");
+  sheet('<h2>' + esc(t("fix.title")) + '</h2><div class="mut sm" style="margin-bottom:12px">' + esc(t("fix.pick")) + '</div><div class="lst">' + list + '</div>', fixStopAll);
+}
+async function fixLoad(){
+  const d = fixDev(); if (!d) return fixGone();
+  fixStopAll(); const run = FIX.run;
+  sheet(fixHead(d) + '<div id="fixBox" class="pload on" style="height:150px"><div class="ring"></div></div><div class="mut sm c">' + esc(t("fix.loading")) + '</div>', fixStopAll);
+  let p;
+  try { p = await fixProbe(); }
+  catch(e){
+    if (FIX.run !== run) return;
+    if (e.status === 404) return fixGone();
+    if (e.net) return fixNet();
+    closeSheet(); return toast(e.message, true);
+  }
+  if (FIX.run !== run || !$("fixBox")) return;
+  FIX.last = p; fixStatus(p);
+}
+function fixStatus(p){
+  const d = fixDev(); if (!d) return;
+  const app = fixApp(), st = p.online ? ["ok", "check", t("fix.online_t"), t("fix.online_s", {l: locLabel(fixLoc(p))})]
+    : p.seen ? ["warn", "clock", t("dev.seen", {t: ago(p.seen)}), t("fix.seen_s", {l: locLabel(p.seen_loc || "kz")})]
+    : ["bad", "signal", t("fix.never_t"), t("fix.never_s")];
+  let h = fixHead(d) + '<div id="fixBox" class="fixst ' + st[0] + '"><span class="fixi">' + icon(st[1]) + '</span><div><b>' + esc(st[2]) + '</b><div class="sm mut">' + esc(st[3]) + '</div></div></div>';
+  if (!p.pushed) h += '<div class="box sm warnb">' + esc(t("fix.pending")) + '</div>';
+  if (p.online) h += '<div class="box sm">' + esc(t("fix.ok_tip")) + '</div><button class="btn" data-a="sheetX">' + esc(t("a.great")) + '</button>' +
+    '<button class="linkbtn mt" data-a="fixSup">' + icon("chat") + esc(t("fix.sup")) + '</button>';
+  else h += '<ol class="steps mt2">' + connStep(1, t("fix.s1", {a: app}), esc(t(fixUsesApp() ? "fix.s1s_app" : "fix.s1s"))) + connStep(2, t("fix.s2"), esc(t("fix.s2s"))) + '</ol>' +
+    '<button class="btn mt" data-a="fixGo">' + icon("bolt") + esc(t("fix.go")) + '</button>' +
+    '<button class="btn o mt" data-a="fixHow">' + icon("doc") + esc(t("fix.howto")) + '</button>';
+  sheet(h, fixStopAll);
+}
+function fixGo(){
+  const d = fixDev(); if (!d) return fixGone();
+  fixStopAll(); const run = FIX.run;
+  FIX.t0 = Date.now(); FIX.paused = 0; FIX.hidAt = document.hidden ? Date.now() : 0; FIX.net = false;
+  const app = fixApp();
+  sheet(fixHead(d) + '<div id="fixWait" class="fixwait"><div class="fixradar"><i></i><i></i><span>' + icon("signal") + '</span></div>' +
+    '<b>' + esc(t("fix.wait")) + '</b><div class="mut sm mono" id="fixT">0:00</div></div>' +
+    '<div class="box sm warnb" id="fixNet" hidden><b>' + esc(t("fix.net_t")) + '</b><div>' + esc(t("fix.net_s")) + '</div></div>' +
+    '<ol class="steps mt2">' + connStep(1, t("fix.s1", {a: app}), esc(t(fixUsesApp() ? "fix.s1s_app" : "fix.s1s"))) + connStep(2, t("fix.s2"), esc(t("fix.s2s"))) + '</ol>' +
+    '<div class="note c" id="fixHint" hidden>' + esc(t("fix.hint", {a: app})) + '</div>' +
+    '<button class="btn o mt" data-a="fixStop">' + esc(t("fix.stop")) + '</button>', fixStopAll);
+  FIX.tick = setInterval(() => { const e = $("fixT"); if (!e) return; e.textContent = fmtSec(fixElapsed()); const hn = $("fixHint"); if (hn) hn.hidden = FIX.net || fixElapsed() < 20; }, 1000);
+  fixLoop(run);
+}
+async function fixLoop(run){
+  while (FIX.run === run && $("fixWait")) {
+    let p = null;
+    try { p = await fixProbe(); }
+    catch(e){
+      if (FIX.run !== run) return;
+      if (e.status === 404) return fixGone();
+      if (e.net) FIX.net = FIX.netSeen = true;  // интернета нет: скорее всего, VPN включён, но не может подключиться
+    }
+    if (FIX.run !== run || !$("fixWait")) return;
+    if (p) {
+      FIX.last = p;
+      if (p.online) return fixOk(p);
+      if (FIX.net) return fixFail();  // связь вернулась (VPN выключили), а сигнала от устройства так и не было
+    }
+    if (fixElapsed() >= fixWait()) return fixFail();
+    const n = $("fixNet"); if (n) n.hidden = !FIX.net;
+    await fixSleep(3000);
+  }
+}
+function fixOk(p){
+  fixStopAll(); H.ok(); confetti();
+  const d = fixDev(); if (!d) return;
+  sheet(fixHead(d) + '<div id="fixBox" class="c mt"><div class="okc">' + icon("check") + '</div><h2 style="margin:14px 0 4px">' + esc(t("fix.ok_t")) + '</h2><div class="mut">' + esc(t("fix.ok_s", {l: locLabel(fixLoc(p))})) + '</div></div>' +
+    '<div class="box sm mt2">' + esc(t("fix.ok_tip")) + '</div><button class="btn" data-a="sheetX">' + esc(t("a.great")) + '</button>', fixStopAll);
+  if (LIVE) { refresh(true); loadTraffic(); }
+  else { d.seen = p.seen; d.seen_loc = p.seen_loc; TRAFFIC[d.sid] = Object.assign(TRAFFIC[d.sid] || {today: [0, 0], month: [0, 0], days: []}, {online: true, handshake: p.seen, loc: p.seen_loc}); renderAll(); }
+}
+function fixFail(){
+  fixStopAll(); H.err();
+  const d = fixDev(); if (!d) return;
+  const app = fixUsesApp(), p = FIX.last, cur = (p && p.seen_loc) || "kz";
+  const others = locsAll().filter(x => x.ok && x.id !== cur);
+  let fx = connStep(0, t("fix.f1"), esc(t("fix.f1s")));
+  if (others.length) fx += connStep(0, t("fix.f2"), esc(t(app ? "fix.f2s_app" : "fix.f2s_wg", {l: others.map(x => locLabel(x.id)).join(", ")})) +
+    (app ? '' : '<div class="fixbtns">' + others.map(x => '<button class="btn s o" data-a="fixQr" data-x="' + x.id + '">' + icon("qr") + esc(t("fix.f2_btn", {l: locName(x.id)})) + '</button>').join("") + '</div>'));
+  fx += connStep(0, t("fix.f3"), esc(t(fixPlat() === "android" ? "fix.f3s_a" : "fix.f3s")));
+  fx += connStep(0, t("fix.f4"), esc(t(app ? "fix.f4s_app" : "fix.f4s_wg")) + (app ? '' : '<div class="fixbtns"><button class="btn s o" data-a="fixQr" data-x="' + cur + '">' + icon("qr") + esc(t("dev.qr")) + '</button></div>'));
+  fx += connStep(0, t("fix.f5"), esc(t("fix.f5s")));
+  sheet(fixHead(d) + '<div id="fixBox" class="fixst bad"><span class="fixi">' + icon("x") + '</span><div><b>' + esc(t("fix.fail_t")) + '</b><div class="sm mut">' + esc(t(FIX.netSeen ? "fix.fail_net" : "fix.fail_s")) + '</div></div></div>' +
+    '<ol class="steps mt2">' + fx + '</ol>' +
+    '<button class="btn mt" data-a="fixGo">' + icon("refresh") + esc(t("fix.again")) + '</button>' +
+    '<button class="btn o mt" data-a="fixSup">' + icon("chat") + esc(t("fix.sup")) + '</button>', fixStopAll);
+}
+function fixNet(){
+  const d = fixDev(); if (!d) return;
+  FIX.netSeen = true;
+  sheet(fixHead(d) + '<div id="fixBox" class="fixst warn fixnet"><span class="fixi">' + icon("wifi") + '</span><div><b>' + esc(t("fix.net_t")) + '</b><div class="sm mut">' + esc(t("fix.net_s")) + '</div></div></div>' +
+    '<button class="btn mt" data-a="fixLoad">' + icon("refresh") + esc(t("a.retry")) + '</button>', fixStopAll);
+}
+function fixGone(){
+  fixStopAll();
+  sheet('<h2>' + esc(t("fix.title")) + '</h2><div class="fixst bad"><span class="fixi">' + icon("clock") + '</span><div><b>' + esc(t("home.ended_t")) + '</b><div class="sm mut">' + esc(t("fix.gone")) + '</div></div></div>' +
+    '<button class="btn mt" data-a="fixBuy">' + icon("refresh") + esc(t("a.renew")) + '</button>');
+  if (LIVE) refresh(true);
+}
+function fixSup(){
+  const d = fixDev(), p = FIX.last;
+  const r = FIX.netSeen ? t("fix.r_net") : !p ? "—" : p.online ? t("fix.r_online", {l: locLabel(fixLoc(p))})
+    : p.seen ? t("fix.r_seen", {t: ago(p.seen), l: locLabel(p.seen_loc || "kz")}) : t("fix.r_never");
+  SUP.draft = t("fix.sup_msg", {d: d ? devName(d) : "—", k: d && d.key ? d.key : "—", r, p: fixPlat() + " · " + fixApp() + (tg && tg.platform ? " (" + tg.platform + ")" : "")});
+  closeSheet(); SUP.mode = "user"; show("help", "chat");
+}
+// Человек ушёл включать VPN в другое приложение и вернулся — проверяем сразу, время в фоне не считаем
+function fixVis(hidden){
+  if (hidden) { if (!FIX.hidAt) FIX.hidAt = Date.now(); return; }
+  if (FIX.hidAt) { FIX.paused += Date.now() - FIX.hidAt; FIX.hidAt = 0; }
+  if (FIX.kick) FIX.kick();
+  if (document.querySelector("#sheet.on .fixnet")) fixLoad();
+}
+document.addEventListener("visibilitychange", () => fixVis(document.hidden));
+if (tg && tg.onEvent) { try { tg.onEvent("activated", () => fixVis(false)); tg.onEvent("deactivated", () => fixVis(true)); } catch(e){} }
 
 // ═══════════════════════ Оформление: покупка, продление, подарок ═══════════════════════
 const CO = { mode: "buy", days: 30, devs: 1, promo: null, back: null };
@@ -3670,7 +4039,7 @@ function renderFriends(){
 const FAQ = ["connect", "nowork", "devices", "renew", "phone", "banks", "logs", "gift", "refund", "payout"];
 function renderHelp(){
   const s = S.support || {}, adm = S.admin;
-  let h = '<h1>' + esc(t("help.title")) + '</h1>';
+  let h = '<h1>' + esc(t("help.title")) + '</h1>' + fixTile().replace("tile plain mt", "tile plain");
   h += '<div class="card supc"><div class="row"><div class="avs"><img class="ava" src="' + AVATAR + '" alt=""><span class="dot' + (s.online ? " on" : "") + '"></span></div>' +
        '<div class="grow" style="min-width:0"><b>' + esc(t("sup.chat")) + '</b><div class="sm"><span class="st' + (s.online ? " on" : "") + '"><i></i>' + esc(s.online ? t("sup.online") : t("sup.offline")) + '</span> <span class="mut">· ' + esc(t("sup.wait", {w: s.wait || "…"})) + '</span></div>' +
        '<div class="mut sm" id="supLast" style="margin-top:4px">' + esc(s.last ? (s.last.from === "u" ? t("sup.you") : t("sup.they")) + s.last.text : t("sup.hint")) + '</div></div>' + (s.unread ? '<span class="bdg">' + s.unread + '</span>' : '') + '</div>' +
@@ -3719,7 +4088,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 13.12 16:30 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 15.12 15:04 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
@@ -3762,6 +4131,14 @@ function renderAdmin(){
     '<div class="fo-adm-i">' + (F.items || []).map(i => '<span class="chip' + (i.given >= i.stock ? " bad" : i.given ? " gold" : "") + '" title="' + esc(i.title) + '">' + esc(i.emoji) + ' ' + i.given + '/' + i.stock + '</span>').join("") + '</div>' +
     ((F.wait_info || 0) + (F.to_send || 0) ? '<div class="sm mt warnc">' + esc(t("adm.fo_wait", {a: (F.wait_info || 0) + (F.to_send || 0)})) + '</div>' : '') +
     '<div class="mut xs mt">' + esc(t("adm.fo_hint")) + '</div></div>';
+  const C = A.conn;
+  if (C) h += '<div class="card"><div class="row"><b>' + icon("signal") + ' ' + esc(t("adm.conn")) + '</b><span class="mut xs">' + (C.checked ? esc(ago(C.checked)) : '') + '</span></div>' +
+    (!C.checked ? '<div class="mut sm mt">' + esc(t("adm.conn_wait")) + '</div>'
+     : !C.never ? '<div class="sm mt ok">' + esc(t("adm.conn_none")) + '</div>'
+     : '<div class="sm mt">' + esc(t("adm.conn_s", {n: num(C.never), k: num(A.keys)})) + (C.fresh ? ' · <b class="warnc">' + esc(t("adm.conn_new", {n: num(C.fresh)})) + '</b>' : '') + '</div>' +
+       '<div class="lst mt">' + (C.list || []).map(x => '<button class="li" data-a="auOpen" data-x="' + esc(x.uid) + '"><span class="tt"><b>' + esc(x.name || x.uid) + ' <span class="mono mut xs">' + esc(x.key || "") + '</span></b>' +
+         '<span class="mut sm">' + esc(x.made ? fmtShort(x.made) + " " + fmtTime(x.made) : "—") + (x.nudged ? ' · ' + esc(t("adm.nudged")) : '') + '</span></span>' + icon("chev", "ch") + '</button>').join("") + '</div>' +
+       '<div class="mut xs mt">' + esc(t("adm.conn_hint")) + '</div>') + '</div>';
   const tile = (go, ic, cls, title, sub, n) => '<button class="tile plain" data-go="' + go + '"><span class="ti ' + cls + '">' + icon(ic) + '</span><span class="tt"><b>' + esc(title) + '</b><span class="mut sm">' + esc(sub) + '</span></span>' + (n ? '<span class="bdg">' + n + '</span>' : '') + icon("chev") + '</button>';
   h += tile("admin/payouts", "card", "gold", t("adm.payouts"), A.payouts.count ? t("adm.payouts_s", {n: A.payouts.count, s: money(A.payouts.sum)}) : t("adm.payouts_0"), A.payouts.count) +
        tile("admin/broadcast", "megaphone", "", t("adm.broadcast"), t("adm.broadcast_s")) +
@@ -3823,7 +4200,8 @@ function renderUser(){
     '<div class="kv"><div><span>' + esc(t("wal.balance")) + '</span><b>' + money(u.balance) + '</b></div><div><span>' + esc(t("ref.avail")) + '</span><b>' + money(u.partner) + '</b></div><div><span>' + esc(t("ref.invited")) + '</span><b>' + u.invited + '</b></div></div>' +
     '<div class="grid mt"><button class="btn s" data-a="auCredit">' + icon("wallet") + esc(t("au.credit")) + '</button><button class="btn o s" data-a="auDays">' + icon("gift") + esc(t("au.days")) + '</button></div>' +
     '<button class="btn ' + (u.is_partner ? "d" : "o") + ' s mt" style="width:100%" data-a="auPartner">' + icon("crown") + esc(t(u.is_partner ? "au.unmake_p" : "au.make_p")) + '</button></div>' +
-    '<h2>' + esc(t("dev.title")) + '</h2>' + (u.devices.length ? '<div class="lst">' + u.devices.map(d => '<div class="li"><span class="ti sm gray">' + icon(d.free ? "plus" : "key") + '</span><span class="tt"><b class="mono">' + esc(d.free ? t("dev.free") : d.key) + '</b><span class="mut sm">' + esc(d.name || "") + ' ' + esc(t("dev.until", {d: d.until})) + (d.pushed || d.free ? '' : ' · ' + esc(t("dev.pending"))) + '</span></span></div>').join("") + '</div>' : '<div class="card c mut">' + esc(t("dev.none")) + '</div>') +
+    '<h2>' + esc(t("dev.title")) + '</h2>' + (u.devices.length ? '<div class="lst">' + u.devices.map(d => '<div class="li"><span class="ti sm gray">' + icon(d.free ? "plus" : "key") + '</span><span class="tt"><b class="mono">' + esc(d.free ? t("dev.free") : d.key) + '</b><span class="mut sm">' + esc(d.name || "") + ' ' + esc(t("dev.until", {d: d.until})) + (d.pushed || d.free ? '' : ' · ' + esc(t("dev.pending"))) +
+      (d.free ? '' : ' · ' + esc(d.seen ? t("dev.seen", {t: ago(d.seen)}) + (d.seen_loc ? " " + (LOC_FLAG[d.seen_loc] || "") : "") : t("dev.never"))) + '</span></span></div>').join("") + '</div>' : '<div class="card c mut">' + esc(t("dev.none")) + '</div>') +
     '<h2>' + esc(t("wal.history")) + '</h2>' + (u.ops.length ? '<div class="lst">' + u.ops.map(o => '<div class="li"><span class="tt"><b>' + esc(opTitle(o)) + '</b><span class="mut sm">' + esc(fmtShort(o.ts) + " " + fmtTime(o.ts)) + '</span></span>' + amountHtml(o) + '</div>').join("") + '</div>' : '<div class="card c mut">' + esc(t("wal.empty")) + '</div>');
 }
 
@@ -3981,6 +4359,7 @@ const ACT = {
   devMenu: el => devMenu(el.dataset.x),
   devQr: el => devQr(el.dataset.x),
   confFile: () => confFile(),
+  qrLoc: el => { if (CONF && el.dataset.x !== QR_LOC) { H.sel(); devQr(CONF.sid, el.dataset.x); } },
   confChat: btn => confChat(btn),
   confCopy: () => CONF && copy(CONF.conf, t("t.conf_copied")),
   devRename: el => {
@@ -4021,6 +4400,16 @@ const ACT = {
     closeSheet(); await refresh(true); success(t("ok.newdev_t"), t("ok.newdev_s"), ["home", "connect"], t("a.connect_dev"));
   }),
   connTab: el => { CONN = el.dataset.x; H.sel(); renderConnect(); },
+  connWg: el => { CONN_WG = el.dataset.x === "1"; H.sel(); renderConnect(); },
+  fixOpen: el => fixOpen(el.dataset.x || ""),
+  fixDev: el => fixOpen(el.dataset.x),
+  fixLoad: () => fixLoad(),
+  fixGo: () => fixGo(),
+  fixStop: () => { fixStopAll(); if (FIX.last) fixStatus(FIX.last); else closeSheet(); },
+  fixSup: () => fixSup(),
+  fixQr: el => { fixStopAll(); devQr(FIX.sid, el.dataset.x); },
+  fixHow: () => { closeSheet(); show("home", "connect"); },
+  fixBuy: () => { closeSheet(); openCheckout(active().length ? "renew" : "buy"); },
   download: el => openLink(absUrl((S.downloads || {})[el.dataset.x])),
   spin: btn => spin(btn),
   addHome: () => addHome(),
@@ -4069,6 +4458,10 @@ const ACT = {
   promoDel: btn => run(btn, async () => {
     if (!btn.dataset.sure) { btn.dataset.sure = "1"; btn.style.borderColor = "var(--bad)"; btn.style.color = "var(--bad)"; return toast(t("pr.del_sure")); }
     PROMOS = LIVE ? (await api("/api/admin/promo", {action: "delete", code: btn.dataset.x})).promos : PROMOS.filter(p => p.code !== btn.dataset.x); renderPromos();
+  }),
+  auOpen: btn => run(btn, async () => {
+    AU = LIVE ? await api("/api/admin/user?q=" + encodeURIComponent(btn.dataset.x)) : {id: +btn.dataset.x, name: "Тимур", username: "timur", joined: Date.now() / 1000 - 86400 * 3, lang: "ru", balance: 0, partner: 0, invited: 0, devices: [], ops: []};
+    $("auQ").value = String(btn.dataset.x); show("admin", "user"); renderUser();
   }),
   userFind: btn => run(btn, async () => {
     const q = $("auQ").value.trim(); if (!q) return;
@@ -4351,6 +4744,7 @@ if (DOC) {
     if (OPEN === "buy") openCheckout("buy", ["plans", "list"]);
     else if (OPEN === "renew") openCheckout(active().length ? "renew" : "buy", ["plans", "list"]);
     else if (OPEN === "connect") show("home", "connect");
+    else if (OPEN === "fix") { show("home", "connect"); fixOpen(Q0.get("sid") || ""); }
     else if (OPEN === "topup") show("wallet", "pay");
     else if (OPEN === "support") { if (+Q0.get("fo")) foDraft(+Q0.get("fo")); SUP.mode = "user"; show("help", "chat"); }
     else if (OPEN === "docs") show("help", "docs");
