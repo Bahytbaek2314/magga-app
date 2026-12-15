@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="15.12 15:04">
+<meta name="magga-build" content="15.12 18:36">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -708,6 +708,28 @@ textarea.bad{border-color:#ff6b81!important;animation:wdshake .35s}
 .fixlink svg{width:16px;height:16px}
 .ncard{border-color:rgba(255,176,32,.35)}
 @media (prefers-reduced-motion:reduce){.fixradar i{animation:none;opacity:.4}}
+
+/* ── Админ: люди, бан ── */
+.kv.k2{grid-template-columns:repeat(2,1fr)}
+.ppk{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.kp{padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--soft)}
+.kp b{display:block;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+.kp span{font-size:12px;color:var(--mut)}
+.kp.on{border-color:rgba(61,220,132,.35);background:rgba(61,220,132,.08)}.kp.on b{color:var(--ok)}
+.kp.gold{border-color:rgba(255,178,4,.35);background:rgba(255,178,4,.07)}.kp.gold b{color:var(--gold);font-size:19px}
+.ppq{margin-top:0}.ppq .btn{width:auto;flex:none}
+.chips.ppf{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}.chips.ppf::-webkit-scrollbar{display:none}
+.chips.ppf .chip{flex:none;padding:6px 11px;font-size:12.5px;cursor:pointer}
+.chips.ppf .chip span{opacity:.65;font-variant-numeric:tabular-nums}
+.chips.ppf .chip.on{background:var(--pill);border-color:rgba(var(--rgb),.55);color:var(--fg)}
+.li.pp{align-items:center;text-align:left;width:100%}
+.li.pp .tt{min-width:0}.li.pp .tt b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.li.pp .avs .tav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:var(--pill);color:var(--acc2)}
+.pprt{display:flex;flex-direction:column;align-items:flex-end;flex:none;margin-left:auto;text-align:right}
+.pprt b{font-variant-numeric:tabular-nums;font-size:14px}
+.chip.xs{padding:1px 6px;font-size:11px}
+.chatadm{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--soft);color:var(--fg)}
+.chatadm svg{width:19px;height:19px}
 </style>
 </head>
 <body>
@@ -837,6 +859,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
           <button class="back" data-a="back" data-tl="a.back">‹</button>
           <div class="avs"><img class="ava" data-av alt="" id="chatAva"><span class="tav" id="chatLetter" hidden></span><span class="dot" data-sup-dot id="chatDot"></span></div>
           <div class="grow" style="min-width:0"><b id="chatTitle"></b><div class="sm"><span class="st" data-sup-st id="chatSt"><i></i><span data-sup-st-t></span></span><span class="mut" id="chatWho" hidden></span></div></div>
+          <button class="chatadm" id="chatAdm" data-a="chatAdm" hidden aria-label="Клиент"><i data-ic="user"></i></button>
         </div>
         <div class="msgs" id="msgs"></div>
       </div>
@@ -892,6 +915,10 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
           <button class="btn mt" data-a="promoCreate" data-t="pr.create"></button>
         </div>
         <div id="prList"></div>
+      </div>
+      <div class="view" data-v="people">
+        <div class="hrow"><h1 data-t="pp.title"></h1><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div>
+        <div id="ppBody"></div>
       </div>
       <div class="view" data-v="user">
         <div class="hrow"><h1 data-t="adm.users"></h1><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div>
@@ -2245,6 +2272,39 @@ const L = {
 "adm.conn_wait": ["Данные появятся через несколько минут после запуска бота", "Деректер бот іске қосылғаннан кейін бірнеше минутта шығады", "Data appears a few minutes after the bot starts"],
 "adm.conn_hint": ["Через 30 минут после выдачи ключа бот сам предлагает человеку проверку. Нажмите на человека — откроется его карточка.", "Кілт берілгеннен кейін 30 минуттан соң бот адамға тексеруді өзі ұсынады. Адамды басыңыз — оның картасы ашылады.", "30 minutes after a key is issued, the bot offers the person a check. Tap a person to open their card."],
 "adm.nudged": ["напомнили", "еске салдық", "reminded"],
+// ── Админ: люди, бан в чате ──
+"pp.title": ["Люди", "Адамдар", "People"],
+"pp.tile_s": ["Кто в сети, подписки, деньги, баны", "Кім желіде, жазылым, ақша, бандар", "Who's online, subscriptions, money, bans"],
+"pp.online": ["в сети сейчас", "қазір желіде", "online now"],
+"pp.offline": ["с подпиской, не в сети", "жазылымы бар, желіде емес", "subscribed, offline"],
+"pp.all": ["всего в боте", "боттағы барлығы", "total in the bot"],
+"pp.money": ["на балансах у людей", "адамдардың балансында", "on people's balances"],
+"pp.ph": ["Имя, @ник или ID", "Аты, @ник немесе ID", "Name, @username or ID"],
+"pp.f_all": ["Все", "Барлығы", "All"],
+"pp.f_on": ["В сети", "Желіде", "Online"],
+"pp.f_off": ["Не в сети", "Желіде емес", "Offline"],
+"pp.f_sub": ["С подпиской", "Жазылыммен", "Subscribed"],
+"pp.f_nosub": ["Без подписки", "Жазылымсыз", "No subscription"],
+"pp.f_ban": ["🚫 Бан", "🚫 Бан", "🚫 Banned"],
+"pp.empty": ["Никого не нашли", "Ешкім табылмады", "Nobody found"],
+"pp.nosub": ["без подписки", "жазылымсыз", "no subscription"],
+"pp.ban": ["бан", "бан", "banned"],
+"pp.devs": ["{n} устр.", "{n} құрылғы", "{n} dev."],
+"pp.until": ["до {d}", "{d} дейін", "until {d}"],
+"pp.paid": ["пополнил {s}", "толтырды {s}", "paid {s}"],
+"pp.paid_all": ["Пополнил всего", "Барлығы толтырды", "Paid in total"],
+"pp.more": ["И ещё {n} — уточните поиск", "Тағы {n} — іздеуді нақтылаңыз", "{n} more — refine the search"],
+"pp.upd": ["Обновлено в {t} · само обновляется раз в 30 секунд", "{t} жаңартылды · 30 секунд сайын өзі жаңарады", "Updated at {t} · refreshes every 30 seconds"],
+"pp.offline_one": ["не в сети", "желіде емес", "offline"],
+"pp.chat": ["Написать", "Жазу", "Message"],
+"pp.card": ["Карточка", "Карта", "Profile"],
+"pp.sub": ["Подписка", "Жазылым", "Subscription"],
+"pp.ban_do": ["Бан в чате", "Чатта бан", "Ban in chat"],
+"pp.ban_sure": ["Точно забанить? Нажмите ещё раз", "Шынымен бан ба? Тағы басыңыз", "Sure? Tap again to ban"],
+"pp.unban": ["Снять бан", "Банды алу", "Unban"],
+"pp.banned_ok": ["Заблокирован в чате — ему пришло сообщение", "Чатта бұғатталды — оған хабар кетті", "Banned in chat — they were notified"],
+"pp.unbanned_ok": ["Бан снят — чат снова открыт", "Бан алынды — чат қайта ашық", "Unbanned — the chat is open again"],
+"pp.ban_note": ["Бан закрывает только чат поддержки: подписка и VPN у человека работают.", "Бан тек қолдау чатын жабады: адамның жазылымы мен VPN-і жұмыс істейді.", "A ban only closes the support chat: the person's subscription and VPN keep working."],
 };
 
 "use strict";
@@ -2621,7 +2681,7 @@ const TABS = ["home", "plans", "wallet", "friends", "help"];
 let curTab = "home", prevTab = "home";
 const curView = {home: "main", plans: "list", wallet: "main", friends: "main", help: "main", profile: "main", admin: "main"};
 const PARENT = { home: {connect: "main", wheel: "main", fortune: "main", gift: "main", ach: "main"}, plans: {checkout: "list"}, wallet: {pay: "main"},
-                 help: {chat: "main", docs: "main", doc: "docs", sup: "main"}, admin: {payouts: "main", broadcast: "main", promos: "main", user: "main"} };
+                 help: {chat: "main", docs: "main", doc: "docs", sup: "main"}, admin: {payouts: "main", broadcast: "main", promos: "main", people: "main", user: "people"} };
 const DEFAULT_VIEW = {plans: "list"};
 let payBack = null;  // куда вернуться после пополнения
 function indTo(i, animate){
@@ -4088,7 +4148,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 15.12 15:04 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 15.12 18:36 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
@@ -4101,6 +4161,51 @@ function onAdminView(v){
   if (v === "broadcast") loadBroadcast();
   if (v === "promos") loadPromos();
   if (v === "user") { if (!$("auRes").innerHTML) $("auRes").innerHTML = '<div class="note">' + esc(t("au.hint")) + '</div>'; }
+  if (v === "people") loadPeople();
+}
+// ── Люди: кто в сети, подписки, деньги, баны ──
+const PP = {f: "all", q: "", d: null, timer: 0, qt: 0};
+function ppDemo(){
+  const now = Date.now() / 1000, names = ["Тимур", "Айгерим", "Югослав", "Дана", "Арман", "Олег", "Жанна", "Марат"];
+  const items = names.map((n, i) => ({uid: 8644061320 + i, name: n, username: i % 3 ? n.toLowerCase() + "_" + i : "", online: i < 3, seen: i < 3 ? now - 30 : i < 6 ? now - 3600 * i : 0,
+    loc: i === 1 ? "au" : "kz", sub: i < 6, until: "30.03.2027", devs: i < 6 ? 1 + i % 3 : 0, balance: [0, 250, 1200, 0, 90, 0, 5000, 0][i], paid: [299, 897, 2990, 0, 299, 598, 0, 0][i], joined: now - 86400 * (i + 1), banned: i === 7, admin: false}));
+  const c = {all: items.length, online: 3, sub: 6, banned: 1, money: items.reduce((a, x) => a + x.balance, 0)}; c.offline = 3; c.nosub = 2;
+  const f = {online: x => x.online, offline: x => x.sub && !x.online, sub: x => x.sub, nosub: x => !x.sub, banned: x => x.banned}[PP.f] || (() => true);
+  const q = PP.q.toLowerCase().replace(/^@/, ""), sel = items.filter(x => f(x) && (!q || String(x.uid).includes(q) || x.name.toLowerCase().includes(q) || x.username.includes(q)));
+  return {ok: true, counts: c, total: sel.length, items: sel, at: now};
+}
+async function loadPeople(quiet){
+  clearTimeout(PP.timer);
+  if (!PP.d && !quiet) $("ppBody").innerHTML = '<div class="kpi">' + '<div class="skel" style="height:74px"></div>'.repeat(4) + '</div><div class="skel mt" style="height:300px"></div>';
+  try {
+    PP.d = LIVE ? await api("/api/admin/people?f=" + PP.f + "&q=" + encodeURIComponent(PP.q)) : ppDemo();
+  } catch(e){ if (!PP.d) $("ppBody").innerHTML = '<div class="card c mut">' + esc(e.message) + '</div>'; return; }
+  renderPeople();
+  if (curTab === "admin" && curView.admin === "people") PP.timer = setTimeout(() => loadPeople(true), 30000);  // сами обновляемся, пока открыто
+}
+function renderPeople(){
+  const d = PP.d; if (!d) return;
+  const c = d.counts, had = document.activeElement && document.activeElement.id === "ppQ";
+  const kp = (cls, n, l) => '<div class="kp ' + cls + '"><b>' + num(n) + '</b><span>' + esc(l) + '</span></div>';
+  const chip = (f, l, n) => '<button class="chip' + (PP.f === f ? " on" : "") + '" data-a="ppF" data-x="' + f + '">' + esc(l) + (n != null ? ' <span>' + num(n) + '</span>' : '') + '</button>';
+  let h = '<div class="ppk">' + kp("on", c.online, t("pp.online")) + kp("", c.offline, t("pp.offline")) + kp("", c.all, t("pp.all")) + kp("gold", c.money, t("pp.money")) + '</div>' +
+    '<div class="in ppq"><input id="ppQ" autocomplete="off" placeholder="' + esc(t("pp.ph")) + '" value="' + esc(PP.q) + '"><button class="btn s o" data-a="ppRefresh" aria-label="↻">' + icon("refresh") + '</button></div>' +
+    '<div class="chips ppf">' + chip("all", t("pp.f_all"), c.all) + chip("online", t("pp.f_on"), c.online) + chip("offline", t("pp.f_off"), c.offline) +
+    chip("sub", t("pp.f_sub"), c.sub) + chip("nosub", t("pp.f_nosub"), c.nosub) + chip("banned", t("pp.f_ban"), c.banned) + '</div>';
+  if (!d.items.length) h += '<div class="card c mut mt">' + esc(t("pp.empty")) + '</div>';
+  else h += '<div class="lst mt">' + d.items.map(x => {
+    const st = x.online ? '<span class="ok">● ' + esc(t("pp.f_on")) + (x.loc && locsAll().length > 1 ? " " + (LOC_FLAG[x.loc] || "") : "") + '</span>'
+      : !x.sub ? esc(t("pp.nosub")) : x.seen ? esc(t("dev.seen", {t: ago(x.seen)})) : '<span class="warnc">' + esc(t("dev.never")) + '</span>';
+    return '<button class="li pp" data-a="auOpen" data-x="' + x.uid + '"><span class="avs"><span class="tav">' + letter(x.name || "?") + '</span><span class="dot' + (x.online ? " on" : "") + '"></span></span>' +
+      '<span class="tt"><b>' + esc(x.name || "—") + (x.banned ? ' <span class="chip bad xs">🚫 ' + esc(t("pp.ban")) + '</span>' : '') + (x.username ? ' <span class="mut sm">@' + esc(x.username) + '</span>' : '') + '</b>' +
+      '<span class="sm mut">' + st + (x.sub ? ' · ' + esc(t("pp.devs", {n: x.devs})) + ' · ' + esc(t("pp.until", {d: x.until})) : '') + '</span></span>' +
+      '<span class="pprt"><b>' + money(x.balance) + '</b><span class="mut xs">' + esc(t("pp.paid", {s: money(x.paid)})) + '</span></span></button>';
+  }).join("") + '</div>' + (d.total > d.items.length ? '<div class="note c">' + esc(t("pp.more", {n: num(d.total - d.items.length)})) + '</div>' : '');
+  h += '<div class="mut xs c mt">' + esc(t("pp.upd", {t: fmtTime(d.at)})) + '</div>';
+  $("ppBody").innerHTML = h;
+  const qi = $("ppQ");
+  qi.oninput = () => { PP.q = qi.value.trim(); clearTimeout(PP.qt); PP.qt = setTimeout(() => loadPeople(true), 350); };
+  if (had) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
 }
 async function loadAdmin(){
   if (!ADM) $("admBody").innerHTML = hrow(t("adm.title")) + '<div class="kpi">' + '<div class="skel" style="height:74px"></div>'.repeat(4) + '</div>';
@@ -4143,7 +4248,7 @@ function renderAdmin(){
   h += tile("admin/payouts", "card", "gold", t("adm.payouts"), A.payouts.count ? t("adm.payouts_s", {n: A.payouts.count, s: money(A.payouts.sum)}) : t("adm.payouts_0"), A.payouts.count) +
        tile("admin/broadcast", "megaphone", "", t("adm.broadcast"), t("adm.broadcast_s")) +
        tile("admin/promos", "tag", "green", t("adm.promos"), t("adm.promos_s")) +
-       tile("admin/user", "search", "blue", t("adm.users"), t("adm.users_s")) +
+       tile("admin/people", "user", "blue", t("pp.title"), t("pp.tile_s")) +
        tile("help/sup", "chat", "", t("adm.support"), S.support.waiting ? t("adm.waiting", {n: S.support.waiting}) : t("adm.all_answered"), S.support.waiting);
   const sv = A.server || {};
   h += '<div class="mut xs c mt">' + esc(t("adm.server", {s: sv.ok ? t("srv.ok") : t("srv.down"), l: sv.load == null ? "—" : sv.load + "%", o: sv.online == null ? "—" : sv.online})) + '</div>';
@@ -4196,13 +4301,49 @@ let AU = null;
 function renderUser(){
   const u = AU; if (!u) return;
   $("auRes").innerHTML = '<div class="card"><div class="rowl"><span class="av">' + esc((u.name || "?")[0]) + '</span><div class="grow col"><b>' + esc(u.name || "—") + (u.username ? ' <span class="mut sm">@' + esc(u.username) + '</span>' : '') + (u.is_partner ? ' <span class="chip gold">' + icon("crown") + esc(t("au.partner")) + '</span>' : '') + '</b><span class="mut sm">ID ' + u.id +
-    (u.joined ? ' · ' + esc(t("prof.since", {d: fmtShort(u.joined)})) : '') + (u.lang ? ' · ' + esc(u.lang.toUpperCase()) : '') + '</span></div></div>' +
-    '<div class="kv"><div><span>' + esc(t("wal.balance")) + '</span><b>' + money(u.balance) + '</b></div><div><span>' + esc(t("ref.avail")) + '</span><b>' + money(u.partner) + '</b></div><div><span>' + esc(t("ref.invited")) + '</span><b>' + u.invited + '</b></div></div>' +
+    (u.joined ? ' · ' + esc(t("prof.since", {d: fmtShort(u.joined)})) : '') + (u.lang ? ' · ' + esc(u.lang.toUpperCase()) : '') + '</span>' +
+    '<span class="sm">' + (u.online ? '<span class="ok">● ' + esc(t("dev.online")) + '</span>' : '<span class="mut">' + esc(t("pp.offline_one")) + '</span>') + (u.banned ? ' · <span class="chip bad xs">🚫 ' + esc(t("pp.ban")) + '</span>' : '') + '</span></div></div>' +
+    '<div class="kv k2"><div><span>' + esc(t("wal.balance")) + '</span><b>' + money(u.balance) + '</b></div><div><span>' + esc(t("ref.avail")) + '</span><b>' + money(u.partner) + '</b></div><div><span>' + esc(t("ref.invited")) + '</span><b>' + u.invited + '</b></div><div><span>' + esc(t("pp.paid_all")) + '</span><b>' + money(u.paid || 0) + '</b></div></div>' +
     '<div class="grid mt"><button class="btn s" data-a="auCredit">' + icon("wallet") + esc(t("au.credit")) + '</button><button class="btn o s" data-a="auDays">' + icon("gift") + esc(t("au.days")) + '</button></div>' +
-    '<button class="btn ' + (u.is_partner ? "d" : "o") + ' s mt" style="width:100%" data-a="auPartner">' + icon("crown") + esc(t(u.is_partner ? "au.unmake_p" : "au.make_p")) + '</button></div>' +
+    '<button class="btn ' + (u.is_partner ? "d" : "o") + ' s mt" style="width:100%" data-a="auPartner">' + icon("crown") + esc(t(u.is_partner ? "au.unmake_p" : "au.make_p")) + '</button>' +
+    '<div class="grid mt"><button class="btn o s" data-a="auChat">' + icon("chat") + esc(t("pp.chat")) + '</button>' + banBtn(u) + '</div></div>' +
     '<h2>' + esc(t("dev.title")) + '</h2>' + (u.devices.length ? '<div class="lst">' + u.devices.map(d => '<div class="li"><span class="ti sm gray">' + icon(d.free ? "plus" : "key") + '</span><span class="tt"><b class="mono">' + esc(d.free ? t("dev.free") : d.key) + '</b><span class="mut sm">' + esc(d.name || "") + ' ' + esc(t("dev.until", {d: d.until})) + (d.pushed || d.free ? '' : ' · ' + esc(t("dev.pending"))) +
       (d.free ? '' : ' · ' + esc(d.seen ? t("dev.seen", {t: ago(d.seen)}) + (d.seen_loc ? " " + (LOC_FLAG[d.seen_loc] || "") : "") : t("dev.never"))) + '</span></span></div>').join("") + '</div>' : '<div class="card c mut">' + esc(t("dev.none")) + '</div>') +
     '<h2>' + esc(t("wal.history")) + '</h2>' + (u.ops.length ? '<div class="lst">' + u.ops.map(o => '<div class="li"><span class="tt"><b>' + esc(opTitle(o)) + '</b><span class="mut sm">' + esc(fmtShort(o.ts) + " " + fmtTime(o.ts)) + '</span></span>' + amountHtml(o) + '</div>').join("") + '</div>' : '<div class="card c mut">' + esc(t("wal.empty")) + '</div>');
+}
+
+// Бан в чате поддержки: первое нажатие — «Точно?», второе — блокируем (без всплывающих окон)
+const banBtn = u => u.admin || u.id === S.uid ? '<span></span>' : u.banned
+  ? '<button class="btn o s" data-a="auBan" data-x="' + u.id + '" data-ban="0">' + icon("check") + esc(t("pp.unban")) + '</button>'
+  : '<button class="btn d s" data-a="auBan" data-x="' + u.id + '" data-ban="1">🚫 ' + esc(t("pp.ban_do")) + '</button>';
+async function doBan(btn){
+  const ban = btn.dataset.ban === "1", who = +btn.dataset.x;
+  if (ban && !btn.dataset.armed) { btn.dataset.armed = "1"; btn.innerHTML = esc(t("pp.ban_sure")); H.sel(); setTimeout(() => { if (btn.isConnected && btn.dataset.armed) { delete btn.dataset.armed; btn.innerHTML = "🚫 " + esc(t("pp.ban_do")); } }, 4000); return; }
+  await run(btn, async () => {
+    if (LIVE) await api("/api/admin/ban", {uid: who, ban});
+    if (AU && AU.id === who) AU.banned = ban;
+    if (SUP.mode === "admin" && SUP.uid == who) { SUP.banned = ban; chatHead(); }
+    if (PP.d) { const x = PP.d.items.find(i => i.uid === who); if (x) { x.banned = ban; PP.d.counts.banned += ban ? 1 : -1; } }
+    toast(t(ban ? "pp.banned_ok" : "pp.unbanned_ok"));
+    if (curTab === "admin" && curView.admin === "user") renderUser();
+    if ($("sheet").classList.contains("on") && $("sheetIn").querySelector("[data-a=auBan]")) chatAdmSheet();
+  });
+}
+// В чате с клиентом: кнопка 👤 — коротко о человеке и бан
+async function chatAdmSheet(){
+  const who = SUP.uid;
+  sheet('<h2>' + esc(SUP.name || t("sup.client")) + '</h2><div class="pload on" style="height:120px"><div class="ring"></div></div>');
+  try {
+    AU = LIVE ? await api("/api/admin/user?q=" + encodeURIComponent(who)) : {id: +who, name: SUP.name, username: SUP.user, balance: 250, partner: 0, invited: 0, paid: 897, online: true, banned: !!SUP.banned, devices: [{key: "keyDemo", until: "30.03.2027", seen: Date.now() / 1000 - 40}], ops: []};
+  } catch(e){ closeSheet(); return toast(e.message, true); }
+  if (SUP.mode !== "admin" || SUP.uid != who) return;
+  const u = AU, until = (u.devices || []).map(d => d.until).filter(Boolean).sort().pop();
+  sheet('<h2>' + esc(u.name || "—") + (u.username ? ' <span class="mut sm">@' + esc(u.username) + '</span>' : '') + '</h2>' +
+    '<div class="mut sm">ID ' + u.id + ' · ' + (u.online ? '<span class="ok">● ' + esc(t("dev.online")) + '</span>' : esc(t("pp.offline_one"))) + (u.banned ? ' · <span class="chip bad xs">🚫 ' + esc(t("pp.ban")) + '</span>' : '') + '</div>' +
+    '<div class="kv k2 mt"><div><span>' + esc(t("wal.balance")) + '</span><b>' + money(u.balance) + '</b></div><div><span>' + esc(t("pp.paid_all")) + '</span><b>' + money(u.paid || 0) + '</b></div>' +
+    '<div><span>' + esc(t("dev.title")) + '</span><b>' + (u.devices || []).filter(d => !d.free).length + '</b></div><div><span>' + esc(t("pp.sub")) + '</span><b>' + esc(until ? t("pp.until", {d: until}) : "—") + '</b></div></div>' +
+    '<div class="grid mt2"><button class="btn o s" data-a="auCard">' + icon("user") + esc(t("pp.card")) + '</button>' + banBtn(u) + '</div>' +
+    '<div class="note mt">' + esc(t("pp.ban_note")) + '</div>');
 }
 
 // ═══════════════════════ Действия ═══════════════════════
@@ -4459,6 +4600,12 @@ const ACT = {
     if (!btn.dataset.sure) { btn.dataset.sure = "1"; btn.style.borderColor = "var(--bad)"; btn.style.color = "var(--bad)"; return toast(t("pr.del_sure")); }
     PROMOS = LIVE ? (await api("/api/admin/promo", {action: "delete", code: btn.dataset.x})).promos : PROMOS.filter(p => p.code !== btn.dataset.x); renderPromos();
   }),
+  ppF: el => { PP.f = el.dataset.x; H.sel(); loadPeople(true); },
+  ppRefresh: btn => run(btn, () => loadPeople(true)),
+  auBan: btn => doBan(btn),
+  auChat: () => { if (!AU) return; SUP.mode = "admin"; SUP.uid = AU.id; SUP.name = AU.name || ""; SUP.user = AU.username || ""; SUP.banned = AU.banned; show("help", "chat"); },
+  auCard: () => { closeSheet(); $("auQ").value = String(AU.id); show("admin", "user"); renderUser(); },
+  chatAdm: () => chatAdmSheet(),
   auOpen: btn => run(btn, async () => {
     AU = LIVE ? await api("/api/admin/user?q=" + encodeURIComponent(btn.dataset.x)) : {id: +btn.dataset.x, name: "Тимур", username: "timur", joined: Date.now() / 1000 - 86400 * 3, lang: "ru", balance: 0, partner: 0, invited: 0, devices: [], ops: []};
     $("auQ").value = String(btn.dataset.x); show("admin", "user"); renderUser();
@@ -4535,7 +4682,7 @@ function updateSendBtn(){ $("sendBtn").disabled = SUP.busy || $("msgIn").disable
 function autosize(){ const x = $("msgIn"); x.style.height = "auto"; x.style.height = Math.min(130, x.scrollHeight) + "px"; }
 function clearImg(){ SUP.img = null; $("prev").hidden = true; $("prevImg").removeAttribute("src"); updateSendBtn(); }
 function applyChat(d, force){
-  if (SUP.mode === "admin") { SUP.name = d.name || SUP.name; SUP.user = d.username || ""; chatHead(); supStatus(d.online); renderMsgs(d.msgs || [], force); setComposer(true, ""); return; }
+  if (SUP.mode === "admin") { SUP.name = d.name || SUP.name; SUP.user = d.username || ""; SUP.banned = !!d.banned; chatHead(); supStatus(d.online); renderMsgs(d.msgs || [], force); setComposer(true, ""); return; }
   supStatus(d.online, d.wait);
   const msgs = d.msgs || [], last = msgs[msgs.length - 1];
   Object.assign(S.support, {unread: 0, left: d.left, limit: d.limit, last: last ? {text: last.text || "📷", from: last.from} : null});
@@ -4546,7 +4693,8 @@ function chatHead(){
   const adm = SUP.mode === "admin";
   $("chatAva").hidden = adm; $("chatLetter").hidden = !adm; $("chatDot").hidden = adm; $("chatSt").hidden = adm; $("chatWho").hidden = !adm;
   $("chatTitle").textContent = adm ? (SUP.name || t("sup.client")) : t("sup.title");
-  if (adm) { $("chatLetter").innerHTML = letter(SUP.name); $("chatWho").textContent = (SUP.user ? "@" + SUP.user + " · " : "") + "ID " + SUP.uid; }
+  $("chatAdm").hidden = !adm;
+  if (adm) { $("chatLetter").innerHTML = letter(SUP.name); $("chatWho").textContent = (SUP.banned ? "🚫 " + t("pp.ban") + " · " : "") + (SUP.user ? "@" + SUP.user + " · " : "") + "ID " + SUP.uid; }
   $("msgIn").placeholder = adm ? t("sup.reply_ph") : t("sup.msg_ph");
   supStatus(S.support.online);
 }
