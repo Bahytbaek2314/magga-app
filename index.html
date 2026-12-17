@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="17.12 21:23">
+<meta name="magga-build" content="17.12 23:15">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -924,7 +924,7 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
         <div id="prList"></div>
       </div>
       <div class="view" data-v="people">
-        <div class="hrow"><h1 data-t="pp.title"></h1><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div>
+        <div class="hrow"><h1 data-t="ppl.title"></h1><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div>
         <div id="ppBody"></div>
       </div>
       <div class="view" data-v="user">
@@ -982,9 +982,9 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>3.1. Исполнитель предоставляет Пользователю доступ к Сервису на оплаченный срок и для оплаченного количества устройств, а Пользователь оплачивает доступ по тарифам Исполнителя.</p>
   <p>3.2. Доступ выдаётся в виде Ключей в боте и Кабинете. Один Ключ предназначен для одного устройства.</p>
   <h2>4. Тарифы и подписка</h2>
-  <p>4.1. Цены указаны в российских рублях за одно устройство:</p>
+  <p>4.1. Цены указаны в российских рублях за подписку; в цену входят <span data-s="incl"></span> устройства:</p>
   <table><thead><tr><th>Срок</th><th>Цена</th></tr></thead><tbody data-prices></tbody></table>
-  <p>4.2. Каждое следующее устройство на той же подписке — плюс <b data-s="extra"></b> ₽ к цене тарифа, всего до <span data-s="maxdev"></span> устройств. Устройство можно добавить и позже: за <span data-s="extra"></span> ₽ на оставшийся срок подписки.</p>
+  <p>4.2. Каждое следующее устройство сверх входящих в цену — плюс <b data-s="extra"></b> ₽ к цене тарифа, всего до <span data-s="maxdev"></span> устройств. Устройство можно добавить и позже: за <span data-s="extra"></span> ₽ на оставшийся срок подписки.</p>
   <p>4.3. Пробный период — <span data-s="trialdays"></span> для одного устройства за <span data-s="trialprice"></span> ₽, один раз на одного Пользователя, в том числе после удаления и повторного создания аккаунта.</p>
   <p>4.4. <b>Подписка не продлевается автоматически</b>: деньги никогда не списываются без действия Пользователя. Продление добавляет оплаченный срок ко всем действующим Ключам Пользователя, Ключи при этом не меняются. За 3 дня и за сутки до окончания срока бот присылает напоминание.</p>
   <p>4.5. Пользователь может отключить устройство в Кабинете: Ключ перестаёт работать, а оплаченное место сохраняется до конца срока, и на него можно подключить другое устройство.</p>
@@ -1046,9 +1046,9 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   <p>3.1. The Provider gives the User access to the Service for the paid period and number of devices; the User pays according to the Provider's prices.</p>
   <p>3.2. Access is given as Keys in the bot and Cabinet. One Key is for one device.</p>
   <h2>4. Plans and subscription</h2>
-  <p>4.1. Prices are in Russian rubles per device:</p>
+  <p>4.1. Prices are in Russian rubles per subscription; the price includes <span data-s="incl"></span> devices:</p>
   <table><thead><tr><th>Period</th><th>Price</th></tr></thead><tbody data-prices></tbody></table>
-  <p>4.2. Each additional device on the same subscription costs <b data-s="extra"></b> ₽ extra, up to <span data-s="maxdev"></span> devices. A device can also be added later for <span data-s="extra"></span> ₽ for the remaining period.</p>
+  <p>4.2. Each device beyond those included costs <b data-s="extra"></b> ₽ extra, up to <span data-s="maxdev"></span> devices. A device can also be added later for <span data-s="extra"></span> ₽ for the remaining period.</p>
   <p>4.3. The trial is <span data-s="trialdays"></span> for one device for <span data-s="trialprice"></span> ₽, once per User, including after deleting and re-creating an account.</p>
   <p>4.4. <b>Subscriptions do not renew automatically</b>: money is never charged without the User's action. A renewal adds the paid period to all of the User's active Keys; the Keys stay the same. The bot sends reminders 3 days and 1 day before the end.</p>
   <p>4.5. The User can disconnect a device in the Cabinet: its Key stops working, while the paid slot remains until the end of the period and another device can be connected to it.</p>
@@ -1688,7 +1688,7 @@ const L = {
 "co.base": ["без скидки", "жеңілдіксіз", "no discount"],
 "co.per_month": ["{p}/мес", "{p}/ай", "{p}/mo"],
 "co.devices": ["Устройства", "Құрылғылар", "Devices"],
-"co.devices_s": ["каждое следующее +{p} ₽, до {n}", "әр келесісі +{p} ₽, {n} дейін", "each extra +{p} ₽, up to {n}"],
+"co.devices_s": ["{i} входят в цену, каждое следующее +{p} ₽, до {n}", "{i} бағаға кіреді, әр келесісі +{p} ₽, {n} дейін", "{i} included, each extra +{p} ₽, up to {n}"],
 "co.promo_q": ["Есть промокод?", "Промокод бар ма?", "Have a promo code?"],
 "co.promo_ph": ["Введите промокод", "Промокодты енгізіңіз", "Enter a promo code"],
 "co.promo_ok": ["Промокод {c}: скидка {p}%", "{c} промокоды: {p}% жеңілдік", "Promo {c}: {p}% off"],
@@ -1947,7 +1947,7 @@ const L = {
 "faq.nowork": ["VPN включён, но интернет не работает", "VPN қосулы, бірақ интернет жоқ", "VPN is on but there's no internet"],
 "faq.nowork_a": ["Откройте «Помощь» → «Не подключается?» — кабинет за минуту проверит, видит ли сервер ваше устройство, и подскажет, что делать. Чаще всего помогает сменить интернет (Wi-Fi ↔ мобильный) или страну сервера. Убедитесь, что подписка активна, и выключите другие VPN. Не помогло — напишите в чат поддержки.", "«Көмек» → «Қосылмай тұр ма?» ашыңыз — кабинет сервер құрылғыңызды көретінін бір минутта тексеріп, не істеу керегін айтады. Көбіне интернетті (Wi-Fi ↔ мобильді) немесе сервер елін ауыстыру көмектеседі. Жазылымның белсенді екеніне көз жеткізіп, басқа VPN-дерді өшіріңіз. Көмектеспесе — қолдау чатына жазыңыз.", "Open Help → “Won't connect?” — the cabinet checks in a minute whether the server sees your device and tells you what to do. Switching networks (Wi-Fi ↔ mobile) or the server country helps most often. Make sure your subscription is active and turn off other VPNs. Still stuck? Message support."],
 "faq.devices": ["Сколько устройств можно подключить?", "Қанша құрылғы қосуға болады?", "How many devices can I connect?"],
-"faq.devices_a": ["Один ключ — одно устройство. При покупке выберите нужное число устройств (до {m}), каждое следующее +{e} ₽. Позже можно добавить устройство в «Устройствах» — тоже за {e} ₽ на оставшийся срок.", "Бір кілт — бір құрылғы. Сатып алғанда құрылғы санын таңдаңыз ({m} дейін), әр келесісі +{e} ₽. Кейін «Құрылғыларда» қалған мерзімге {e} ₽-ге құрылғы қосуға болады.", "One key — one device. Choose how many devices you need when buying (up to {m}), each extra +{e} ₽. Later you can add a device in Devices — also {e} ₽ for the remaining period."],
+"faq.devices_a": ["В любую подписку входят 2 устройства — например, телефон и компьютер. Нужно больше — при покупке выберите число устройств (до {m}), каждое следующее +{e} ₽. Позже можно добавить устройство в «Устройствах» — тоже за {e} ₽ на оставшийся срок. Один ключ — одно устройство.", "Кез келген жазылымға 2 құрылғы кіреді — мысалы, телефон мен компьютер. Көбірек керек болса — сатып алғанда құрылғы санын таңдаңыз ({m} дейін), әр келесісі +{e} ₽. Кейін «Құрылғылар» бөлімінде құрылғы қосуға болады — қалған мерзімге {e} ₽. Бір кілт — бір құрылғы.", "Every subscription includes 2 devices — say, a phone and a computer. Need more? Pick the number of devices when buying (up to {m}), each extra +{e} ₽. You can add a device later in Devices — also {e} ₽ for the remaining period. One key — one device."],
 "faq.renew": ["Как продлить? Ключи поменяются?", "Қалай ұзартамын? Кілттер өзгере ме?", "How do I renew? Will my keys change?"],
 "faq.renew_a": ["Нажмите «Продлить» на главной или в «Устройствах». Срок добавится ко всем действующим ключам — ключи прежние, в приложении ничего менять не нужно. За 3 дня и за сутки до конца бот напомнит.", "Басты бетте немесе «Құрылғыларда» «Ұзарту» басыңыз. Мерзім барлық белсенді кілттерге қосылады — кілттер сол күйі, қолданбада ештеңе өзгертпеңіз. Аяқталуға 3 күн және бір тәулік қалғанда бот еске салады.", "Tap Renew on Home or in Devices. The time is added to all active keys — they stay the same, nothing to change in the app. The bot reminds you 3 days and 1 day before the end."],
 "faq.phone": ["Сменил телефон — что делать?", "Телефонды ауыстырдым — не істеймін?", "I changed my phone — what now?"],
@@ -2280,38 +2280,38 @@ const L = {
 "adm.conn_hint": ["Через 30 минут после выдачи ключа бот сам предлагает человеку проверку. Нажмите на человека — откроется его карточка.", "Кілт берілгеннен кейін 30 минуттан соң бот адамға тексеруді өзі ұсынады. Адамды басыңыз — оның картасы ашылады.", "30 minutes after a key is issued, the bot offers the person a check. Tap a person to open their card."],
 "adm.nudged": ["напомнили", "еске салдық", "reminded"],
 // ── Админ: люди, бан в чате ──
-"pp.title": ["Люди", "Адамдар", "People"],
-"pp.tile_s": ["Кто в сети, подписки, деньги, баны", "Кім желіде, жазылым, ақша, бандар", "Who's online, subscriptions, money, bans"],
-"pp.online": ["в сети сейчас", "қазір желіде", "online now"],
-"pp.offline": ["с подпиской, не в сети", "жазылымы бар, желіде емес", "subscribed, offline"],
-"pp.all": ["всего в боте", "боттағы барлығы", "total in the bot"],
-"pp.money": ["на балансах у людей", "адамдардың балансында", "on people's balances"],
-"pp.ph": ["Имя, @ник или ID", "Аты, @ник немесе ID", "Name, @username or ID"],
-"pp.f_all": ["Все", "Барлығы", "All"],
-"pp.f_on": ["В сети", "Желіде", "Online"],
-"pp.f_off": ["Не в сети", "Желіде емес", "Offline"],
-"pp.f_sub": ["С подпиской", "Жазылыммен", "Subscribed"],
-"pp.f_nosub": ["Без подписки", "Жазылымсыз", "No subscription"],
-"pp.f_ban": ["🚫 Бан", "🚫 Бан", "🚫 Banned"],
-"pp.empty": ["Никого не нашли", "Ешкім табылмады", "Nobody found"],
-"pp.nosub": ["без подписки", "жазылымсыз", "no subscription"],
-"pp.ban": ["бан", "бан", "banned"],
-"pp.devs": ["{n} устр.", "{n} құрылғы", "{n} dev."],
-"pp.until": ["до {d}", "{d} дейін", "until {d}"],
-"pp.paid": ["пополнил {s}", "толтырды {s}", "paid {s}"],
-"pp.paid_all": ["Пополнил всего", "Барлығы толтырды", "Paid in total"],
-"pp.more": ["И ещё {n} — уточните поиск", "Тағы {n} — іздеуді нақтылаңыз", "{n} more — refine the search"],
-"pp.upd": ["Обновлено в {t} · само обновляется раз в 30 секунд", "{t} жаңартылды · 30 секунд сайын өзі жаңарады", "Updated at {t} · refreshes every 30 seconds"],
-"pp.offline_one": ["не в сети", "желіде емес", "offline"],
-"pp.chat": ["Написать", "Жазу", "Message"],
-"pp.card": ["Карточка", "Карта", "Profile"],
-"pp.sub": ["Подписка", "Жазылым", "Subscription"],
-"pp.ban_do": ["Бан в чате", "Чатта бан", "Ban in chat"],
-"pp.ban_sure": ["Точно забанить? Нажмите ещё раз", "Шынымен бан ба? Тағы басыңыз", "Sure? Tap again to ban"],
-"pp.unban": ["Снять бан", "Банды алу", "Unban"],
-"pp.banned_ok": ["Заблокирован в чате — ему пришло сообщение", "Чатта бұғатталды — оған хабар кетті", "Banned in chat — they were notified"],
-"pp.unbanned_ok": ["Бан снят — чат снова открыт", "Бан алынды — чат қайта ашық", "Unbanned — the chat is open again"],
-"pp.ban_note": ["Бан закрывает только чат поддержки: подписка и VPN у человека работают.", "Бан тек қолдау чатын жабады: адамның жазылымы мен VPN-і жұмыс істейді.", "A ban only closes the support chat: the person's subscription and VPN keep working."],
+"ppl.title": ["Люди", "Адамдар", "People"],
+"ppl.tile_s": ["Кто в сети, подписки, деньги, баны", "Кім желіде, жазылым, ақша, бандар", "Who's online, subscriptions, money, bans"],
+"ppl.online": ["в сети сейчас", "қазір желіде", "online now"],
+"ppl.offline": ["с подпиской, не в сети", "жазылымы бар, желіде емес", "subscribed, offline"],
+"ppl.all": ["всего в боте", "боттағы барлығы", "total in the bot"],
+"ppl.money": ["на балансах у людей", "адамдардың балансында", "on people's balances"],
+"ppl.ph": ["Имя, @ник или ID", "Аты, @ник немесе ID", "Name, @username or ID"],
+"ppl.f_all": ["Все", "Барлығы", "All"],
+"ppl.f_on": ["В сети", "Желіде", "Online"],
+"ppl.f_off": ["Не в сети", "Желіде емес", "Offline"],
+"ppl.f_sub": ["С подпиской", "Жазылыммен", "Subscribed"],
+"ppl.f_nosub": ["Без подписки", "Жазылымсыз", "No subscription"],
+"ppl.f_ban": ["🚫 Бан", "🚫 Бан", "🚫 Banned"],
+"ppl.empty": ["Никого не нашли", "Ешкім табылмады", "Nobody found"],
+"ppl.nosub": ["без подписки", "жазылымсыз", "no subscription"],
+"ppl.ban": ["бан", "бан", "banned"],
+"ppl.devs": ["{n} устр.", "{n} құрылғы", "{n} dev."],
+"ppl.until": ["до {d}", "{d} дейін", "until {d}"],
+"ppl.paid": ["пополнил {s}", "толтырды {s}", "paid {s}"],
+"ppl.paid_all": ["Пополнил всего", "Барлығы толтырды", "Paid in total"],
+"ppl.more": ["И ещё {n} — уточните поиск", "Тағы {n} — іздеуді нақтылаңыз", "{n} more — refine the search"],
+"ppl.upd": ["Обновлено в {t} · само обновляется раз в 30 секунд", "{t} жаңартылды · 30 секунд сайын өзі жаңарады", "Updated at {t} · refreshes every 30 seconds"],
+"ppl.offline_one": ["не в сети", "желіде емес", "offline"],
+"ppl.chat": ["Написать", "Жазу", "Message"],
+"ppl.card": ["Карточка", "Карта", "Profile"],
+"ppl.sub": ["Подписка", "Жазылым", "Subscription"],
+"ppl.ban_do": ["Бан в чате", "Чатта бан", "Ban in chat"],
+"ppl.ban_sure": ["Точно забанить? Нажмите ещё раз", "Шынымен бан ба? Тағы басыңыз", "Sure? Tap again to ban"],
+"ppl.unban": ["Снять бан", "Банды алу", "Unban"],
+"ppl.banned_ok": ["Заблокирован в чате — ему пришло сообщение", "Чатта бұғатталды — оған хабар кетті", "Banned in chat — they were notified"],
+"ppl.unbanned_ok": ["Бан снят — чат снова открыт", "Бан алынды — чат қайта ашық", "Unbanned — the chat is open again"],
+"ppl.ban_note": ["Бан закрывает только чат поддержки: подписка и VPN у человека работают.", "Бан тек қолдау чатын жабады: адамның жазылымы мен VPN-і жұмыс істейді.", "A ban only closes the support chat: the person's subscription and VPN keep working."],
 // ── Обход блокировок (AmneziaWG) ──
 "awg.loc_s": ["Для каждой страны — свой файл. В AmneziaWG добавьте нужные и включайте один из них.", "Әр елге — өз файлы. AmneziaWG-қа керектерін қосып, біреуін қосыңыз.", "Each country has its own file. Add the ones you need to AmneziaWG and turn one on."],
 "awg.m_wg": ["Обычный", "Қарапайым", "Regular"],
@@ -2629,7 +2629,7 @@ let S = {
   id: 0, name: "", admin: false, lang: "", balance: 0, invited: 0, partner: 0, partner_hold: 0, paid_out: 0, ref_total: 0, payout_pending: null, withdraw_min: 150,
   ref_pct: 25, ref_days: 5, ref_days_got: 0, ref_bank: 0, is_partner: false, pship: {status: ""}, partner_admin: false, partner_apps: 0,
   free_used: false, history: [], ops: [], keys: [], devices: [], gifts: [], wheel: {can: false, next: 0, sub: false, prizes: [0, 1, 2, 3, 7], last: null, won: 0},
-  achievements: [], days_total: 0, joined: 0, ref_link: "", bot: CFG.bot, prices: {30: 299, 90: 799, 180: 1599, 360: 2999}, extra_device: 90, max_devices: 10,
+  achievements: [], days_total: 0, joined: 0, ref_link: "", bot: CFG.bot, prices: {30: 299, 90: 799, 180: 1599, 360: 2999}, extra_device: 90, max_devices: 10, devices_in_price: 2,
   topups: [100, 300, 500, 1000], topup_min: 10, topup_max: 20000, trial: {days: 7, price: 10, devices: 1}, card: false, downloads: {android: null, windows: null},
   support: {online: false, wait: "", unread: 0, waiting: 0, last: null, left: 3, limit: 3, email: SELLER.email}, payouts_waiting: 0,
 };
@@ -3790,9 +3790,10 @@ document.addEventListener("visibilitychange", () => fixVis(document.hidden));
 if (tg && tg.onEvent) { try { tg.onEvent("activated", () => fixVis(false)); tg.onEvent("deactivated", () => fixVis(true)); } catch(e){} }
 
 // ═══════════════════════ Оформление: покупка, продление, подарок ═══════════════════════
-const CO = { mode: "buy", days: 30, devs: 1, promo: null, back: null };
-const priceOf = (d, n) => (S.prices[d] || 0) + (n - 1) * S.extra_device;
-function coDevs(){ return CO.mode === "renew" ? Math.max(1, active().length) : CO.devs; }
+const CO = { mode: "buy", days: 30, devs: 2, promo: null, back: null };
+const inPrice = () => Number(S.devices_in_price) || 1;  // сколько устройств уже входит в цену подписки
+const priceOf = (d, n) => (S.prices[d] || 0) + Math.max(0, n - inPrice()) * S.extra_device;
+function coDevs(){ return CO.mode === "renew" ? Math.max(inPrice(), active().length) : Math.max(inPrice(), CO.devs); }
 function coFull(){ return priceOf(CO.days, coDevs()); }
 function coTotal(){ const f = coFull(); return S.admin ? 0 : CO.promo && CO.mode !== "gift" ? f - Math.floor(f * CO.promo.pct / 100) : f; }
 function coShort(){ return Math.max(0, coTotal() - (Number(S.balance) || 0)); }
@@ -3802,6 +3803,7 @@ function openCheckout(mode, from){
   CO.back = from || [curTab, curView[curTab]];
   if (CO.back[0] === "plans" && CO.back[1] === "checkout") CO.back = ["plans", "list"];
   if (CO.mode === "gift") CO.promo = null;
+  CO.devs = Math.max(CO.devs, inPrice());
   show("plans", "checkout");
 }
 function renderCheckout(){
@@ -3822,7 +3824,7 @@ function renderCheckout(){
   const fs = foSubSpins(CO.days), u = foUntil();
   $("coFo").hidden = !fs;
   $("coFo").innerHTML = fs ? '<span>🎰</span><span>' + esc(t("fo.co_strip", {s: spinsTxt(fs)}) + (u ? " · " + u : "")) + '</span>' : "";
-  $("coDevs").innerHTML = CO.mode === "renew" ? "" : '<div class="card flat mt"><div class="row"><div class="col"><b>' + esc(t("co.devices")) + '</b><span class="mut sm">' + esc(t("co.devices_s", {p: S.extra_device, n: S.max_devices})) + '</span></div>' +
+  $("coDevs").innerHTML = CO.mode === "renew" ? "" : '<div class="card flat mt"><div class="row"><div class="col"><b>' + esc(t("co.devices")) + '</b><span class="mut sm">' + esc(t("co.devices_s", {i: inPrice(), p: S.extra_device, n: S.max_devices})) + '</span></div>' +
     '<div class="step"><button data-a="coDev" data-x="-1" data-tl="a.less">' + icon("minus") + '</button><b>' + CO.devs + '</b><button data-a="coDev" data-x="1" data-tl="a.more">' + icon("plus") + '</button></div></div></div>';
   $("coGiftNote").hidden = CO.mode !== "gift";
   $("coPromo").hidden = CO.mode === "gift" || S.admin;
@@ -4208,7 +4210,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 17.12 21:23 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 17.12 23:15 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
@@ -4248,20 +4250,20 @@ function renderPeople(){
   const c = d.counts, had = document.activeElement && document.activeElement.id === "ppQ";
   const kp = (cls, n, l) => '<div class="kp ' + cls + '"><b>' + num(n) + '</b><span>' + esc(l) + '</span></div>';
   const chip = (f, l, n) => '<button class="chip' + (PP.f === f ? " on" : "") + '" data-a="ppF" data-x="' + f + '">' + esc(l) + (n != null ? ' <span>' + num(n) + '</span>' : '') + '</button>';
-  let h = '<div class="ppk">' + kp("on", c.online, t("pp.online")) + kp("", c.offline, t("pp.offline")) + kp("", c.all, t("pp.all")) + kp("gold", c.money, t("pp.money")) + '</div>' +
-    '<div class="in ppq"><input id="ppQ" autocomplete="off" placeholder="' + esc(t("pp.ph")) + '" value="' + esc(PP.q) + '"><button class="btn s o" data-a="ppRefresh" aria-label="↻">' + icon("refresh") + '</button></div>' +
-    '<div class="chips ppf">' + chip("all", t("pp.f_all"), c.all) + chip("online", t("pp.f_on"), c.online) + chip("offline", t("pp.f_off"), c.offline) +
-    chip("sub", t("pp.f_sub"), c.sub) + chip("nosub", t("pp.f_nosub"), c.nosub) + chip("banned", t("pp.f_ban"), c.banned) + '</div>';
-  if (!d.items.length) h += '<div class="card c mut mt">' + esc(t("pp.empty")) + '</div>';
+  let h = '<div class="ppk">' + kp("on", c.online, t("ppl.online")) + kp("", c.offline, t("ppl.offline")) + kp("", c.all, t("ppl.all")) + kp("gold", c.money, t("ppl.money")) + '</div>' +
+    '<div class="in ppq"><input id="ppQ" autocomplete="off" placeholder="' + esc(t("ppl.ph")) + '" value="' + esc(PP.q) + '"><button class="btn s o" data-a="ppRefresh" aria-label="↻">' + icon("refresh") + '</button></div>' +
+    '<div class="chips ppf">' + chip("all", t("ppl.f_all"), c.all) + chip("online", t("ppl.f_on"), c.online) + chip("offline", t("ppl.f_off"), c.offline) +
+    chip("sub", t("ppl.f_sub"), c.sub) + chip("nosub", t("ppl.f_nosub"), c.nosub) + chip("banned", t("ppl.f_ban"), c.banned) + '</div>';
+  if (!d.items.length) h += '<div class="card c mut mt">' + esc(t("ppl.empty")) + '</div>';
   else h += '<div class="lst mt">' + d.items.map(x => {
-    const st = x.online ? '<span class="ok">● ' + esc(t("pp.f_on")) + (x.loc && locsAll().length > 1 ? " " + (LOC_FLAG[x.loc] || "") : "") + '</span>'
-      : !x.sub ? esc(t("pp.nosub")) : x.seen ? esc(t("dev.seen", {t: ago(x.seen)})) : '<span class="warnc">' + esc(t("dev.never")) + '</span>';
+    const st = x.online ? '<span class="ok">● ' + esc(t("ppl.f_on")) + (x.loc && locsAll().length > 1 ? " " + (LOC_FLAG[x.loc] || "") : "") + '</span>'
+      : !x.sub ? esc(t("ppl.nosub")) : x.seen ? esc(t("dev.seen", {t: ago(x.seen)})) : '<span class="warnc">' + esc(t("dev.never")) + '</span>';
     return '<button class="li pp" data-a="auOpen" data-x="' + x.uid + '"><span class="avs"><span class="tav">' + letter(x.name || "?") + '</span><span class="dot' + (x.online ? " on" : "") + '"></span></span>' +
-      '<span class="tt"><b>' + esc(x.name || "—") + (x.banned ? ' <span class="chip bad xs">🚫 ' + esc(t("pp.ban")) + '</span>' : '') + (x.username ? ' <span class="mut sm">@' + esc(x.username) + '</span>' : '') + '</b>' +
-      '<span class="sm mut">' + st + (x.sub ? ' · ' + esc(t("pp.devs", {n: x.devs})) + ' · ' + esc(t("pp.until", {d: x.until})) : '') + '</span></span>' +
-      '<span class="pprt"><b>' + money(x.balance) + '</b><span class="mut xs">' + esc(t("pp.paid", {s: money(x.paid)})) + '</span></span></button>';
-  }).join("") + '</div>' + (d.total > d.items.length ? '<div class="note c">' + esc(t("pp.more", {n: num(d.total - d.items.length)})) + '</div>' : '');
-  h += '<div class="mut xs c mt">' + esc(t("pp.upd", {t: fmtTime(d.at)})) + '</div>';
+      '<span class="tt"><b>' + esc(x.name || "—") + (x.banned ? ' <span class="chip bad xs">🚫 ' + esc(t("ppl.ban")) + '</span>' : '') + (x.username ? ' <span class="mut sm">@' + esc(x.username) + '</span>' : '') + '</b>' +
+      '<span class="sm mut">' + st + (x.sub ? ' · ' + esc(t("ppl.devs", {n: x.devs})) + ' · ' + esc(t("ppl.until", {d: x.until})) : '') + '</span></span>' +
+      '<span class="pprt"><b>' + money(x.balance) + '</b><span class="mut xs">' + esc(t("ppl.paid", {s: money(x.paid)})) + '</span></span></button>';
+  }).join("") + '</div>' + (d.total > d.items.length ? '<div class="note c">' + esc(t("ppl.more", {n: num(d.total - d.items.length)})) + '</div>' : '');
+  h += '<div class="mut xs c mt">' + esc(t("ppl.upd", {t: fmtTime(d.at)})) + '</div>';
   $("ppBody").innerHTML = h;
   const qi = $("ppQ");
   qi.oninput = () => { PP.q = qi.value.trim(); clearTimeout(PP.qt); PP.qt = setTimeout(() => loadPeople(true), 350); };
@@ -4308,7 +4310,7 @@ function renderAdmin(){
   h += tile("admin/payouts", "card", "gold", t("adm.payouts"), A.payouts.count ? t("adm.payouts_s", {n: A.payouts.count, s: money(A.payouts.sum)}) : t("adm.payouts_0"), A.payouts.count) +
        tile("admin/broadcast", "megaphone", "", t("adm.broadcast"), t("adm.broadcast_s")) +
        tile("admin/promos", "tag", "green", t("adm.promos"), t("adm.promos_s")) +
-       tile("admin/people", "user", "blue", t("pp.title"), t("pp.tile_s")) +
+       tile("admin/people", "user", "blue", t("ppl.title"), t("ppl.tile_s")) +
        tile("help/sup", "chat", "", t("adm.support"), S.support.waiting ? t("adm.waiting", {n: S.support.waiting}) : t("adm.all_answered"), S.support.waiting);
   const sv = A.server || {};
   h += '<div class="mut xs c mt">' + esc(t("adm.server", {s: sv.ok ? t("srv.ok") : t("srv.down"), l: sv.load == null ? "—" : sv.load + "%", o: sv.online == null ? "—" : sv.online})) + '</div>';
@@ -4362,11 +4364,11 @@ function renderUser(){
   const u = AU; if (!u) return;
   $("auRes").innerHTML = '<div class="card"><div class="rowl"><span class="av">' + esc((u.name || "?")[0]) + '</span><div class="grow col"><b>' + esc(u.name || "—") + (u.username ? ' <span class="mut sm">@' + esc(u.username) + '</span>' : '') + (u.is_partner ? ' <span class="chip gold">' + icon("crown") + esc(t("au.partner")) + '</span>' : '') + '</b><span class="mut sm">ID ' + u.id +
     (u.joined ? ' · ' + esc(t("prof.since", {d: fmtShort(u.joined)})) : '') + (u.lang ? ' · ' + esc(u.lang.toUpperCase()) : '') + '</span>' +
-    '<span class="sm">' + (u.online ? '<span class="ok">● ' + esc(t("dev.online")) + '</span>' : '<span class="mut">' + esc(t("pp.offline_one")) + '</span>') + (u.banned ? ' · <span class="chip bad xs">🚫 ' + esc(t("pp.ban")) + '</span>' : '') + '</span></div></div>' +
-    '<div class="kv k2"><div><span>' + esc(t("wal.balance")) + '</span><b>' + money(u.balance) + '</b></div><div><span>' + esc(t("ref.avail")) + '</span><b>' + money(u.partner) + '</b></div><div><span>' + esc(t("ref.invited")) + '</span><b>' + u.invited + '</b></div><div><span>' + esc(t("pp.paid_all")) + '</span><b>' + money(u.paid || 0) + '</b></div></div>' +
+    '<span class="sm">' + (u.online ? '<span class="ok">● ' + esc(t("dev.online")) + '</span>' : '<span class="mut">' + esc(t("ppl.offline_one")) + '</span>') + (u.banned ? ' · <span class="chip bad xs">🚫 ' + esc(t("ppl.ban")) + '</span>' : '') + '</span></div></div>' +
+    '<div class="kv k2"><div><span>' + esc(t("wal.balance")) + '</span><b>' + money(u.balance) + '</b></div><div><span>' + esc(t("ref.avail")) + '</span><b>' + money(u.partner) + '</b></div><div><span>' + esc(t("ref.invited")) + '</span><b>' + u.invited + '</b></div><div><span>' + esc(t("ppl.paid_all")) + '</span><b>' + money(u.paid || 0) + '</b></div></div>' +
     '<div class="grid mt"><button class="btn s" data-a="auCredit">' + icon("wallet") + esc(t("au.credit")) + '</button><button class="btn o s" data-a="auDays">' + icon("gift") + esc(t("au.days")) + '</button></div>' +
     '<button class="btn ' + (u.is_partner ? "d" : "o") + ' s mt" style="width:100%" data-a="auPartner">' + icon("crown") + esc(t(u.is_partner ? "au.unmake_p" : "au.make_p")) + '</button>' +
-    '<div class="grid mt"><button class="btn o s" data-a="auChat">' + icon("chat") + esc(t("pp.chat")) + '</button>' + banBtn(u) + '</div></div>' +
+    '<div class="grid mt"><button class="btn o s" data-a="auChat">' + icon("chat") + esc(t("ppl.chat")) + '</button>' + banBtn(u) + '</div></div>' +
     '<h2>' + esc(t("dev.title")) + '</h2>' + (u.devices.length ? '<div class="lst">' + u.devices.map(d => '<div class="li"><span class="ti sm gray">' + icon(d.free ? "plus" : "key") + '</span><span class="tt"><b class="mono">' + esc(d.free ? t("dev.free") : d.key) + '</b><span class="mut sm">' + esc(d.name || "") + ' ' + esc(t("dev.until", {d: d.until})) + (d.pushed || d.free ? '' : ' · ' + esc(t("dev.pending"))) +
       (d.free ? '' : ' · ' + esc(d.seen ? t("dev.seen", {t: ago(d.seen)}) + (d.seen_loc ? " " + (LOC_FLAG[d.seen_loc] || "") : "") : t("dev.never"))) + '</span></span></div>').join("") + '</div>' : '<div class="card c mut">' + esc(t("dev.none")) + '</div>') +
     '<h2>' + esc(t("wal.history")) + '</h2>' + (u.ops.length ? '<div class="lst">' + u.ops.map(o => '<div class="li"><span class="tt"><b>' + esc(opTitle(o)) + '</b><span class="mut sm">' + esc(fmtShort(o.ts) + " " + fmtTime(o.ts)) + '</span></span>' + amountHtml(o) + '</div>').join("") + '</div>' : '<div class="card c mut">' + esc(t("wal.empty")) + '</div>');
@@ -4374,17 +4376,17 @@ function renderUser(){
 
 // Бан в чате поддержки: первое нажатие — «Точно?», второе — блокируем (без всплывающих окон)
 const banBtn = u => u.admin || u.id === S.uid ? '<span></span>' : u.banned
-  ? '<button class="btn o s" data-a="auBan" data-x="' + u.id + '" data-ban="0">' + icon("check") + esc(t("pp.unban")) + '</button>'
-  : '<button class="btn d s" data-a="auBan" data-x="' + u.id + '" data-ban="1">🚫 ' + esc(t("pp.ban_do")) + '</button>';
+  ? '<button class="btn o s" data-a="auBan" data-x="' + u.id + '" data-ban="0">' + icon("check") + esc(t("ppl.unban")) + '</button>'
+  : '<button class="btn d s" data-a="auBan" data-x="' + u.id + '" data-ban="1">🚫 ' + esc(t("ppl.ban_do")) + '</button>';
 async function doBan(btn){
   const ban = btn.dataset.ban === "1", who = +btn.dataset.x;
-  if (ban && !btn.dataset.armed) { btn.dataset.armed = "1"; btn.innerHTML = esc(t("pp.ban_sure")); H.sel(); setTimeout(() => { if (btn.isConnected && btn.dataset.armed) { delete btn.dataset.armed; btn.innerHTML = "🚫 " + esc(t("pp.ban_do")); } }, 4000); return; }
+  if (ban && !btn.dataset.armed) { btn.dataset.armed = "1"; btn.innerHTML = esc(t("ppl.ban_sure")); H.sel(); setTimeout(() => { if (btn.isConnected && btn.dataset.armed) { delete btn.dataset.armed; btn.innerHTML = "🚫 " + esc(t("ppl.ban_do")); } }, 4000); return; }
   await run(btn, async () => {
     if (LIVE) await api("/api/admin/ban", {uid: who, ban});
     if (AU && AU.id === who) AU.banned = ban;
     if (SUP.mode === "admin" && SUP.uid == who) { SUP.banned = ban; chatHead(); }
     if (PP.d) { const x = PP.d.items.find(i => i.uid === who); if (x) { x.banned = ban; PP.d.counts.banned += ban ? 1 : -1; } }
-    toast(t(ban ? "pp.banned_ok" : "pp.unbanned_ok"));
+    toast(t(ban ? "ppl.banned_ok" : "ppl.unbanned_ok"));
     if (curTab === "admin" && curView.admin === "user") renderUser();
     if ($("sheet").classList.contains("on") && $("sheetIn").querySelector("[data-a=auBan]")) chatAdmSheet();
   });
@@ -4399,11 +4401,11 @@ async function chatAdmSheet(){
   if (SUP.mode !== "admin" || SUP.uid != who) return;
   const u = AU, until = (u.devices || []).map(d => d.until).filter(Boolean).sort().pop();
   sheet('<h2>' + esc(u.name || "—") + (u.username ? ' <span class="mut sm">@' + esc(u.username) + '</span>' : '') + '</h2>' +
-    '<div class="mut sm">ID ' + u.id + ' · ' + (u.online ? '<span class="ok">● ' + esc(t("dev.online")) + '</span>' : esc(t("pp.offline_one"))) + (u.banned ? ' · <span class="chip bad xs">🚫 ' + esc(t("pp.ban")) + '</span>' : '') + '</div>' +
-    '<div class="kv k2 mt"><div><span>' + esc(t("wal.balance")) + '</span><b>' + money(u.balance) + '</b></div><div><span>' + esc(t("pp.paid_all")) + '</span><b>' + money(u.paid || 0) + '</b></div>' +
-    '<div><span>' + esc(t("dev.title")) + '</span><b>' + (u.devices || []).filter(d => !d.free).length + '</b></div><div><span>' + esc(t("pp.sub")) + '</span><b>' + esc(until ? t("pp.until", {d: until}) : "—") + '</b></div></div>' +
-    '<div class="grid mt2"><button class="btn o s" data-a="auCard">' + icon("user") + esc(t("pp.card")) + '</button>' + banBtn(u) + '</div>' +
-    '<div class="note mt">' + esc(t("pp.ban_note")) + '</div>');
+    '<div class="mut sm">ID ' + u.id + ' · ' + (u.online ? '<span class="ok">● ' + esc(t("dev.online")) + '</span>' : esc(t("ppl.offline_one"))) + (u.banned ? ' · <span class="chip bad xs">🚫 ' + esc(t("ppl.ban")) + '</span>' : '') + '</div>' +
+    '<div class="kv k2 mt"><div><span>' + esc(t("wal.balance")) + '</span><b>' + money(u.balance) + '</b></div><div><span>' + esc(t("ppl.paid_all")) + '</span><b>' + money(u.paid || 0) + '</b></div>' +
+    '<div><span>' + esc(t("dev.title")) + '</span><b>' + (u.devices || []).filter(d => !d.free).length + '</b></div><div><span>' + esc(t("ppl.sub")) + '</span><b>' + esc(until ? t("ppl.until", {d: until}) : "—") + '</b></div></div>' +
+    '<div class="grid mt2"><button class="btn o s" data-a="auCard">' + icon("user") + esc(t("ppl.card")) + '</button>' + banBtn(u) + '</div>' +
+    '<div class="note mt">' + esc(t("ppl.ban_note")) + '</div>');
 }
 
 // ═══════════════════════ Действия ═══════════════════════
@@ -4420,7 +4422,7 @@ const ACT = {
   giftBuy: () => openCheckout("gift"),
   coMode: el => { CO.mode = el.dataset.x; if (CO.mode === "gift") CO.promo = null; H.sel(); renderCheckout(); },
   coDays: el => { CO.days = +el.dataset.x; H.sel(); renderCheckout(); },
-  coDev: el => { CO.devs = Math.max(1, Math.min(S.max_devices, CO.devs + (+el.dataset.x))); H.sel(); renderCheckout(); },
+  coDev: el => { CO.devs = Math.max(inPrice(), Math.min(S.max_devices, CO.devs + (+el.dataset.x))); H.sel(); renderCheckout(); },
   pay: btn => pay(btn),
   promoToggle: () => { $("promoBox").classList.toggle("on"); if ($("promoBox").classList.contains("on")) setTimeout(() => $("promoIn").focus(), 250); },
   promoApply: btn => run(btn, async () => {
@@ -4756,7 +4758,7 @@ function chatHead(){
   $("chatAva").hidden = adm; $("chatLetter").hidden = !adm; $("chatDot").hidden = adm; $("chatSt").hidden = adm; $("chatWho").hidden = !adm;
   $("chatTitle").textContent = adm ? (SUP.name || t("sup.client")) : t("sup.title");
   $("chatAdm").hidden = !adm;
-  if (adm) { $("chatLetter").innerHTML = letter(SUP.name); $("chatWho").textContent = (SUP.banned ? "🚫 " + t("pp.ban") + " · " : "") + (SUP.user ? "@" + SUP.user + " · " : "") + "ID " + SUP.uid; }
+  if (adm) { $("chatLetter").innerHTML = letter(SUP.name); $("chatWho").textContent = (SUP.banned ? "🚫 " + t("ppl.ban") + " · " : "") + (SUP.user ? "@" + SUP.user + " · " : "") + "ID " + SUP.uid; }
   $("msgIn").placeholder = adm ? t("sup.reply_ph") : t("sup.msg_ph");
   supStatus(S.support.online);
 }
@@ -4899,7 +4901,7 @@ function renderDoc(kind, el, inApp, lang){
   el.appendChild(tpl.content.cloneNode(true));
   if (!inApp) document.title = title(kind) + " — MAGGA VPN";
   const P = S.prices, M = lang === "en" ? {30: "1 month", 90: "3 months", 180: "6 months", 360: "12 months"} : {30: "1 месяц", 90: "3 месяца", 180: "6 месяцев", 360: "12 месяцев"};
-  const vals = { name: SELLER.name || (lang === "en" ? "the MAGGA VPN service" : "сервис MAGGA VPN"), name_g: SELLER.name || "сервиса MAGGA VPN", bot: CFG.bot, date: SELLER.date[lang], extra: S.extra_device, maxdev: S.max_devices,
+  const vals = { name: SELLER.name || (lang === "en" ? "the MAGGA VPN service" : "сервис MAGGA VPN"), name_g: SELLER.name || "сервиса MAGGA VPN", bot: CFG.bot, date: SELLER.date[lang], extra: S.extra_device, maxdev: S.max_devices, incl: inPrice(),
                  trialdays: lang === "en" ? S.trial.days + (S.trial.days === 1 ? " day" : " days") : ruDays(S.trial.days), trialprice: S.trial.price, wmin: S.withdraw_min,
                  refdays: lang === "en" ? (S.ref_days || 5) + " days" : ruDays(S.ref_days || 5), refpct: S.ref_pct || 25, web: CFG.web, foend: foDocDate(lang) };
   el.querySelectorAll("[data-s]").forEach(n => { if (vals[n.dataset.s] !== undefined) n.textContent = vals[n.dataset.s]; });
