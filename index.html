@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="17.12 23:15">
+<meta name="magga-build" content="18.12 03:21">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -737,6 +737,172 @@ textarea.bad{border-color:#ff6b81!important;animation:wdshake .35s}
 .box.awgbox{border-color:rgba(var(--rgb),.4);background:var(--pill);line-height:1.45;margin-top:10px}
 .awgcard{border-color:rgba(var(--rgb),.45)}
 .ti.acc{background:var(--pill);font-size:18px}
+
+/* ── Чат: вложения, голосовые, видео ── */
+.m.media{padding:6px}.m.media .mtx{display:block;padding:4px 6px 0}
+.m.aud{min-width:220px}
+.m.stk{background:transparent!important;border:0!important;box-shadow:none}
+.mtx{white-space:pre-wrap;word-break:break-word}
+.m .mimg{display:block;width:230px;max-width:100%;height:auto;min-height:90px;max-height:320px;border-radius:13px;background:rgba(255,255,255,.06);object-fit:cover;cursor:zoom-in}
+.mvid{display:block;width:250px;max-width:100%;max-height:340px;border-radius:13px;background:#000}
+.mvid.round{width:200px;height:200px;border-radius:50%;object-fit:cover}
+.maud{display:flex;align-items:center;gap:9px;padding:4px 6px 2px;cursor:pointer;--p:0}
+.maud .play{width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;flex:none;padding:0;font-size:16px;background:rgba(255,255,255,.92);color:var(--acc)}
+.m.they .maud .play{background:var(--acc);color:#fff}
+.maud .play svg{fill:currentColor;stroke-width:1.2}
+.maud .wave{flex:1;display:flex;align-items:center;gap:2px;height:30px;position:relative;
+  -webkit-mask:linear-gradient(90deg,#000 calc(var(--p) * 100%),rgba(0,0,0,.42) calc(var(--p) * 100%));mask:linear-gradient(90deg,#000 calc(var(--p) * 100%),rgba(0,0,0,.42) calc(var(--p) * 100%))}
+.maud:not(.on) .wave{-webkit-mask:none;mask:none;opacity:.75}
+.maud .wave i{flex:1;border-radius:2px;background:currentColor;min-height:3px}
+.maud .d{font-size:12px;font-variant-numeric:tabular-nums;opacity:.85;min-width:30px;text-align:right}
+.mname{opacity:.75;padding:0 6px}
+.mfile{display:flex;align-items:center;gap:10px;width:240px;max-width:100%;text-align:left;border:0;border-radius:12px;padding:9px 10px;background:rgba(255,255,255,.1);color:inherit}
+.m.they .mfile{background:var(--soft2)}
+.mfile>svg:first-child{font-size:24px;flex:none}.mfile>svg:last-child{font-size:18px;opacity:.75;flex:none}
+.mfile .tt{min-width:0;flex:1;display:flex;flex-direction:column}.mfile .tt b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mfile .tt span{font-size:11.5px;opacity:.75}
+.mfile.big{opacity:.85}
+.mstk{font-size:64px;line-height:1.1;padding:2px 4px}
+/* поле ввода: вложение, запись голоса */
+.prev{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.prev img,.prev video{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none;background:#000}
+.prev .pic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--pill);color:var(--acc2);flex:none}
+.prev .tt{flex:1;min-width:0;display:flex;flex-direction:column}.prev .tt b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prev .tt span{font-size:12px;color:var(--mut)}
+.prev button{position:static;width:28px;height:28px;border-radius:50%;border:0;background:var(--soft2);color:var(--fg);font-size:12px;padding:0;flex:none}
+.rec{display:flex;align-items:center;gap:10px;padding:4px 2px 4px 8px}
+.rec .rdot{width:12px;height:12px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 0 rgba(255,77,109,.6);animation:rp 1.2s infinite}
+.rec b{font-variant-numeric:tabular-nums;font-size:16px;min-width:42px}
+.rec .ib{width:44px;height:44px;border-radius:50%;color:var(--bad)}
+@keyframes rp{0%{box-shadow:0 0 0 0 rgba(255,77,109,.6)}100%{box-shadow:0 0 0 12px rgba(255,77,109,0)}}
+.app.recmode .cin{display:none}
+.send.mic{background:var(--card);color:var(--acc2);border:1px solid rgba(var(--rgb),.45);box-shadow:none}
+/* список чатов: вкладки, поиск, выбор */
+.supq{position:relative;margin:0 0 12px}.supq input{padding-left:40px}
+.supq .qic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:17px;display:grid}
+.suptabs .tn{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:10px;font-size:11px;background:var(--soft2);color:var(--fg);margin-left:3px}
+.suptabs .tn.hot{background:var(--bad);color:#fff}
+.awaycard{padding:14px 16px}
+.thr.rem{border-color:rgba(255,176,32,.55)}
+.thr.done{opacity:.78}
+.thr .tav{position:relative}.thr .tav .ban{position:absolute;right:-4px;bottom:-4px;font-size:12px;font-style:normal}
+.thr .pinic{display:inline-grid;color:var(--acc2);font-size:13px;margin-right:4px;vertical-align:-1px}
+.thr.selm{padding-left:10px}.thr .chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:transparent;font-size:14px;transition:all .15s}
+.thr.sel{border-color:var(--acc);background:rgba(var(--rgb),.12)}.thr.sel .chk{background:var(--acc);border-color:var(--acc);color:#fff}
+.selbar{position:sticky;top:0;z-index:4;margin:0 -16px 12px;padding:calc(8px + var(--top)) 16px 10px;background:rgba(10,4,20,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.selbar .row b{font-size:16px}
+.selacts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.selacts button{border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:13px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:700}
+.selacts button svg{font-size:18px}
+.selacts button.del{color:var(--bad);border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.07)}
+.selacts button.armed{background:var(--bad);color:#fff}
+.sel-hint{margin:2px 0 6px}
+.tile.inbox.hot{border-color:rgba(255,178,4,.6);background:linear-gradient(120deg,rgba(255,178,4,.14),rgba(255,178,4,.03))}
+
+/* ── Админка: деньги, приложения, рассылка ── */
+.mnhero{text-align:center;padding:20px 18px}.mnhero .big{margin:4px 0}
+.mnchart{display:block;width:100%;height:140px;margin:10px 0 6px;overflow:visible}
+.mnchart rect{fill:rgba(var(--rgb2),.5);transition:fill .15s}.mnchart rect.td,.mnchart rect.on{fill:var(--acc2)}
+.mnchart path{fill:none;stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.mnleg{display:flex;gap:16px;font-size:12px;color:var(--mut)}.mnleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mnleg i.b{background:var(--acc2)}.mnleg i.l{height:3px;border-radius:2px;background:var(--gold);vertical-align:2px}
+.li .amt.ok{color:var(--ok)}.li .amt.bad{color:var(--bad)}
+.rank{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--soft2);flex:none}
+.rank.r1{background:linear-gradient(150deg,#ffe27a,#e0a100);color:#2a1a00}.rank.r2{background:linear-gradient(150deg,#eef2f7,#9aa6b5);color:#1d232c}.rank.r3{background:linear-gradient(150deg,#ffb98a,#c4692e);color:#2a1205}
+.kv.k3{grid-template-columns:repeat(3,1fr)}.kv.k3 b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appcard .linkbtn{width:100%;justify-content:center}
+.bcprev{margin:12px 0 0}
+.seg.bcbtns{margin:0}
+
+/* ── Ключи: карточка и «Где подключаем?» ── */
+.dev.kc{background:linear-gradient(160deg,rgba(var(--rgb),.13),var(--card) 55%);border-color:rgba(var(--rgb),.3)}
+.dev.kc.on{border-color:rgba(61,220,132,.45);background:linear-gradient(160deg,rgba(61,220,132,.1),var(--card) 55%)}
+.kc-key{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:10px 12px;border-radius:16px;border:1.5px dashed rgba(var(--rgb2),.35);background:rgba(0,0,0,.18);color:var(--fg);text-align:left}
+.kc-key:active{transform:scale(.98)}
+.kc-key .kk{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--pill);color:var(--acc2);font-size:17px;flex:none}
+.kc-key .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.kc-key .mono{font-size:15px;letter-spacing:.3px}
+.kc-key>svg{color:var(--mut);font-size:17px;flex:none}
+.btn.kc-go{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.kc-pl{position:absolute;right:14px;display:flex;gap:4px;opacity:.55;font-size:14px}
+.plats{display:flex;flex-direction:column;gap:10px}
+.plat{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.plat:active{transform:scale(.98)}
+.plat.me{border-color:rgba(var(--rgb),.6);background:linear-gradient(120deg,rgba(var(--rgb),.18),var(--card));box-shadow:0 8px 26px -12px var(--glow)}
+.plat .pi{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:25px;color:#fff;background:linear-gradient(150deg,var(--grad1),var(--grad2));flex:none}
+.plat .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.plat .tt b{font-size:16.5px}
+.plat>svg{color:var(--mut);font-size:18px}
+.ghead{display:flex;align-items:center;gap:10px;margin:-2px 40px 12px 0}.ghead b{font-size:18px}
+.guide{padding:14px}
+.gcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.gcar::-webkit-scrollbar{display:none}
+.gs{flex:0 0 100%;scroll-snap-align:center;padding:0 2px;min-width:0}
+.gpic{border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,rgba(var(--rgb),.28),rgba(var(--rgb),.04) 70%),var(--card2);border:1px solid var(--line);overflow:hidden;aspect-ratio:300/190}
+.gsvg{display:block;width:100%;height:100%;stroke:none;stroke-width:0;font-family:Manrope,system-ui,sans-serif}
+.gnum{margin:12px 0 2px;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--acc2)}
+.gt{display:block;font-size:18px;line-height:1.3}
+.gx{color:var(--mut);font-size:14px;margin-top:4px;line-height:1.45}
+.ga{margin-top:14px}
+.gnav{display:flex;align-items:center;gap:10px;margin-top:16px}
+.gdots{flex:1;display:flex;justify-content:center;gap:6px}
+.gdots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.18);transition:all .25s}.gdots i.on{width:22px;background:var(--acc2)}
+.gnext{display:inline-flex;align-items:center;gap:6px}
+.btn.kbtn{display:flex;align-items:center;justify-content:center;gap:10px}.btn.kbtn .mono{font-size:16px;letter-spacing:.4px}
+/* картинки шагов */
+.gsvg .g-shadow{fill:rgba(0,0,0,.35)}
+.gsvg .g-dev{fill:#17111f;stroke:rgba(var(--rgb2),.35);stroke-width:1.5}
+.gsvg .g-scr{fill:var(--bg)}
+.gsvg .g-notch{fill:#05030a}
+.gsvg .g-base{fill:#231a31;stroke:rgba(var(--rgb2),.3);stroke-width:1}
+.gsvg text{font-size:9px;font-weight:600}
+.gsvg .g-t{fill:var(--fg)}.gsvg .g-m{fill:var(--mut)}.gsvg .g-b{font-weight:800}.gsvg .g-c{font-size:10px}.gsvg .g-xs{font-size:7.5px}
+.gsvg .g-mono{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;font-weight:700}
+.gsvg .g-ok{fill:var(--ok);font-size:10px}.gsvg .g-blue{fill:#4da3ff;font-size:10px}
+.gsvg .g-btn{fill:var(--soft2);stroke:var(--line)}.gsvg .g-btn.on{fill:var(--acc);stroke:none;filter:drop-shadow(0 3px 8px var(--glow))}
+.gsvg .g-bt{fill:var(--fg);font-weight:800;font-size:8.5px}.gsvg .g-bt.on{fill:var(--on)}
+.gsvg .g-logo{fill:rgba(var(--rgb2),.35)}
+.gsvg .g-happ{fill:#2a6bff}.gsvg .g-happg{fill:#fff;opacity:.95}
+.gsvg .g-card{fill:var(--card);stroke:rgba(var(--rgb2),.35);stroke-width:1.2;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.gsvg .g-card2{fill:var(--card2);stroke:var(--line)}
+.gsvg .g-ic{fill:none;stroke:var(--fg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gsvg .g-ic.g-acc{stroke:var(--acc2)}.gsvg .g-ic.g-okc{stroke:var(--ok)}
+.gsvg .g-ticket{fill:var(--card);stroke:rgba(var(--rgb2),.45);stroke-width:1.5;stroke-dasharray:5 4}
+.gsvg .g-cut{stroke:rgba(var(--rgb2),.25);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.gsvg .g-hole{fill:var(--card2)}
+.gsvg .g-toast{fill:var(--ok)}.gsvg .g-toast+text{fill:#04210f}
+.gsvg .g-in{fill:var(--soft);stroke:var(--line)}.gsvg .g-in.on{stroke:var(--acc2);stroke-width:1.3}
+.gsvg .g-nav{fill:var(--card)}.gsvg .g-navi{fill:var(--mut)}.gsvg .g-navi.on{fill:var(--acc2)}
+.gsvg .g-glow{fill:rgba(61,220,132,.18)}.gsvg .g-pow{fill:var(--soft2)}.gsvg .g-pow.on{fill:var(--ok)}
+.gsvg .g-pw{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.gsvg .g-row{fill:var(--card2);stroke:var(--line)}.gsvg .g-row.on{stroke:var(--ok);stroke-width:1.3}
+.gsvg .g-bar{fill:var(--soft2)}.gsvg .g-barf{fill:var(--acc2)}
+.gsvg .g-line{fill:var(--soft2)}
+.gsvg .g-plus{fill:var(--acc)}
+.gsvg .g-dim{fill:rgba(0,0,0,.35)}
+.gsvg .g-alert{fill:#2a2433;stroke:rgba(255,255,255,.08)}
+.gsvg .g-sep{stroke:rgba(255,255,255,.12);stroke-width:1;fill:none}
+.gsvg .g-win{fill:var(--card);stroke:var(--line)}.gsvg .g-wbar{fill:var(--card2)}
+.gsvg .g-tray{fill:#231a31}
+.gsvg .g-ring{fill:none;stroke:#fff;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:gring 1.8s ease-out infinite}
+.gsvg .g-ring{animation-delay:.25s}.gsvg .g-ring2{animation-delay:.6s}
+.gsvg .g-dot{fill:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
+.gsvg .g-float{animation:gfl 3.2s ease-in-out infinite}
+@keyframes gring{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes gfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* палец, номера шагов, экраны наших программ */
+.gsvg .g-hand{animation:gpress 1.8s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+.gsvg .g-hf{fill:#fff;stroke:#1d1429;stroke-width:1.3;stroke-linejoin:round}
+.gsvg .g-hk{fill:none;stroke:rgba(29,20,41,.38);stroke-width:1;stroke-linecap:round}
+.gsvg .g-sleeve{fill:var(--acc);stroke:#1d1429;stroke-width:1.2}
+@keyframes gpress{0%,100%{transform:translateY(2.5px)}16%{transform:translateY(0) scale(.93)}32%{transform:translateY(0) scale(1)}}
+.gsvg .g-num circle{fill:var(--acc);stroke:#fff;stroke-width:1.3;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}.gsvg .g-num text{fill:var(--on);font-size:8px;font-weight:800}
+.gsvg .g-chip{fill:rgba(var(--rgb2),.16);stroke:rgba(var(--rgb2),.55);stroke-width:1}.gsvg .g-chipt{fill:var(--acc2)}
+.gsvg .g-row.sel{stroke:var(--acc2);stroke-width:1.3}
+.gsvg .g-glow.a{fill:rgba(var(--rgb),.25)}.gsvg .g-pow.a{fill:var(--acc)}
+.gsvg .g-bt.sm{font-size:7px}.gsvg .g-xxs{font-size:6.5px}
+.gsvg .g-side{fill:var(--card2)}
+.gsvg .g-key{fill:var(--soft2);stroke:var(--line);filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
+.gsvg .g-onchip{fill:rgba(61,220,132,.14);stroke:rgba(61,220,132,.5)}
+.gsvg .g-bear{fill:#fff}.gsvg .g-glass{fill:#0b0613}
+.gsvg .g-task{fill:rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){.gsvg .g-ring,.gsvg .g-float,.gsvg .g-hand{animation:none}.gsvg .g-ring{opacity:.45;transform:scale(1.25)}.gsvg .g-ring2{display:none}}
 </style>
 </head>
 <body>
@@ -879,9 +1045,18 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
         <article class="doc in" id="docIn"></article>
       </div>
       <div class="view" data-v="sup">
-        <div class="hrow"><h1 data-t="adm.support"></h1><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div>
-        <div class="card"><div class="row"><div><b id="awayT"></b><div class="mut sm" id="awayHint" style="margin-top:3px"></div></div><button class="sw on" id="awaySw" data-a="away" role="switch" aria-checked="true"></button></div></div>
+        <div class="hrow" id="supTop"><h1 data-t="sup.inbox"></h1><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div>
+        <div class="selbar" id="supSel" hidden>
+          <div class="row"><button class="ib" data-a="selX" data-tl="a.cancel"><i data-ic="x"></i></button><b class="grow" id="selN"></b><button class="btn xs o" data-a="selAll"><i data-ic="selall"></i><span data-t="sup.sel_all"></span></button></div>
+          <div class="selacts"><button id="selClose" data-a="selAct" data-x="close"></button><button id="selPin" data-a="selAct" data-x="pin"></button>
+            <button data-a="selAct" data-x="read"><i data-ic="eye"></i><span data-t="sup.a_read"></span></button><button class="del" data-a="selDel"><i data-ic="trash"></i><span data-t="sup.a_del"></span></button></div>
+        </div>
+        <div class="card awaycard"><div class="row"><div><b id="awayT"></b><div class="mut sm" id="awayHint" style="margin-top:3px"></div></div><button class="sw on" id="awaySw" data-a="away" role="switch" aria-checked="true"></button></div></div>
+        <div class="in supq"><span class="qic"><i data-ic="search"></i></span><input id="supQ" type="search" autocomplete="off" data-tp="sup.q_ph"></div>
+        <div class="seg suptabs" id="supTabs"></div>
         <div id="threads"></div>
+        <div class="mut xs c sel-hint" data-t="sup.sel_hint"></div>
+        <div class="card flat mt"><div class="row"><div><b data-t="sup.auto_t"></b><div class="mut sm" style="margin-top:3px" data-t="sup.auto_s"></div></div><button class="sw" id="autoSw" data-a="autoClean" role="switch" aria-checked="false"></button></div></div>
       </div>
     </section>
 
@@ -903,8 +1078,18 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
           <b data-t="bc.text"></b><div class="mut sm" style="margin-top:4px" data-t="bc.text_sub"></div>
           <textarea id="bcText" rows="6" maxlength="3500" class="mt" data-tp="bc.text_ph"></textarea>
           <div id="bcCtl"></div>
+          <input type="file" id="bcFile" hidden>
         </div>
         <div id="bcState"></div>
+      </div>
+      <div class="view" data-v="money">
+        <div class="hrow"><h1 data-t="mn.title"></h1><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div>
+        <div id="mnBody"></div>
+      </div>
+      <div class="view" data-v="apps">
+        <div class="hrow"><h1 data-t="ap.title"></h1><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div>
+        <div id="apBody"></div>
+        <input type="file" id="apFile" hidden>
       </div>
       <div class="view" data-v="promos">
         <div class="hrow"><h1 data-t="adm.promos"></h1><button class="back" data-a="back"><i data-ic="back"></i><span data-t="a.back"></span></button></div>
@@ -941,13 +1126,16 @@ try { var th = localStorage.getItem("magga.theme"); if (th) document.documentEle
   </div>
   <div class="composer" id="composer">
     <div class="cwhy" id="cwhy" hidden></div>
-    <div class="prev" id="prev" hidden><img id="prevImg" alt=""><button id="prevX" data-tl="a.remove">✕</button></div>
+    <div class="prev" id="prev" hidden></div>
+    <div class="rec" id="rec" hidden><span class="rdot"></span><b id="recT">0:00</b><span class="mut sm grow" data-t="sup.rec_s"></span>
+      <button class="ib" id="recX" data-tl="a.cancel"><i data-ic="trash"></i></button><button class="send" id="recOk" data-tl="a.send"><i data-ic="send"></i></button></div>
     <div class="cin">
       <button class="ib" id="attBtn" data-tl="sup.attach"><i data-ic="clip"></i></button>
-      <textarea id="msgIn" rows="1" maxlength="2000"></textarea>
+      <textarea id="msgIn" rows="1" maxlength="4000"></textarea>
+      <button class="send mic" id="micBtn" data-tl="sup.voice" hidden><i data-ic="mic"></i></button>
       <button class="send" id="sendBtn" data-tl="a.send"><i data-ic="send"></i></button>
     </div>
-    <input type="file" id="fileIn" accept="image/*" hidden>
+    <input type="file" id="fileIn" hidden>
   </div>
   <nav id="nav">
     <span class="ind" id="ind"></span>
@@ -1623,6 +1811,7 @@ const L = {
 "dev.today": ["Сегодня", "Бүгін", "Today"],
 "dev.month": ["За месяц", "Ай ішінде", "This month"],
 "dev.devices": ["устройств", "құрылғы", "devices"],
+"dev.devices_t": ["Устройства", "Құрылғылар", "Devices"],
 "dev.free": ["Свободное место", "Бос орын", "Free slot"],
 "dev.free_s": ["Оплачено до {d} — подключите новое устройство", "{d} дейін төленген — жаңа құрылғы қосыңыз", "Paid until {d} — connect a new device"],
 "dev.connect_new": ["Подключить новое устройство", "Жаңа құрылғыны қосу", "Connect a new device"],
@@ -1918,21 +2107,17 @@ const L = {
 "sup.online_s": ["в сети", "желіде", "online"],
 "sup.offline_s": ["не в сети", "желіде емес", "offline"],
 "sup.wait": ["отвечаем {w}", "{w} жауап береміз", "we reply {w}"],
-"sup.hint": ["Опишите проблему — можно приложить скриншот", "Мәселені сипаттаңыз — скриншот тіркеуге болады", "Describe the problem — you can attach a screenshot"],
+"sup.hint": ["Опишите проблему — можно скриншот, видео или голосовое", "Мәселені сипаттаңыз — скриншот, видео не дауыстық хабар жіберуге болады", "Describe the problem — screenshots, videos and voice messages welcome"],
 "sup.you": ["Вы: ", "Сіз: ", "You: "],
 "sup.they": ["Поддержка: ", "Қолдау: ", "Support: "],
 "sup.open": ["Открыть чат", "Чатты ашу", "Open chat"],
 "sup.write": ["Написать в поддержку", "Қолдауға жазу", "Message support"],
-"sup.left": ["Обращений сегодня: осталось {n} из {m}", "Бүгінгі өтініштер: {m} ішінен {n} қалды", "Requests today: {n} of {m} left"],
-"sup.limit": ["Лимит обращений на сегодня исчерпан", "Бүгінгі өтініш лимиті таусылды", "Today's request limit is reached"],
-"sup.admin_nolimit": ["Вы админ: лимитов нет", "Сіз әкімшісіз: шектеу жоқ", "You're the admin: no limits"],
-"sup.intro": ["Опишите проблему — можно приложить скриншот. Пишите в любое время: даже если мы не в сети, сообщение дойдёт. Отвечаем {w}, ответ придёт сюда и уведомлением в Telegram.", "Мәселені сипаттаңыз — скриншот тіркеуге болады. Кез келген уақытта жазыңыз: желіде болмасақ та, хабарлама жетеді. {w} жауап береміз, жауап осында және Telegram хабарламасымен келеді.", "Describe the problem — you can attach a screenshot. Write any time: even if we're offline, the message will arrive. We reply {w}; the answer comes here and as a Telegram notification."],
+"sup.intro": ["Опишите проблему — можно приложить скриншот, видео, файл или записать голосовое. Пишите в любое время: даже если мы не в сети, сообщение дойдёт. Отвечаем {w}, ответ придёт сюда и уведомлением в Telegram.", "Мәселені сипаттаңыз — скриншот, видео, файл тіркеуге не дауыстық хабар жазуға болады. Кез келген уақытта жазыңыз: желіде болмасақ та, хабарлама жетеді. {w} жауап береміз, жауап осында және Telegram хабарламасымен келеді.", "Describe the problem — attach a screenshot, video or file, or record a voice message. Write any time: even if we're offline, the message will arrive. We reply {w}; the answer comes here and as a Telegram notification."],
 "sup.empty": ["Сообщений пока нет", "Әзірге хабарлама жоқ", "No messages yet"],
 "sup.got_on": ["Вопрос получен. Поддержка в сети — ответим скоро.", "Сұрақ алынды. Қолдау желіде — жақында жауап береміз.", "Got it. Support is online — we'll reply soon."],
 "sup.got_off": ["Вопрос получен. Мы сейчас не в сети, но ответим {w} — придёт уведомление в Telegram.", "Сұрақ алынды. Қазір желіде емеспіз, бірақ {w} жауап береміз — Telegram-ға хабарлама келеді.", "Got it. We're offline now but will reply {w} — you'll get a Telegram notification."],
 "sup.img_fail": ["Фото не загрузилось", "Фото жүктелмеді", "The photo didn't load"],
-"sup.only_photo": ["Можно прикрепить только фото", "Тек фото тіркеуге болады", "Only photos can be attached"],
-"sup.attach": ["Прикрепить фото", "Фото тіркеу", "Attach a photo"],
+"sup.attach": ["Прикрепить файл", "Файл тіркеу", "Attach a file"],
 "sup.msg_ph": ["Опишите проблему…", "Мәселені сипаттаңыз…", "Describe the problem…"],
 "sup.reply_ph": ["Ответ клиенту…", "Клиентке жауап…", "Reply to the customer…"],
 "sup.client": ["Клиент", "Клиент", "Customer"],
@@ -2050,14 +2235,12 @@ const L = {
 "bc.active": ["С подпиской", "Жазылыммен", "Subscribed"],
 "bc.inactive": ["Без подписки", "Жазылымсыз", "Not subscribed"],
 "bc.expiring": ["Кончается", "Бітуде", "Ending soon"],
-"bc.button": ["Кнопка «Открыть кабинет»", "«Кабинетті ашу» батырмасы", "“Open cabinet” button"],
 "bc.test": ["Тест себе", "Өзіме тест", "Test to me"],
 "bc.send": ["Отправить {n}", "{n} жіберу", "Send to {n}"],
 "bc.sure": ["Точно {n}?", "Нақты {n}?", "Really {n}?"],
 "bc.empty": ["Напишите текст", "Мәтін жазыңыз", "Write a message"],
 "bc.running": ["Идёт рассылка…", "Тарату жүріп жатыр…", "Sending…"],
 "bc.finished": ["Рассылка завершена", "Тарату аяқталды", "Broadcast finished"],
-"bc.stats": ["Доставлено {s}, не дошло {f} (бот заблокирован)", "{s} жеткізілді, {f} жетпеді (бот бұғатталған)", "Delivered {s}, failed {f} (bot blocked)"],
 "bc.test_ok": ["Тест отправлен вам в бот", "Тест сізге ботқа жіберілді", "Test sent to you in the bot"],
 "bc.started": ["Рассылка запущена", "Тарату басталды", "Broadcast started"],
 "pr.new": ["Новый промокод", "Жаңа промокод", "New promo code"],
@@ -2334,6 +2517,202 @@ const L = {
 "awg.card_b": ["Подключить с обходом", "Айналып өтумен қосу", "Connect with bypass"],
 "fix.f0": ["Включите обход блокировок", "Бұғаттауды айналуды қосыңыз", "Turn on block bypass"],
 "fix.f0s": ["Если вы в России или сеть режет VPN — подключитесь через AmneziaWG: тот же VPN, но замаскированный. Обычно это решает проблему.", "Ресейде болсаңыз немесе желі VPN-ді кессе — AmneziaWG арқылы қосылыңыз: сол VPN, бірақ бүркемеленген. Әдетте мәселені шешеді.", "If you're in Russia or the network blocks VPN, connect via AmneziaWG: the same VPN, but disguised. This usually fixes it."],
+// ── Поддержка: файлы, голосовые, видео; список чатов для админа ──
+"sup.inbox": ["Чаты поддержки", "Қолдау чаттары", "Support chats"],
+"sup.inbox_s": ["Все переписки: ждут ответа, все, решённые", "Барлық хат-хабар: жауап күтуде, барлығы, шешілген", "All chats: waiting, all, resolved"],
+"sup.any": ["Пишите сколько нужно: текст, фото, видео, голосовые, файлы", "Қанша керек болса да жазыңыз: мәтін, фото, видео, дауыстық, файл", "Write as much as you need: text, photos, videos, voice, files"],
+"sup.big": ["Файл больше 20 МБ — откройте его в Telegram", "Файл 20 МБ-тан үлкен — оны Telegram-да ашыңыз", "File is over 20 MB — open it in Telegram"],
+"sup.file": ["Файл", "Файл", "File"],
+"sup.aud_fail": ["Не получилось воспроизвести", "Ойнату мүмкін болмады", "Couldn't play this"],
+"sup.k_photo": ["Фото", "Фото", "Photo"],
+"sup.k_video": ["Видео", "Видео", "Video"],
+"sup.k_voice": ["Голосовое", "Дауыстық хабар", "Voice message"],
+"sup.attach_t": ["Прикрепить", "Тіркеу", "Attach"],
+"sup.att_media": ["Фото или видео", "Фото немесе видео", "Photo or video"],
+"sup.att_media_s": ["Скриншот, запись экрана", "Скриншот, экран жазбасы", "Screenshot, screen recording"],
+"sup.att_file": ["Файл", "Файл", "File"],
+"sup.att_file_s": ["Любой документ до {n} МБ", "{n} МБ-қа дейінгі кез келген құжат", "Any document up to {n} MB"],
+"sup.too_big": ["Файл больше {n} МБ", "Файл {n} МБ-тан үлкен", "File is larger than {n} MB"],
+"sup.mic_no": ["Нет доступа к микрофону — разрешите его в настройках Telegram", "Микрофонға рұқсат жоқ — Telegram баптауларында рұқсат етіңіз", "No microphone access — allow it in Telegram settings"],
+"sup.rec_short": ["Слишком коротко — держите запись дольше", "Тым қысқа — ұзағырақ жазыңыз", "Too short — record a bit longer"],
+"sup.rec_s": ["Идёт запись…", "Жазылып жатыр…", "Recording…"],
+"sup.voice": ["Голосовое сообщение", "Дауыстық хабар", "Voice message"],
+"sup.uploading": ["Загрузка {p}%", "Жүктелуде {p}%", "Uploading {p}%"],
+"sup.q_ph": ["Поиск: имя, @ник, ID, текст", "Іздеу: аты, @ник, ID, мәтін", "Search: name, @user, ID, text"],
+"sup.tab_wait": ["Ждут ответа", "Жауап күтуде", "Waiting"],
+"sup.tab_all": ["Все", "Барлығы", "All"],
+"sup.tab_closed": ["Решённые", "Шешілген", "Resolved"],
+"sup.closed_one": ["решено", "шешілді", "resolved"],
+"sup.remind_s": ["напомнить", "еске салу", "remind"],
+"sup.no_found": ["Ничего не нашлось", "Ештеңе табылмады", "Nothing found"],
+"sup.no_wait": ["Все отвечены 🎉 Остальные чаты — во вкладке «Все»", "Барлығына жауап берілді 🎉 Қалған чаттар — «Барлығы» қойындысында", "All answered 🎉 Other chats are in “All”"],
+"sup.no_closed": ["Решённых чатов пока нет", "Шешілген чаттар әзірге жоқ", "No resolved chats yet"],
+"sup.sel_hint": ["Удерживайте чат, чтобы выбрать несколько", "Бірнешеуін таңдау үшін чатты басып тұрыңыз", "Press and hold a chat to select several"],
+"sup.sel_n": ["Выбрано: {n}", "Таңдалды: {n}", "Selected: {n}"],
+"sup.sel_all": ["Все", "Барлығы", "All"],
+"sup.a_close": ["Решено", "Шешілді", "Resolved"],
+"sup.a_close_s": ["Убрать из «Ждут ответа». Напишет снова — вернётся", "«Жауап күтуде»-ден алу. Қайта жазса — қайтады", "Remove from “Waiting”. Comes back if they write again"],
+"sup.a_open": ["Открыть снова", "Қайта ашу", "Reopen"],
+"sup.a_open_s": ["Вернуть чат в работу", "Чатты жұмысқа қайтару", "Put the chat back in progress"],
+"sup.a_pin": ["Закрепить", "Бекіту", "Pin"],
+"sup.a_unpin": ["Открепить", "Босату", "Unpin"],
+"sup.a_read": ["Прочитано", "Оқылды", "Read"],
+"sup.a_del": ["Удалить", "Жою", "Delete"],
+"sup.a_remind": ["Напомнить", "Еске салу", "Remind me"],
+"sup.a_unremind": ["Снять напоминание", "Еске салуды алу", "Clear reminder"],
+"sup.a_remind_s": ["Чат висит наверху, пока не ответите («подождите 5 минут»)", "Жауап бергенше чат жоғарыда тұрады («5 минут күтіңіз»)", "Keeps the chat on top until you reply (“wait 5 minutes”)"],
+"sup.a_delete": ["Удалить чат", "Чатты жою", "Delete chat"],
+"sup.a_delete_s": ["Только переписка. Подписка и ключи остаются", "Тек хат-хабар. Жазылым мен кілттер қалады", "Only the messages. Subscription and keys stay"],
+"sup.del_sure": ["Точно удалить ({n})?", "Нақты жою ({n})?", "Really delete ({n})?"],
+"sup.done_delete": ["Удалено чатов: {n}", "Жойылған чаттар: {n}", "Chats deleted: {n}"],
+"sup.done_close": ["Решено: {n}", "Шешілді: {n}", "Resolved: {n}"],
+"sup.done_open": ["Открыто снова: {n}", "Қайта ашылды: {n}", "Reopened: {n}"],
+"sup.done_pin": ["Готово", "Дайын", "Done"],
+"sup.done_remind": ["Готово", "Дайын", "Done"],
+"sup.done_read": ["Отмечено прочитанным", "Оқылды деп белгіленді", "Marked as read"],
+"sup.auto_t": ["Автоочистка", "Автотазалау", "Auto-cleanup"],
+"sup.auto_s": ["Решённые чаты, где больше 30 дней тишина, удаляются сами", "30 күннен астам үнсіз шешілген чаттар өздігінен жойылады", "Resolved chats silent for 30+ days are deleted automatically"],
+"sup.auto_on": ["Автоочистка включена", "Автотазалау қосулы", "Auto-cleanup is on"],
+"sup.auto_off": ["Автоочистка выключена", "Автотазалау өшірулі", "Auto-cleanup is off"],
+"sup.msg_t": ["Сообщение", "Хабарлама", "Message"],
+"sup.m_copy": ["Скопировать текст", "Мәтінді көшіру", "Copy text"],
+"sup.m_save": ["Сохранить файл", "Файлды сақтау", "Save file"],
+"sup.m_del": ["Удалить сообщение", "Хабарламаны жою", "Delete message"],
+"sup.m_del_both": ["И у человека в Telegram (если прошло меньше 48 часов)", "Адамның Telegram-ында да (48 сағаттан аз өтсе)", "Also in their Telegram (if under 48 hours)"],
+"sup.m_del_here": ["Только из переписки в кабинете", "Тек кабинеттегі хат-хабардан", "Only from the cabinet chat"],
+"sup.m_del_sure": ["Точно удалить?", "Нақты жою?", "Really delete?"],
+"sup.m_deleted": ["Сообщение удалено", "Хабарлама жойылды", "Message deleted"],
+// ── Админка: деньги ──
+"mn.title": ["Деньги", "Ақша", "Money"],
+"mn.tile_s": ["Сегодня пополнили {s} · график, лента, топ", "Бүгін {s} толтырылды · график, лента, топ", "Topped up today {s} · chart, feed, top"],
+"mn.today": ["Сегодня", "Бүгін", "Today"],
+"mn.week": ["Неделя", "Апта", "Week"],
+"mn.month": ["Месяц", "Ай", "Month"],
+"mn.all": ["Всё время", "Барлық уақыт", "All time"],
+"mn.topups": ["Пополнения", "Толтырулар", "Top-ups"],
+"mn.count": [["{n} платёж", "{n} платежа", "{n} платежей"], ["{n} төлем"], ["{n} payment", "{n} payments"]],
+"mn.sales": ["Покупки", "Сатып алулар", "Purchases"],
+"mn.sales_s": ["подписки, продления, подарки", "жазылымдар, ұзарту, сыйлықтар", "subscriptions, renewals, gifts"],
+"mn.sales_l": ["покупки", "сатып алу", "purchases"],
+"mn.avg": ["Средний чек", "Орташа чек", "Average payment"],
+"mn.payers": ["платили {n} чел.", "{n} адам төледі", "{n} paying people"],
+"mn.refunds": ["Возвраты", "Қайтарулар", "Refunds"],
+"mn.payouts": ["Выплаты партнёрам", "Серіктестерге төлем", "Partner payouts"],
+"mn.chart": ["По дням", "Күндер бойынша", "By day"],
+"mn.chart_s": ["нажмите на столбик", "бағанды басыңыз", "tap a bar"],
+"mn.feed": ["Последние операции", "Соңғы операциялар", "Latest operations"],
+"mn.card": ["карта", "карта", "card"],
+"mn.manual": ["вручную", "қолмен", "manual"],
+"mn.empty": ["Пока пусто", "Әзірге бос", "Nothing yet"],
+"mn.top": ["Топ по пополнениям", "Толтыру бойынша топ", "Top by top-ups"],
+"mn.top_s": [["{n} платёж · последний {d}", "{n} платежа · последний {d}", "{n} платежей · последний {d}"], ["{n} төлем · соңғысы {d}"], ["{n} payment · last {d}", "{n} payments · last {d}"]],
+// ── Админка: приложения ──
+"ap.title": ["Приложения", "Қолданбалар", "Apps"],
+"ap.tile_s": ["Залить новую версию для Android и Windows", "Android мен Windows үшін жаңа нұсқа жүктеу", "Upload a new Android or Windows version"],
+"ap.note": ["Новая версия сразу уходит на скачивание — без рассылок. Прошлая сохраняется: её можно вернуть.", "Жаңа нұсқа бірден жүктеуге шығады — таратусыз. Алдыңғысы сақталады: оны қайтаруға болады.", "A new version goes live for download right away — no broadcast. The previous one is kept and can be restored."],
+"ap.ver": ["Версия {v} на скачивании", "Жүктеуде {v} нұсқасы", "Version {v} is live"],
+"ap.loaded": ["Файл на скачивании", "Файл жүктеуде", "File is live"],
+"ap.none": ["Файл ещё не загружен", "Файл әлі жүктелмеген", "No file uploaded yet"],
+"ap.when": ["Залит", "Жүктелді", "Uploaded"],
+"ap.size": ["Размер", "Көлемі", "Size"],
+"ap.by": ["Кто", "Кім", "By"],
+"ap.new": ["Загрузить новую версию ({e})", "Жаңа нұсқаны жүктеу ({e})", "Upload a new version ({e})"],
+"ap.first": ["Загрузить файл ({e})", "Файлды жүктеу ({e})", "Upload the file ({e})"],
+"ap.back": ["Вернуть прошлую ({v})", "Алдыңғысын қайтару ({v})", "Restore previous ({v})"],
+"ap.prev": ["прошлая", "алдыңғы", "previous"],
+"ap.back_sure": ["Точно вернуть?", "Нақты қайтару?", "Really restore?"],
+"ap.back_ok": ["Прошлая версия снова на скачивании", "Алдыңғы нұсқа қайтадан жүктеуде", "The previous version is live again"],
+"ap.check": ["Проверить: скачать как человек", "Тексеру: адам сияқты жүктеу", "Check: download like a user"],
+"ap.checking": ["Проверяю файл…", "Файлды тексеріп жатырмын…", "Checking the file…"],
+"ap.ok": ["Готово! Люди уже качают новую версию", "Дайын! Адамдар жаңа нұсқаны жүктеп жатыр", "Done! People already get the new version"],
+"ap.tg": ["Файл до {n} МБ. Можно и по-старому: прислать APK боту в личку (до 20 МБ).", "{n} МБ-қа дейінгі файл. Ескіше де болады: APK-ны ботқа жіберу (20 МБ-қа дейін).", "Files up to {n} MB. The old way works too: send the APK to the bot (up to 20 MB)."],
+// ── Админка: рассылка ──
+"bc.att_media": ["Фото или видео", "Фото немесе видео", "Photo or video"],
+"bc.att_file": ["Файл", "Файл", "File"],
+"bc.att_ready": ["загружено", "жүктелді", "uploaded"],
+"bc.btn_t": ["Кнопка под сообщением", "Хабарлама астындағы батырма", "Button under the message"],
+"bc.b_cab": ["Кабинет", "Кабинет", "Cabinet"],
+"bc.b_renew": ["Продлить", "Ұзарту", "Renew"],
+"bc.b_none": ["Без кнопки", "Батырмасыз", "No button"],
+"bc.blocked_all": ["Заблокировали бота: {n} — им не отправляем", "Ботты бұғаттағандар: {n} — оларға жібермейміз", "Blocked the bot: {n} — we skip them"],
+"bc.test_s": ["Сначала проверьте на себе: сообщение придёт вам в бот точно так, как увидят люди", "Алдымен өзіңізге тексеріңіз: хабарлама ботқа адамдар көретіндей келеді", "Test on yourself first: it arrives in the bot exactly as people will see it"],
+"bc.k_sent": ["Дошло", "Жетті", "Delivered"],
+"bc.k_blocked": ["Заблокировали", "Бұғаттады", "Blocked"],
+"bc.k_failed": ["Ошибки", "Қателер", "Errors"],
+"bc.stop": ["Остановить рассылку", "Таратуды тоқтату", "Stop broadcast"],
+"bc.stopped": ["остановлена", "тоқтатылды", "stopped"],
+"bc.hist": ["История рассылок", "Таратулар тарихы", "Broadcast history"],
+"bc.h_line": ["Дошло {s} из {n} · заблокировали {b}", "{n} ішінен {s} жетті · {b} бұғаттады", "Delivered {s} of {n} · blocked {b}"],
+// ── Ключи и подключение по шагам ──
+"kc.key": ["Ключ", "Кілт", "Key"],
+"kc.soon": ["осталось {n} дн.", "{n} күн қалды", "{n} days left"],
+"kc.connect": ["Подключить", "Қосу", "Connect"],
+"pl.title": ["Где подключаем?", "Қайда қосамыз?", "Where do we connect?"],
+"pl.this": ["это устройство", "осы құрылғы", "this device"],
+"pl.android_s": ["Приложение MAGGA VPN · ключ", "MAGGA VPN қолданбасы · кілт", "MAGGA VPN app · key"],
+"pl.ios_s": ["Через приложение Happ · все страны сразу", "Happ қолданбасы арқылы · барлық елдер бірден", "Via the Happ app · all countries at once"],
+"pl.windows_s": ["Программа MAGGA VPN · ключ", "MAGGA VPN бағдарламасы · кілт", "MAGGA VPN program · key"],
+"pl.other": ["Mac и другое: WireGuard (файл или QR)", "Mac және басқа: WireGuard (файл немесе QR)", "Mac and others: WireGuard (file or QR)"],
+"g.step": ["Шаг {i} из {n}", "{n} ішінен {i}-қадам", "Step {i} of {n}"],
+"g.next": ["Дальше", "Әрі қарай", "Next"],
+"g.done": ["Готово", "Дайын", "Done"],
+"g.ver": ["Версия {v} от {d}", "{d} күнгі {v} нұсқасы", "Version {v} from {d}"],
+"g.upd": ["Обновлено {d}", "{d} жаңартылды", "Updated {d}"],
+"g.a1": ["Скачайте приложение MAGGA VPN", "MAGGA VPN қолданбасын жүктеңіз", "Download the MAGGA VPN app"],
+"g.a1s": ["Файл сохранится в «Загрузки». Откройте его и нажмите «Установить». Если Android спросит — разрешите установку.", "Файл «Жүктеулерге» сақталады. Оны ашып, «Орнату» басыңыз. Android сұраса — орнатуға рұқсат беріңіз.", "The file is saved to Downloads. Open it and tap Install. If Android asks, allow the installation."],
+"g.a1b": ["Скачать MAGGA VPN", "MAGGA VPN жүктеу", "Download MAGGA VPN"],
+"g.k1": ["Скопируйте ключ", "Кілтті көшіріңіз", "Copy the key"],
+"g.k1s": ["Одна кнопка — и ключ этого устройства уже в буфере.", "Бір батырма — осы құрылғының кілті буферде.", "One tap — this device's key is copied."],
+"g.k1s_all": ["У каждого устройства свой ключ. Нажмите на нужный — он скопируется.", "Әр құрылғының өз кілті бар. Керектісін басыңыз — көшіріледі.", "Each device has its own key. Tap the one you need to copy it."],
+"g.a3": ["Вставьте ключ в приложение", "Кілтті қолданбаға қойыңыз", "Paste the key into the app"],
+"g.a3s": ["Откройте MAGGA VPN → вкладка «Premium» → «Вставить» → «Активировать Premium».", "MAGGA VPN ашыңыз → «Premium» қойындысы → «Вставить» → «Активировать Premium».", "Open MAGGA VPN → Premium tab → «Вставить» (Paste) → «Активировать Premium» (Activate)."],
+"g.a4": ["Включите VPN", "VPN қосыңыз", "Turn on the VPN"],
+"g.a4s": ["Нажмите на большую кнопку — готово. Android один раз спросит разрешение на VPN.", "Үлкен батырманы басыңыз — дайын. Android бір рет VPN рұқсатын сұрайды.", "Tap the big button — done. Android asks for VPN permission once."],
+"g.a4s_locs": ["Нажмите на большую кнопку. Страну (Алматы, Австралия) меняйте во вкладке «Локации».", "Үлкен батырманы басыңыз. Елді (Алматы, Австралия) «Локациялар» қойындысында ауыстырыңыз.", "Tap the big button. Switch country (Almaty, Australia) in the Locations tab."],
+"g.i1": ["Установите Happ", "Happ орнатыңыз", "Install Happ"],
+"g.i1s": ["Бесплатное приложение для подключения. Аккаунт в России — первая кнопка, другие страны — вторая.", "Қосылуға арналған тегін қолданба. Ресей аккаунты — бірінші батырма, басқа елдер — екінші.", "A free app for connecting. Russian App Store account — first button, other countries — second."],
+"g.i1ru": ["Happ · App Store России", "Happ · Ресей App Store", "Happ · Russian App Store"],
+"g.i1gl": ["Happ · другие страны", "Happ · басқа елдер", "Happ · other countries"],
+"g.i2": ["Добавьте MAGGA VPN в Happ", "MAGGA VPN-ді Happ-қа қосыңыз", "Add MAGGA VPN to Happ"],
+"g.i2s": ["Нажмите кнопку и на открывшейся странице — «Открыть в Happ». Все страны добавятся сами и будут обновляться.", "Батырманы басып, ашылған бетте — «Happ-та ашу». Барлық елдер өздігінен қосылып, жаңарып тұрады.", "Tap the button, then “Open in Happ” on the page. All countries are added and stay up to date."],
+"g.i2b": ["Подключить в Happ", "Happ-та қосу", "Connect in Happ"],
+"g.i2b_n": ["В Happ: {n}", "Happ-та: {n}", "In Happ: {n}"],
+"g.i2c": ["Скопировать ссылку (Happ → «+» → «Вставить из буфера»)", "Сілтемені көшіру (Happ → «+» → «Буферден қою»)", "Copy link (Happ → “+” → “Paste from clipboard”)"],
+"g.i2c_ok": ["Ссылка скопирована — вставьте её в Happ", "Сілтеме көшірілді — оны Happ-қа қойыңыз", "Link copied — paste it into Happ"],
+"g.i3": ["Разрешите VPN", "VPN-ге рұқсат беріңіз", "Allow the VPN"],
+"g.i3s": ["При первом включении iPhone спросит разрешение — нажмите «Разрешить» и подтвердите паролем или Face ID.", "Алғаш қосқанда iPhone рұқсат сұрайды — «Рұқсат ету» басып, құпиясөзбен не Face ID-мен растаңыз.", "The first time, iPhone asks for permission — tap Allow and confirm with your passcode or Face ID."],
+"g.i4": ["Выберите страну и включите", "Елді таңдап, қосыңыз", "Pick a country and turn it on"],
+"g.i4s": ["В списке — все наши страны. Срок подписки Happ покажет сам, продлили — обновится.", "Тізімде — біздің барлық елдер. Жазылым мерзімін Happ өзі көрсетеді, ұзартсаңыз — жаңарады.", "All our countries are in the list. Happ shows the subscription date and updates when you renew."],
+"g.w1": ["Скачайте MAGGA VPN для Windows", "Windows үшін MAGGA VPN жүктеңіз", "Download MAGGA VPN for Windows"],
+"g.w1s": ["Откройте скачанный файл и нажмите «Установить». Если Windows предупредит — «Подробнее» → «Выполнить в любом случае», а на вопрос о разрешении — «Да».", "Жүктелген файлды ашып, «Установить» басыңыз. Windows ескертсе — «Подробнее» → «Выполнить в любом случае», рұқсат сұраса — «Да».", "Open the downloaded file and click «Установить» (Install). If Windows warns you — “More info” → “Run anyway”; if it asks for permission — “Yes”."],
+"g.w1b": ["Скачать для Windows", "Windows үшін жүктеу", "Download for Windows"],
+"g.w3": ["Вставьте ключ", "Кілтті қойыңыз", "Paste the key"],
+"g.w3s": ["Откройте MAGGA VPN → «Premium» → вставьте ключ (Ctrl+V) → «Активировать».", "MAGGA VPN ашыңыз → «Premium» → кілтті қойыңыз (Ctrl+V) → «Активировать».", "Open MAGGA VPN → Premium → paste the key (Ctrl+V) → «Активировать» (Activate)."],
+"g.w4": ["Включите VPN", "VPN қосыңыз", "Turn on the VPN"],
+"g.w4s": ["Нажмите на мишку на главной — VPN включится. Значок в трее покажет, что он работает.", "Басты беттегі аюды басыңыз — VPN қосылады. Трейдегі белгіше оның жұмыс істеп тұрғанын көрсетеді.", "Click the bear on the main screen — the VPN turns on. The tray icon shows it's working."],
+"g.w4s_locs": ["Нажмите на мишку на главной — VPN включится. Страну выбирайте во вкладке «Локации».", "Басты беттегі аюды басыңыз — VPN қосылады. Елді «Локации» қойындысында таңдаңыз.", "Click the bear on the main screen — the VPN turns on. Pick the country in the «Локации» (Locations) tab."],
+"g.no_ios": ["Подключение iPhone через Happ появится чуть позже. Пока — через WireGuard:", "iPhone-ды Happ арқылы қосу сәл кейін пайда болады. Әзірге — WireGuard арқылы:", "Connecting iPhone via Happ is coming soon. For now — via WireGuard:"],
+"g.no_win": ["Программа для Windows скоро. Пока — через WireGuard:", "Windows бағдарламасы жақында. Әзірге — WireGuard арқылы:", "The Windows program is coming soon. For now — via WireGuard:"],
+"g.no_android": ["Приложение скоро. Пока — через WireGuard:", "Қолданба жақында. Әзірге — WireGuard арқылы:", "The app is coming soon. For now — via WireGuard:"],
+"g.wg": ["Подключить через WireGuard", "WireGuard арқылы қосу", "Connect via WireGuard"],
+"g.wg_list": ["К устройствам", "Құрылғыларға", "To devices"],
+"conn.or_wg_ios": ["Или через WireGuard (файл настроек)", "Немесе WireGuard арқылы (баптау файлы)", "Or via WireGuard (settings file)"],
+"conn.or_happ": ["Через Happ проще — все страны сразу", "Happ арқылы оңайырақ — барлық елдер бірден", "Happ is easier — all countries at once"],
+// надписи на картинках
+"gp.install": ["Установить", "Орнату", "Install"],
+"gp.your_key": ["Ключ MAGGA VPN", "MAGGA VPN кілті", "MAGGA VPN key"],
+"gp.copy": ["Скопировать", "Көшіру", "Copy"],
+"gp.copied": ["Скопировано", "Көшірілді", "Copied"],
+"gp.connected": ["Подключено", "Қосылды", "Connected"],
+"gp.get": ["Загрузить", "Жүктеу", "Get"],
+"gp.until": ["до {d}", "{d} дейін", "until {d}"],
+"gp.sub_ok": ["подписка активна", "жазылым белсенді", "subscription active"],
+"gp.auto": ["страны добавились сами", "елдер өздігінен қосылды", "countries added automatically"],
+"gp.allow_t1": ["«Happ» запрашивает разрешение", "«Happ» VPN конфигурацияларын", "“Happ” Would Like to Add"],
+"gp.allow_t2": ["на добавление конфигураций VPN", "қосуға рұқсат сұрайды", "VPN Configurations"],
+"gp.allow_s": ["Нужно только один раз", "Бір рет қана керек", "Needed only once"],
+"gp.allow": ["Разрешить", "Рұқсат ету", "Allow"],
+"gp.deny": ["Не разрешать", "Рұқсат етпеу", "Don't allow"],
 };
 
 "use strict";
@@ -2374,7 +2753,16 @@ const IC = {
  ext:"M14 3h7v7M10 14 21 3M21 14v7H3V3h7", dots:"M5 12h.01M12 12h.01M19 12h.01", moon:"M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z", sbp:"M4 4l8 4.5L20 4v16l-8-4.5L4 20zM12 8.5v7",
  vol:"M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13", mute:"M11 5 6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5",
  tool:"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z",
- wifi:"M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M12 20h.01"
+ wifi:"M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M12 20h.01",
+ mic:"M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7",
+ play:"M8 5.2v13.6L19 12z", pause:"M8.5 5v14M15.5 5v14", stop:"M6 6h12v12H6z",
+ video:"M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 10l5-3v10l-5-3",
+ image:"M4 5h16v14H4zM8.5 9.5h.01M20 15l-5-5-9 9",
+ pin:"M9 3h6l-1 6 4 3v1H6v-1l4-3zM12 13v8", bell:"M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0",
+ eye:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+ box:"M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9", iphone:"M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10.5 4.5h3M11 19h2",
+ money:"M12 3v18M16.5 7.5c-.8-1.5-2.4-2-4.5-2-2.6 0-4 1.3-4 3 0 4.3 9 2.4 9 7 0 1.8-1.7 3-4.5 3-2.3 0-4-.8-4.8-2.4", undo:"M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3",
+ selall:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", file:"M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"
 };
 const icon = (n, cls) => '<svg viewBox="0 0 24 24" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : '') + '><path d="' + (IC[n] || IC.info) + '"/></svg>';
 function icons(root){ (root || document).querySelectorAll("i[data-ic]").forEach(el => { el.outerHTML = icon(el.dataset.ic); }); }
@@ -2495,7 +2883,7 @@ function t(key, v){
   return s;
 }
 function plural(forms, n){
-  n = Math.abs(Number(n) || 0);
+  n = Math.abs(Number(String(n).replace(/[^\d.-]/g, "")) || 0);  // «1 234» тоже число
   if (LANG === "ru") { const a = n % 10, b = n % 100; return forms[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2] ?? forms[0]; }
   if (LANG === "en") return n === 1 ? forms[0] : (forms[1] ?? forms[0]);
   return forms[0];
@@ -2622,7 +3010,7 @@ async function copy(text, msg){
 function openLink(u){ if (!u) return; if (tg && tg.openLink) tg.openLink(u); else window.open(u, "_blank"); }
 function openTg(u){ if (tg && tg.openTelegramLink) tg.openTelegramLink(u); else window.open(u, "_blank"); }
 function share(url, text){ openTg("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text || "")); }
-const absUrl = u => !u ? "" : /^https?:/.test(u) ? u : CFG.api + u;
+const absUrl = u => !u ? "" : /^(https?:|blob:|data:)/.test(u) ? u : CFG.api + u;
 
 // ═══════════════════════ Данные ═══════════════════════
 let S = {
@@ -2710,7 +3098,7 @@ const TABS = ["home", "plans", "wallet", "friends", "help"];
 let curTab = "home", prevTab = "home";
 const curView = {home: "main", plans: "list", wallet: "main", friends: "main", help: "main", profile: "main", admin: "main"};
 const PARENT = { home: {connect: "main", wheel: "main", fortune: "main", gift: "main", ach: "main"}, plans: {checkout: "list"}, wallet: {pay: "main"},
-                 help: {chat: "main", docs: "main", doc: "docs", sup: "main"}, admin: {payouts: "main", broadcast: "main", promos: "main", people: "main", user: "people"} };
+                 help: {chat: "main", docs: "main", doc: "docs", sup: "main"}, admin: {payouts: "main", broadcast: "main", promos: "main", people: "main", user: "people", money: "main", apps: "main"} };
 const DEFAULT_VIEW = {plans: "list"};
 let payBack = null;  // куда вернуться после пополнения
 function indTo(i, animate){
@@ -2886,6 +3274,13 @@ function renderConnect(){
          '<button class="btn" data-a="buy">' + esc(t("a.buy_sub")) + '</button></div>';
     $("connBody").innerHTML = h; return;
   }
+  // Android, iPhone (Happ), Windows — шаги с картинками; WireGuard — запасной путь ниже по ссылке
+  const gs = CONN !== "mac" && !CONN_WG && devs.length ? guideSteps(CONN, null) : null;
+  if (gs) {
+    h += '<div class="guide card flat">' + guideHtml(gs, CONN, null) + '</div>' +
+         '<button class="linkbtn mt" data-a="connWg" data-x="1">' + esc(t(CONN === "ios" ? "conn.or_wg_ios" : "conn.or_wg")) + icon("chev") + '</button>' + fixTile() + '<div class="note c mt">' + esc(t("conn.one_key")) + '</div>';
+    $("connBody").innerHTML = h; guideBind($("connBody")); return;
+  }
   const keyList = devs.map(d => '<button class="li" data-a="copyKey" data-x="' + esc(d.key) + '"><span class="ti sm gray">' + icon(devIcon(d)) + '</span><span class="tt"><b>' + esc(devName(d)) + '</b><span class="mono mut">' + esc(d.key) + '</span></span>' + icon("copy", "ch") + '</button>').join("");
   const confList = devs.map(d => '<button class="li" data-a="devQr" data-x="' + d.sid + '"><span class="ti sm gray">' + icon(devIcon(d)) + '</span><span class="tt"><b>' + esc(devName(d)) + '</b><span class="mut sm">' + esc(t("conn.qr_file")) + '</span></span>' + icon("qr", "ch") + '</button>').join("");
   const none = devs.length ? "" : '<div class="li mut sm">' + esc(t("conn.all_free")) + '</div>';
@@ -2906,12 +3301,15 @@ function renderConnect(){
     const store = CONN === "ios" ? STORE.ios : STORE.mac;
     steps = connStep(1, t("conn.i1"), '<button class="btn s mt" data-a="link" data-x="' + store + '">' + icon("ext") + esc(t("conn.appstore")) + '</button>') +
             connStep(2, t("conn.i2"), esc(t(CONN === "ios" ? "conn.i2s" : "conn.m2s"))) + connStep(3, t("conn.i3"), esc(t("conn.i3s")));
-    h += '<div class="card"><ol class="steps">' + steps + '</ol></div>' + locNote(false) + '<div class="dayh">' + esc(t("conn.your_devs")) + '</div><div class="lst">' + confList + none + '</div>';
+    h += '<div class="card"><ol class="steps">' + steps + '</ol>' + (CONN === "ios" && CONN_WG && devs.some(d => d.happ) ? '<button class="linkbtn mt" data-a="connWg" data-x="0">' + esc(t("conn.or_happ")) + icon("chev") + '</button>' : '') + '</div>' +
+         locNote(false) + '<div class="dayh">' + esc(t("conn.your_devs")) + '</div><div class="lst">' + confList + none + '</div>';
   } else {
-    steps = dl.windows
+    steps = dl.windows && !CONN_WG
       ? connStep(1, t("conn.w1"), '<button class="btn s mt" data-a="download" data-x="windows">' + icon("dl") + esc(t("conn.get_win")) + '</button>') + connStep(2, t("conn.w2"), esc(t("conn.w2s"))) + connStep(3, t("conn.a3"), esc(t("conn.w3s")))
       : connStep(1, t("conn.wg1"), '<button class="btn s mt" data-a="link" data-x="' + STORE.win + '">' + icon("dl") + esc(t("conn.get_wg")) + '</button>') + connStep(2, t("conn.i2"), esc(t("conn.wg2s"))) + connStep(3, t("conn.i3"), esc(t("conn.wg3s")));
-    h += '<div class="card"><ol class="steps">' + steps + '</ol></div>' + locNote(!!dl.windows) + '<div class="dayh">' + esc(dl.windows ? t("conn.your_keys") : t("conn.your_devs")) + '</div><div class="lst">' + (dl.windows ? keyList : confList) + none + '</div>';
+    const winApp = dl.windows && !CONN_WG;
+    h += '<div class="card"><ol class="steps">' + steps + '</ol>' + (dl.windows && CONN_WG ? '<button class="linkbtn mt" data-a="connWg" data-x="0">' + esc(t("conn.or_app")) + icon("chev") + '</button>' : '') + '</div>' +
+         locNote(!!winApp) + '<div class="dayh">' + esc(winApp ? t("conn.your_keys") : t("conn.your_devs")) + '</div><div class="lst">' + (winApp ? keyList : confList) + none + '</div>';
   }
   if (awgAny() && realDevs().length) h += '<div class="card awgcard"><div class="rowl"><span class="ti sm acc">🛡</span><div class="grow col"><b>' + esc(t("awg.card_t")) + '</b><span class="mut sm">' + esc(t("awg.card_s")) + '</span></div></div>' +
     '<button class="btn s mt" data-a="awgOpen">' + esc(t("awg.card_b")) + '</button></div>';
@@ -3417,7 +3815,8 @@ function renderGift(){
 }
 
 // ═══════════════════════ Устройства ═══════════════════════
-const devName = d => d.name || t("dev.n", {n: d.device || 1});
+// «Устройство 1, 2, 3» — по порядку в списке (у пробного и купленного ключа номера внутри подписок совпадают)
+const devName = d => { if (d.name) return d.name; const i = realDevs().findIndex(x => x.sid === d.sid); return t("dev.n", {n: i >= 0 ? i + 1 : (d.device || 1)}); };
 function devIcon(d){ const n = (d.name || "").toLowerCase(); return /mac|windows|win|pc|ноут|laptop|компьют|ноутбук|desktop/.test(n) ? "laptop" : "phone"; }
 // Система устройства по его названию («iPhone мамы», «Ноутбук»): "" — не понять, тогда считаем, что это тот, с которого открыт кабинет
 function devHint(d){
@@ -3441,7 +3840,7 @@ function renderDevices(){
   }
   let td = 0, tu = 0, md = 0;
   for (const d of A) { const x = TRAFFIC[d.sid]; if (x) { td += x.today[0]; tu += x.today[1]; md += x.month[0] + x.month[1]; } }
-  h += '<div class="sumbar"><div><span class="mut xs">' + esc(t("dev.today")) + '</span><b>' + icon("dn") + bytes(td) + '</b></div><div><span class="mut xs">' + esc(t("dev.month")) + '</span><b>' + bytes(md) + '</b></div><div><span class="mut xs">' + esc(t("dev.devices")) + '</span><b>' + realDevs().length + ' / ' + A.length + '</b></div></div>';
+  h += '<div class="sumbar"><div><span class="mut xs">' + esc(t("dev.today")) + '</span><b>' + icon("dn") + bytes(td) + '</b></div><div><span class="mut xs">' + esc(t("dev.month")) + '</span><b>' + bytes(md) + '</b></div><div><span class="mut xs">' + esc(t("dev.devices_t")) + '</span><b>' + realDevs().length + ' / ' + A.length + '</b></div></div>';
   for (const d of A) {
     if (d.free) {
       h += '<div class="dev free"><div class="hd"><div class="di">' + icon("plus") + '</div><div class="grow col"><b>' + esc(t("dev.free")) + '</b><span class="mut sm">' + esc(t("dev.free_s", {d: fmtDate(d.until_iso, {day: "numeric", month: "short"})})) + '</span></div></div>' +
@@ -3450,16 +3849,18 @@ function renderDevices(){
     }
     const x = TRAFFIC[d.sid], st = devState(d), on = st.on;
     const where = st.loc && st.hs && locsAll().length > 1 ? " · " + (LOC_FLAG[st.loc] || "") : "";
-    h += '<div class="dev"><div class="hd"><div class="di">' + icon(devIcon(d)) + '<span class="dot ' + (on ? "on" : "") + '"></span></div><div class="grow col"><b>' + esc(devName(d)) + '</b>' +
+    const lf = left(d.until_iso);
+    h += '<div class="dev kc' + (on ? " on" : "") + '"><div class="hd"><div class="di">' + icon(devIcon(d)) + '<span class="dot ' + (on ? "on" : "") + '"></span></div><div class="grow col"><b>' + esc(devName(d)) + '</b>' +
          '<span class="sm ' + (on ? "ok" : "mut") + '">' + esc(st.text + where) + (d.pushed ? "" : ' · ' + esc(t("dev.pending"))) + '</span></div>' +
-         '<button class="ib" data-a="devMenu" data-x="' + d.sid + '" data-tl="a.more">' + icon("dots") + '</button></div>';
+         '<button class="ib" data-a="devMenu" data-x="' + d.sid + '" data-tl="a.more">' + icon("dots") + '</button></div>' +
+         '<button class="kc-key" data-a="copyKey" data-x="' + esc(d.key) + '"><span class="kk">' + icon("key") + '</span><span class="tt"><span class="mut xs">' + esc(t("kc.key")) + ' · ' + esc(t("dev.until", {d: fmtDate(d.until_iso, {day: "numeric", month: "short"})})) +
+         (lf.days <= 3 ? ' · <span class="bad">' + esc(t("kc.soon", {n: Math.max(0, lf.days)})) + '</span>' : '') + '</span><b class="mono">' + esc(d.key) + '</b></span>' + icon("copy") + '</button>';
     if (x) {
       const vals = (x.days || []).slice(-14).map(r => (r[1] || 0) + (r[2] || 0)), mx = Math.max(1, ...vals);
       h += '<div class="tr"><span>' + icon("dn") + ' <b>' + bytes(x.today[0]) + '</b> ' + esc(t("dev.today_s")) + '</span><span>' + icon("up") + ' <b>' + bytes(x.today[1]) + '</b></span><span>' + esc(t("dev.month_s")) + ' <b>' + bytes(x.month[0] + x.month[1]) + '</b></span></div>';
       if (vals.length > 1) h += '<div class="chart">' + vals.map((v, i) => '<i class="' + (v ? "" : "z") + (i === vals.length - 1 ? " today" : "") + '" style="height:' + Math.max(3, Math.round(100 * v / mx)) + '%"></i>').join("") + '</div>';
     }
-    h += '<div class="acts"><button class="btn o" data-a="copyKey" data-x="' + esc(d.key) + '">' + icon("key") + '<span class="mono" style="font-size:12px">' + esc(d.key) + '</span></button>' +
-         '<button class="btn o" data-a="devQr" data-x="' + d.sid + '">' + icon("qr") + esc(t("dev.qr")) + '</button></div>' +
+    h += '<button class="btn kc-go" data-a="connWhere" data-x="' + d.sid + '">' + icon("bolt") + esc(t("kc.connect")) + '<span class="kc-pl">' + icon("phone") + icon("iphone") + icon("laptop") + '</span></button>' +
          (st.known && !st.hs ? '<button class="linkbtn fixlink" data-a="fixOpen" data-x="' + d.sid + '">' + icon("tool") + esc(t("fix.tile")) + icon("chev") + '</button>' : '') + '</div>';
   }
   if (A.length < S.max_devices)
@@ -3476,6 +3877,171 @@ function devMenu(sid){
     '<button class="li" data-a="copyKey" data-x="' + esc(d.key) + '"><span class="ti sm gray">' + icon("copy") + '</span><span class="tt"><b>' + esc(t("dev.copy_key")) + '</b><span class="mono mut">' + esc(d.key) + '</span></span></button>' +
     '<button class="li" data-a="devQr" data-x="' + sid + '"><span class="ti sm gray">' + icon("qr") + '</span><span class="tt"><b>' + esc(t("dev.qr_long")) + '</b></span>' + icon("chev", "ch") + '</button>' +
     '<button class="li" data-a="devOff" data-x="' + sid + '"><span class="ti sm red">' + icon("power") + '</span><span class="tt"><b class="bad">' + esc(t("dev.off")) + '</b><span class="mut sm">' + esc(t("dev.off_s")) + '</span></span></button></div>');
+}
+// ═══════════════════════ Подключение: «Где подключаем?» и шаги с картинками ═══════════════════════
+// У каждого ключа — кнопка «Подключить»: выбираешь Android / iPhone / Windows и идёшь по шагам.
+// Android и Windows — наше приложение и ключ. iPhone — приложение Happ и ссылка-подписка (все страны сразу).
+const HAPP = {ru: "https://apps.apple.com/ru/app/happ-lite/id6799917773", gl: "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215"};
+const PLATS = [["android", "phone", "Android", "pl.android_s"], ["ios", "iphone", "iPhone · iPad", "pl.ios_s"], ["windows", "laptop", "Windows", "pl.windows_s"]];
+// ── Картинки: телефон, ноутбук, экраны приложений. Цвета — из темы кабинета (классы g-*) ──
+const GPX = {
+  phone: inner => '<rect class="g-shadow" x="99" y="14" width="110" height="174" rx="21"/><rect class="g-dev" x="95" y="8" width="110" height="174" rx="21"/>' +
+    '<rect class="g-scr" x="101" y="14" width="98" height="162" rx="15"/>' + inner + '<rect class="g-notch" x="134" y="18" width="32" height="7" rx="3.5"/>',
+  laptop: inner => '<rect class="g-shadow" x="44" y="16" width="220" height="134" rx="11"/><rect class="g-dev" x="40" y="10" width="220" height="136" rx="11"/>' +
+    '<rect class="g-scr" x="47" y="17" width="206" height="122" rx="6"/>' + inner + '<path class="g-base" d="M18 148h264l-13 16H31z"/><rect class="g-notch" x="134" y="148" width="32" height="4" rx="2"/>',
+  // Палец, который нажимает: кончик — в точке (x, y), рука приходит снизу справа, от касания расходятся круги
+  tap: (x, y) => '<g transform="translate(' + x + ' ' + y + ')"><circle class="g-ring" r="10"/><circle class="g-ring g-ring2" r="10"/>' +
+    '<g transform="rotate(-24) scale(.85)"><g class="g-hand"><path class="g-hf" d="M-3.5 3.5a3.5 3.5 0 0 1 7 0V11q1.6-2.4 3.2 0q1.6-2.4 3.2 0q1.6-2.2 3.1.2C14.2 14 14 19 13 22q-1 3.5-3 4.5V36H-2v-10q-3.5-2-4.5-7q-.5-3 3-4.5z"/>' +
+    '<path class="g-hk" d="M3.5 11v3.6M6.7 11v3M9.9 11v3M-3.5 14.5q2 1.8 4.4 1.8"/><rect class="g-sleeve" x="-4" y="30" width="16" height="9" rx="2.5"/></g></g></g>',
+  // Номер шага прямо на картинке: ① ② ③
+  num: (x, y, n) => '<g class="g-num" transform="translate(' + x + ' ' + y + ')"><circle r="6.5"/><text y="2.7" text-anchor="middle">' + n + '</text></g>',
+  btn: (x, y, w, h, label, cls) => '<rect class="g-btn ' + (cls || "") + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '"/>' +
+    '<text class="g-bt ' + (cls || "") + '" x="' + (x + w / 2) + '" y="' + (y + h / 2 + 3) + '" text-anchor="middle">' + esc(label) + '</text>',
+  text: (x, y, s, cls, anchor) => '<text class="' + (cls || "g-t") + '" x="' + x + '" y="' + y + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(s) + '</text>',
+  logo: (x, y, w) => '<rect class="g-logo" x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '" rx="' + Math.round(w * .26) + '"/><image href="' + AVATAR + '" x="' + (x + 2) + '" y="' + (y + 2) + '" width="' + (w - 4) + '" height="' + (w - 4) + '" style="clip-path:inset(0 round ' + Math.round(w * .24) + 'px)"/>',
+  appic: (x, y, w) => '<rect class="g-happ" x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '" rx="' + Math.round(w * .26) + '"/>' +
+    '<path class="g-happg" d="M' + (x + w * .5) + ' ' + (y + w * .2) + 'l' + (w * .26) + ' ' + (w * .11) + 'v' + (w * .2) + 'c0 ' + (w * .17) + '-' + (w * .11) + ' ' + (w * .28) + '-' + (w * .26) + ' ' + (w * .34) + 'c-' + (w * .15) + '-' + (w * .06) + '-' + (w * .26) + '-' + (w * .17) + '-' + (w * .26) + '-' + (w * .34) + 'v-' + (w * .2) + 'z"/>',
+  float: (x, y, inner) => '<g transform="translate(' + x + ' ' + y + ')"><g class="g-float">' + inner + '</g></g>',
+  row: (x, y, w, flag, name, sub, cls) => '<rect class="g-row ' + (cls || "") + '" x="' + x + '" y="' + y + '" width="' + w + '" height="24" rx="8"/>' +
+    '<text class="g-t" x="' + (x + 7) + '" y="' + (y + 16) + '">' + flag + '</text><text class="g-t g-b" x="' + (x + 22) + '" y="' + (y + 15.5) + '">' + esc(name) + '</text>' +
+    (sub ? '<circle class="g-pow on" cx="' + (x + w - 11) + '" cy="' + (y + 12) + '" r="4"/>' : ''),
+  dl: '<rect class="g-card" width="58" height="58" rx="18"/><path class="g-ic" d="M29 15v22M20 29l9 9 9-9M17 44h24"/>',
+  // мишка MAGGA — как на кнопке в программе для Windows
+  bear: (cx, cy, s) => '<g transform="translate(' + (cx - 60 * s) + ' ' + (cy - 62 * s) + ') scale(' + s + ')"><circle class="g-bear" cx="32" cy="37" r="15"/><circle class="g-bear" cx="88" cy="37" r="15"/>' +
+    '<circle class="g-bear" cx="60" cy="64" r="37"/><rect class="g-glass" x="33" y="52" width="23" height="15" rx="6"/><rect class="g-glass" x="64" y="52" width="23" height="15" rx="6"/></g>',
+};
+// Подписи из наших приложений: они только на русском, поэтому и на картинке — как на экране
+const APP_TXT = {premium: "Premium", paste: "Вставить", activate: "Активировать", tap: "Нажми для подключения", safe: "✓ Защищено", key: "Ключ из бота", home: "Подключение", on: "VPN включён",
+  install: "Установить", cancel: "Отмена", forwin: "для Windows"};
+function gpic(kind, o){
+  o = o || {};
+  const key = String(o.key || "keyA1b2C3d4"), P = GPX, A = APP_TXT;
+  const locs = (o.locs && o.locs.length ? o.locs : ["kz"]).slice(0, 2);  // настоящие страны (Алматы, Сидней…)
+  const lrow = (i, x, y, w, sub, cls) => P.row(x, y, w, LOC_FLAG[locs[i]] || "🌍", locName(locs[i]), sub, cls);
+  let g = "";
+  if (kind === "apk") g = P.phone(P.logo(127, 36, 46) + P.text(150, 100, "MAGGA VPN", "g-t g-b g-c", "middle") + P.text(150, 113, o.ver ? "v" + o.ver + " · APK" : "APK", "g-m", "middle") +
+      '<rect class="g-barf" x="116" y="124" width="68" height="5" rx="2.5"/>' + P.btn(108, 140, 84, 22, t("gp.install"), "on")) +
+    P.tap(189, 155) + P.float(26, 50, P.dl);
+  else if (kind === "key") g = '<rect class="g-ticket" x="40" y="40" width="220" height="74" rx="18"/><path class="g-cut" d="M40 77h220"/>' +
+      '<circle class="g-hole" cx="40" cy="77" r="8"/><circle class="g-hole" cx="260" cy="77" r="8"/>' +
+      '<g transform="translate(58 52) scale(.9)"><path class="g-ic g-acc" d="M7 10.5a5.5 5.5 0 1 1 3.9 5.27L8 18.7V21H5.7v-2.3H3.4v-2.3l3.83-3.83A5.47 5.47 0 0 1 7 10.5zM14.5 8.5h.01"/></g>' +
+      P.text(84, 65, t("gp.your_key"), "g-m") + P.text(150, 100, key, "g-t g-b g-mono", "middle") +
+      P.btn(164, 124, 96, 28, t("gp.copy"), "on") + P.tap(256, 143) +
+      P.float(36, 127, '<rect class="g-toast" width="112" height="26" rx="13"/><text class="g-bt" x="56" y="17" text-anchor="middle">✓ ' + esc(t("gp.copied")) + '</text>');
+  else if (kind === "paste") g = P.phone(P.text(109, 42, A.premium, "g-t g-b g-c") +
+      '<rect class="g-in on" x="107" y="52" width="86" height="20" rx="6"/>' + P.text(112, 65.5, key.slice(0, 11), "g-t g-mono") +
+      '<rect class="g-chip" x="145" y="80" width="48" height="16" rx="6"/>' + P.text(169, 91, A.paste, "g-chipt g-xs g-b", "middle") +
+      P.btn(107, 106, 86, 20, A.activate, "on") +
+      '<rect class="g-nav" x="101" y="150" width="98" height="26"/>' +
+      '<circle class="g-navi" cx="118" cy="160" r="3"/><circle class="g-navi on" cx="141" cy="160" r="3.5"/><circle class="g-navi" cx="164" cy="160" r="3"/><circle class="g-navi" cx="185" cy="160" r="3"/>' +
+      P.text(141, 172, A.premium, "g-chipt g-xs g-b", "middle")) +
+    P.num(153, 151, 1) + P.num(145, 80, 2) + P.num(107, 106, 3);
+  else if (kind === "power") g = P.phone(P.text(150, 40, "MAGGA VPN", "g-t g-b", "middle") +
+      '<circle class="g-glow a" cx="150" cy="80" r="32"/><circle class="g-pow a" cx="150" cy="80" r="24"/><path class="g-pw" d="M150 70v10M142 74.5a11 11 0 1 0 16 0"/>' +
+      P.text(150, 124, A.tap, "g-m g-xxs", "middle") + lrow(0, 107, 134, 86, "", "sel")) + P.tap(164, 71) +
+    P.float(212, 54, '<rect class="g-toast" width="78" height="26" rx="13"/><text class="g-bt" x="39" y="17" text-anchor="middle">' + A.safe + '</text>');
+  else if (kind === "store") g = P.phone('<rect class="g-card2" x="107" y="34" width="86" height="40" rx="10"/>' + P.appic(112, 39, 30) + P.text(148, 52, "Happ", "g-t g-b") + P.text(148, 64, "Proxy Utility", "g-m g-xs") +
+      P.btn(110, 84, 80, 20, t("gp.get"), "on") + '<rect class="g-line" x="109" y="118" width="82" height="5" rx="2.5"/><rect class="g-line" x="109" y="129" width="64" height="5" rx="2.5"/><rect class="g-line" x="109" y="140" width="74" height="5" rx="2.5"/>' +
+      P.text(150, 164, "App Store", "g-m", "middle")) + P.tap(187, 99) + P.float(24, 52, P.dl);
+  else if (kind === "happadd") g = P.phone(P.appic(108, 30, 18) + P.text(131, 43, "Happ", "g-t g-b") + '<circle class="g-plus on" cx="187" cy="39" r="8"/><path class="g-pw" d="M187 35v8M183 39h8"/>' +
+      '<rect class="g-card2" x="107" y="56" width="86" height="28" rx="8"/>' + P.text(113, 68, "MAGGA VPN", "g-t g-b") + P.text(113, 79, o.until ? t("gp.until", {d: o.until}) : t("gp.sub_ok"), "g-m g-xs") +
+      locs.map((_, i) => lrow(i, 107, 90 + i * 28, 86, "", "")).join("") +
+      P.text(150, 163, t("gp.auto"), "g-m g-xxs", "middle")) +
+    P.float(12, 46, '<rect class="g-card" width="80" height="80" rx="20"/>' + P.logo(25, 11, 30) + P.text(40, 54, "MAGGA VPN", "g-t g-b g-xs", "middle") + P.btn(9, 59, 62, 15, "→ Happ", "on sm")) + P.tap(78, 117);
+  else if (kind === "allow") g = '<rect class="g-dim" x="30" y="16" width="240" height="160" rx="18"/>' +
+      '<rect class="g-alert" x="58" y="30" width="184" height="128" rx="16"/>' + P.text(150, 56, t("gp.allow_t1"), "g-t g-b", "middle") + P.text(150, 70, t("gp.allow_t2"), "g-t g-b", "middle") +
+      P.text(150, 90, t("gp.allow_s"), "g-m g-xs", "middle") + '<path class="g-sep" d="M58 108h184M150 108v50"/>' +
+      P.text(104, 138, t("gp.allow"), "g-blue g-b", "middle") + P.text(196, 138, t("gp.deny"), "g-blue", "middle") + P.tap(143, 150);
+  else if (kind === "happon") g = P.phone(P.appic(108, 26, 18) + P.text(131, 39, "Happ", "g-t g-b") +
+      '<circle class="g-glow" cx="150" cy="74" r="27"/><circle class="g-pow on" cx="150" cy="74" r="20"/><path class="g-pw" d="M150 65v9M143.6 69a9 9 0 1 0 12.8 0"/>' +
+      P.text(150, 113, t("gp.connected"), "g-ok g-b", "middle") + locs.map((_, i) => lrow(i, 105, 120 + i * 26, 90, i ? "" : "on", i ? "" : "on")).join("")) + P.tap(162, 64);
+  else if (kind === "exe") g = P.laptop('<rect class="g-win" x="62" y="24" width="176" height="106" rx="8"/><rect class="g-wbar" x="62" y="24" width="176" height="14" rx="7"/>' +
+      P.logo(76, 48, 30) + P.text(114, 61, "MAGGA VPN", "g-t g-b") + P.text(114, 74, A.forwin, "g-m g-xs") +
+      '<rect class="g-line" x="76" y="88" width="148" height="4" rx="2"/><rect class="g-line" x="76" y="96" width="104" height="4" rx="2"/>' +
+      P.btn(110, 108, 46, 15, A.cancel, "sm") + P.btn(160, 108, 68, 15, A.install, "on sm")) + P.tap(225, 120);
+  else if (kind === "winpaste") g = P.laptop('<rect class="g-win" x="52" y="22" width="196" height="112" rx="8"/><rect class="g-side" x="52" y="22" width="36" height="112" rx="8"/><rect class="g-side" x="76" y="22" width="12" height="112"/>' +
+      '<circle class="g-navi" cx="70" cy="44" r="3.5"/><circle class="g-navi on" cx="70" cy="60" r="4"/><circle class="g-navi" cx="70" cy="76" r="3.5"/><circle class="g-navi" cx="70" cy="92" r="3.5"/>' +
+      P.text(97, 42, A.premium, "g-t g-b g-c") + P.text(97, 58, A.key, "g-m g-xs") +
+      '<rect class="g-in on" x="97" y="64" width="82" height="20" rx="6"/>' + P.text(102, 77.5, key.slice(0, 11), "g-t g-mono") +
+      P.btn(184, 64, 58, 20, A.activate, "on sm") +
+      '<rect class="g-key" x="97" y="94" width="24" height="15" rx="4"/>' + P.text(109, 104.5, "Ctrl", "g-t g-xs g-b", "middle") + P.text(126, 104.5, "+", "g-m g-b", "middle") +
+      '<rect class="g-key" x="132" y="94" width="15" height="15" rx="4"/>' + P.text(139.5, 104.5, "V", "g-t g-xs g-b", "middle")) +
+    P.num(80, 53, 1) + P.num(97, 64, 2) + P.num(184, 64, 3);
+  else if (kind === "winon") g = P.laptop('<rect class="g-win" x="52" y="22" width="196" height="104" rx="8"/>' + P.text(62, 40, A.home, "g-t g-b") +
+      '<rect class="g-onchip" x="162" y="29" width="80" height="16" rx="8"/>' + P.text(202, 40, A.on, "g-ok g-xs g-b", "middle") +
+      '<circle class="g-glow" cx="150" cy="84" r="30"/><circle class="g-pow on" cx="150" cy="84" r="22"/>' + P.bear(150, 84, .29) +
+      '<rect class="g-task" x="47" y="129" width="206" height="10"/><circle class="g-pow on" cx="236" cy="134" r="3.2"/>') + P.tap(162, 95);
+  return '<svg class="gsvg" viewBox="0 0 300 190" aria-hidden="true">' + g + '</svg>';
+}
+// ── Шаги для каждой системы ──
+function guideSteps(plat, d){
+  const dl = S.downloads || {}, ap = S.apps || {}, key = d ? d.key : "";
+  const keyAct = d ? '<button class="btn kbtn" data-a="copyKey" data-x="' + esc(d.key) + '">' + icon("copy") + '<span class="mono">' + esc(d.key) + '</span></button>'
+    : '<div class="lst">' + realDevs().map(x => '<button class="li" data-a="copyKey" data-x="' + esc(x.key) + '"><span class="ti sm gray">' + icon(devIcon(x)) + '</span><span class="tt"><b>' + esc(devName(x)) + '</b><span class="mono mut">' + esc(x.key) + '</span></span>' + icon("copy", "ch") + '</button>').join("") + '</div>';
+  const locs = locsAll().filter(x => x.ok).map(x => x.id);
+  if (plat === "android" && dl.android) return [
+    {pic: gpic("apk", {ver: (ap.android || {}).version}), t: t("g.a1"), s: t("g.a1s"), act: '<button class="btn" data-a="download" data-x="android">' + icon("dl") + esc(t("g.a1b")) + '</button>' + (ap.android && ap.android.version ? '<div class="mut xs c mt">' + esc(t("g.ver", {v: ap.android.version, d: fmtShort(ap.android.ts)})) + '</div>' : '')},
+    {pic: gpic("key", {key}), t: t("g.k1"), s: d ? t("g.k1s") : t("g.k1s_all"), act: keyAct},
+    {pic: gpic("paste", {key}), t: t("g.a3"), s: t("g.a3s")},
+    {pic: gpic("power", {locs}), t: t("g.a4"), s: locsAll().length > 1 ? t("g.a4s_locs") : t("g.a4s"), act: d ? '<button class="linkbtn" data-a="fixOpen" data-x="' + d.sid + '">' + icon("tool") + esc(t("fix.tile")) + icon("chev") + '</button>' : ''},
+  ];
+  if (plat === "ios" && (d ? d.happ : realDevs().some(x => x.happ))) {
+    const list = d ? [d] : realDevs().filter(x => x.happ);
+    const happBtns = list.map(x => '<button class="btn" data-a="happOpen" data-x="' + x.sid + '">' + icon("ext") + esc(list.length > 1 ? t("g.i2b_n", {n: devName(x)}) : t("g.i2b")) + '</button>' +
+      '<button class="btn o s mt" style="width:100%" data-a="happCopy" data-x="' + x.sid + '">' + icon("copy") + esc(t("g.i2c")) + '</button>').join('<div class="hr"></div>');
+    return [
+      {pic: gpic("store"), t: t("g.i1"), s: t("g.i1s"), act: '<button class="btn" data-a="link" data-x="' + (S.happ_ios_ru || HAPP.ru) + '">' + icon("ext") + esc(t("g.i1ru")) + '</button><button class="btn o mt" style="width:100%" data-a="link" data-x="' + (S.happ_ios || HAPP.gl) + '">' + icon("ext") + esc(t("g.i1gl")) + '</button>'},
+      {pic: gpic("happadd", {locs, until: d ? fmtDate(d.until_iso, {day: "numeric", month: "short"}) : ""}), t: t("g.i2"), s: t("g.i2s"), act: happBtns},
+      {pic: gpic("allow"), t: t("g.i3"), s: t("g.i3s")},
+      {pic: gpic("happon", {locs}), t: t("g.i4"), s: t("g.i4s"), act: d ? '<button class="linkbtn" data-a="fixOpen" data-x="' + d.sid + '">' + icon("tool") + esc(t("fix.tile")) + icon("chev") + '</button>' : ''},
+    ];
+  }
+  if (plat === "windows" && dl.windows) return [
+    {pic: gpic("exe"), t: t("g.w1"), s: t("g.w1s"), act: '<button class="btn" data-a="download" data-x="windows">' + icon("dl") + esc(t("g.w1b")) + '</button>' + (ap.windows && ap.windows.ts ? '<div class="mut xs c mt">' + esc(t("g.upd", {d: fmtShort(ap.windows.ts)})) + '</div>' : '')},
+    {pic: gpic("key", {key}), t: t("g.k1"), s: d ? t("g.k1s") : t("g.k1s_all"), act: keyAct},
+    {pic: gpic("winpaste", {key}), t: t("g.w3"), s: t("g.w3s")},
+    {pic: gpic("winon"), t: t("g.w4"), s: locsAll().length > 1 ? t("g.w4s_locs") : t("g.w4s")},
+  ];
+  return null;  // нет приложения (или Happ ещё не настроен) — дальше подскажем WireGuard
+}
+function guideHtml(steps, plat, d){
+  if (!steps) {
+    const why = plat === "ios" ? t("g.no_ios") : plat === "windows" ? t("g.no_win") : t("g.no_android");
+    return '<div class="card c"><div class="empty"><div class="ic">' + icon("info") + '</div>' + esc(why) + '</div>' +
+      (d ? '<button class="btn" data-a="devQr" data-x="' + d.sid + '">' + icon("qr") + esc(t("g.wg")) + '</button>' : '<button class="btn" data-go="plans/list">' + icon("devices") + esc(t("g.wg_list")) + '</button>') + '</div>';
+  }
+  const n = steps.length;
+  return '<div class="gcar" data-n="' + n + '">' + steps.map((x, i) => '<div class="gs"><div class="gpic">' + x.pic + '</div><div class="gnum">' + esc(t("g.step", {i: i + 1, n})) + '</div>' +
+    '<b class="gt">' + esc(x.t) + '</b><div class="gx">' + esc(x.s) + '</div>' + (x.act ? '<div class="ga">' + x.act + '</div>' : '') + '</div>').join("") + '</div>' +
+    '<div class="gnav"><button class="ib" data-a="gPrev" aria-label="‹">' + icon("back") + '</button><div class="gdots">' + steps.map((_, i) => '<i class="' + (i ? "" : "on") + '"></i>').join("") + '</div>' +
+    '<button class="btn s gnext" data-a="gNext"><span>' + esc(t("g.next")) + '</span>' + icon("chev") + '</button></div>';
+}
+function guideBind(root){
+  const car = root.querySelector(".gcar"); if (!car) return;
+  const n = +car.dataset.n, dots = root.querySelectorAll(".gdots i"), next = root.querySelector(".gnext span"), prev = root.querySelector("[data-a=gPrev]");
+  const upd = () => { const i = Math.round(car.scrollLeft / Math.max(1, car.clientWidth)); dots.forEach((x, j) => x.classList.toggle("on", j === i));
+    if (next) next.textContent = i >= n - 1 ? t("g.done") : t("g.next"); if (prev) prev.style.visibility = i ? "visible" : "hidden"; car.dataset.i = i; };
+  let tm = 0; car.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(upd, 60); }, {passive: true}); upd();
+}
+function guideGo(btn, dir){
+  const root = btn.closest(".guide") || btn.closest("#sheetIn") || document, car = root.querySelector(".gcar"); if (!car) return;
+  const i = +(car.dataset.i || 0), n = +car.dataset.n;
+  if (dir > 0 && i >= n - 1) { if (root.id === "sheetIn" || root.closest && root.closest("#sheet")) closeSheet(); else show("plans", "list"); return; }
+  H.sel(); car.scrollTo({left: Math.max(0, Math.min(n - 1, i + dir)) * car.clientWidth, behavior: "smooth"});
+}
+// «Где подключаем?» — выбор системы для ключа
+function connWhere(sid){
+  const d = active().find(x => x.sid === sid); if (!d) return;
+  const mine = PLAT === "mac" ? "" : PLAT;
+  sheet('<h2>' + esc(t("pl.title")) + '</h2><div class="mut sm" style="margin:-4px 0 14px">' + esc(devName(d)) + ' · <span class="mono">' + esc(d.key) + '</span></div><div class="plats">' +
+    PLATS.map(([k, ic, name, sub]) => '<button class="plat' + (k === mine ? " me" : "") + '" data-a="guide" data-x="' + k + '" data-sid="' + sid + '"><span class="pi">' + icon(ic) + '</span><span class="tt"><b>' + esc(name) + (k === mine ? ' <span class="chip acc xs">' + esc(t("pl.this")) + '</span>' : '') + '</b><span class="mut sm">' + esc(t(sub)) + '</span></span>' + icon("chev") + '</button>').join("") +
+    '</div><button class="linkbtn mt" data-a="devQr" data-x="' + sid + '">' + icon("qr") + esc(t("pl.other")) + icon("chev") + '</button>');
+}
+function guideSheet(sid, plat){
+  const d = active().find(x => x.sid === sid); if (!d) return;
+  const name = (PLATS.find(x => x[0] === plat) || [])[2] || "";
+  sheet('<div class="ghead"><button class="ib" data-a="connWhere" data-x="' + sid + '" aria-label="‹">' + icon("back") + '</button><div class="grow col"><b>' + esc(name) + '</b><span class="mut sm">' + esc(devName(d)) + '</span></div></div>' + guideHtml(guideSteps(plat, d), plat, d));
+  guideBind($("sheetIn"));
 }
 function qrSvg(text){
   const q = qrcode(0, "M"); q.addData(text); q.make();
@@ -4161,18 +4727,25 @@ function renderFriends(){
 const FAQ = ["connect", "nowork", "devices", "renew", "phone", "banks", "logs", "gift", "refund", "payout"];
 function renderHelp(){
   const s = S.support || {}, adm = S.admin;
-  let h = '<h1>' + esc(t("help.title")) + '</h1>' + fixTile().replace("tile plain mt", "tile plain");
+  let h = '<h1>' + esc(t("help.title")) + '</h1>';
+  if (adm) h += inboxTile();  // админу — чаты поддержки первыми, и когда все отвечены тоже
+  h += fixTile().replace("tile plain mt", "tile plain");
   h += '<div class="card supc"><div class="row"><div class="avs"><img class="ava" src="' + AVATAR + '" alt=""><span class="dot' + (s.online ? " on" : "") + '"></span></div>' +
        '<div class="grow" style="min-width:0"><b>' + esc(t("sup.chat")) + '</b><div class="sm"><span class="st' + (s.online ? " on" : "") + '"><i></i>' + esc(s.online ? t("sup.online") : t("sup.offline")) + '</span> <span class="mut">· ' + esc(t("sup.wait", {w: s.wait || "…"})) + '</span></div>' +
        '<div class="mut sm" id="supLast" style="margin-top:4px">' + esc(s.last ? (s.last.from === "u" ? t("sup.you") : t("sup.they")) + s.last.text : t("sup.hint")) + '</div></div>' + (s.unread ? '<span class="bdg">' + s.unread + '</span>' : '') + '</div>' +
        '<button class="btn mt" data-a="supOpen">' + icon("chat") + esc(s.last ? t("sup.open") : t("sup.write")) + '</button>' +
-       '<div class="mut sm c" style="margin-top:10px">' + esc(adm ? t("sup.admin_nolimit") : (s.left ?? 3) > 0 ? t("sup.left", {n: s.left ?? 3, m: s.limit || 3}) : t("sup.limit")) + '</div></div>';
-  if (adm) h += '<button class="tile" data-go="help/sup"><span class="ti gold">' + icon("shield") + '</span><span class="tt"><b>' + esc(t("adm.support")) + '</b><span class="mut sm">' + esc(s.waiting ? t("adm.waiting", {n: s.waiting}) : t("adm.all_answered")) + '</span></span>' + (s.waiting ? '<span class="bdg">' + s.waiting + '</span>' : '') + icon("chev") + '</button>';
+       '<div class="mut sm c" style="margin-top:10px">' + esc(t("sup.any")) + '</div></div>';
   h += '<h2>' + esc(t("help.faq")) + '</h2><div class="faq">' + FAQ.map(k => '<details><summary>' + esc(t("faq." + k)) + icon("down") + '</summary><p>' + esc(t("faq." + k + "_a", {e: S.extra_device, m: S.max_devices, w: S.withdraw_min, d: days(S.ref_days || 5), p: S.ref_pct || 25})) + '</p></details>').join("") + '</div>';
   h += '<button class="tile plain" data-a="mail"><span class="ti green">' + icon("mail") + '</span><span class="tt"><b>' + esc(t("help.mail")) + '</b><span class="mut sm">' + esc((S.support && S.support.email) || SELLER.email) + '</span></span>' + icon("copy", "ch") + '</button>' +
        '<button class="tile plain" data-go="help/docs"><span class="ti blue">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b><span class="mut sm">' + esc(t("docs.sub")) + '</span></span>' + icon("chev") + '</button>' +
        '<button class="tile plain" data-go="home/connect"><span class="ti">' + icon("bolt") + '</span><span class="tt"><b>' + esc(t("conn.title")) + '</b><span class="mut sm">' + esc(t("help.connect_s")) + '</span></span>' + icon("chev") + '</button>';
   $("helpBody").innerHTML = h;
+}
+// Плитка «Чаты поддержки» для админа: всегда на виду (в «Помощи» и в админке)
+function inboxTile(){
+  const w = Number((S.support || {}).waiting) || 0;
+  return '<button class="tile inbox' + (w ? " hot" : "") + '" data-go="help/sup"><span class="ti gold">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.inbox")) + '</b><span class="mut sm">' +
+    esc(w ? t("adm.waiting", {n: w}) : t("sup.inbox_s")) + '</span></span>' + (w ? '<span class="bdg">' + w + '</span>' : '') + icon("chev") + '</button>';
 }
 const DOCS = ["offer", "refund", "privacy", "delete", "fortune"];
 function renderDocsList(){
@@ -4185,7 +4758,7 @@ function onHelpView(v){
   if (v === "main") { renderHelp(); supLight(); }
   if (v === "docs") renderDocsList();
   if (v === "chat") { SUP.sig = ""; SUP.seq++; SUP.timerOff = false; $("msgs").innerHTML = '<div class="pload on" style="height:40vh"><div class="ring"></div></div>'; chatHead(); setComposer(false, ""); supPoll(true); }
-  if (v === "sup") supPoll(true);
+  if (v === "sup") { SUP.sel = null; SUP.picked = false; SUP.tab = "wait"; SUP.q = ""; $("supQ").value = ""; if (SUP.list) renderThreads(); supPoll(true); }
 }
 
 // ═══════════════════════ Профиль и настройки ═══════════════════════
@@ -4210,7 +4783,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 17.12 23:15 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 18.12 03:21 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
@@ -4224,6 +4797,8 @@ function onAdminView(v){
   if (v === "promos") loadPromos();
   if (v === "user") { if (!$("auRes").innerHTML) $("auRes").innerHTML = '<div class="note">' + esc(t("au.hint")) + '</div>'; }
   if (v === "people") loadPeople();
+  if (v === "money") loadMoney();
+  if (v === "apps") loadApps();
 }
 // ── Люди: кто в сети, подписки, деньги, баны ──
 const PP = {f: "all", q: "", d: null, timer: 0, qt: 0};
@@ -4283,7 +4858,7 @@ async function loadAdmin(){
 function renderAdmin(){
   const A = ADM; if (!A) return;
   const mx = Math.max(1, ...A.series.map(s => s[2]));
-  let h = hrow(t("adm.title"));
+  let h = hrow(t("adm.title")) + inboxTile();
   h += '<div class="kpi"><div><span>' + esc(t("adm.money_today")) + '</span><b>' + money(A.money.today) + '</b><em>' + esc(t("adm.month")) + ' ' + money(A.money.month) + '</em></div>' +
        '<div><span>' + esc(t("adm.sales_today")) + '</span><b>' + money(A.sales.today) + '</b><em>' + esc(t("adm.month")) + ' ' + money(A.sales.month) + '</em></div>' +
        '<div><span>' + esc(t("adm.users")) + '</span><b>' + num(A.users) + '</b><em>+' + num(A.new.today) + ' ' + esc(t("adm.today")) + ' · +' + num(A.new.d7) + ' ' + esc(t("adm.week")) + '</em></div>' +
@@ -4307,11 +4882,12 @@ function renderAdmin(){
          '<span class="mut sm">' + esc(x.made ? fmtShort(x.made) + " " + fmtTime(x.made) : "—") + (x.nudged ? ' · ' + esc(t("adm.nudged")) : '') + '</span></span>' + icon("chev", "ch") + '</button>').join("") + '</div>' +
        '<div class="mut xs mt">' + esc(t("adm.conn_hint")) + '</div>') + '</div>';
   const tile = (go, ic, cls, title, sub, n) => '<button class="tile plain" data-go="' + go + '"><span class="ti ' + cls + '">' + icon(ic) + '</span><span class="tt"><b>' + esc(title) + '</b><span class="mut sm">' + esc(sub) + '</span></span>' + (n ? '<span class="bdg">' + n + '</span>' : '') + icon("chev") + '</button>';
-  h += tile("admin/payouts", "card", "gold", t("adm.payouts"), A.payouts.count ? t("adm.payouts_s", {n: A.payouts.count, s: money(A.payouts.sum)}) : t("adm.payouts_0"), A.payouts.count) +
-       tile("admin/broadcast", "megaphone", "", t("adm.broadcast"), t("adm.broadcast_s")) +
-       tile("admin/promos", "tag", "green", t("adm.promos"), t("adm.promos_s")) +
+  h += tile("admin/money", "money", "green", t("mn.title"), t("mn.tile_s", {s: money(A.money.today)})) +
        tile("admin/people", "user", "blue", t("ppl.title"), t("ppl.tile_s")) +
-       tile("help/sup", "chat", "", t("adm.support"), S.support.waiting ? t("adm.waiting", {n: S.support.waiting}) : t("adm.all_answered"), S.support.waiting);
+       tile("admin/broadcast", "megaphone", "", t("adm.broadcast"), t("adm.broadcast_s")) +
+       tile("admin/apps", "box", "", t("ap.title"), t("ap.tile_s")) +
+       tile("admin/payouts", "card", "gold", t("adm.payouts"), A.payouts.count ? t("adm.payouts_s", {n: A.payouts.count, s: money(A.payouts.sum)}) : t("adm.payouts_0"), A.payouts.count) +
+       tile("admin/promos", "tag", "green", t("adm.promos"), t("adm.promos_s"));
   const sv = A.server || {};
   h += '<div class="mut xs c mt">' + esc(t("adm.server", {s: sv.ok ? t("srv.ok") : t("srv.down"), l: sv.load == null ? "—" : sv.load + "%", o: sv.online == null ? "—" : sv.online})) + '</div>';
   $("admBody").innerHTML = h;
@@ -4331,22 +4907,157 @@ function renderPayouts(r){
   $("admPayouts").innerHTML = (r.pending.length ? r.pending.map(p => card(p)).join("") : '<div class="card c"><div class="empty"><div class="ic">' + icon("check") + '</div>' + esc(t("adm.payouts_0")) + '</div></div>') +
     (r.done.length ? '<h2>' + esc(t("adm.done")) + '</h2>' + r.done.map(p => card(p, true)).join("") : '');
 }
-let BC = {segment: "all", button: true, counts: {}}, bcTimer = 0;
+let BC = {segment: "all", button: "cabinet", counts: {}, att: null, up: "", upKey: ""}, bcTimer = 0;
 async function loadBroadcast(){
-  try { const r = LIVE ? await api("/api/admin/broadcast") : {running: false, counts: {all: 1284, active: 611, inactive: 673, expiring: 37}}; BC.state = r; BC.counts = r.counts || {}; } catch(e){}
+  try {
+    const r = LIVE ? await api("/api/admin/broadcast") : Object.assign({running: false, counts: {all: 1284, active: 611, inactive: 673, expiring: 37}, blocked_all: 23,
+      history: [{started: Date.now() / 1000 - 86400 * 2, finished: Date.now() / 1000 - 86400 * 2 + 90, by: "Магга", segment: "all", text: "Новая страна: Австралия 🇦🇺", kind: "video", total: 1250, sent: 1219, failed: 3, blocked: 28, button: "renew"}]}, BC.state || {});
+    BC.state = r; BC.counts = r.counts || {};
+  } catch(e){}
   renderBroadcast();
+}
+function bcAttHtml(){
+  const a = BC.att;
+  if (!a) return '<div class="grid mt"><button class="btn o s" data-a="bcPick" data-x="image/*,video/*">' + icon("image") + esc(t("bc.att_media")) + '</button><button class="btn o s" data-a="bcPick" data-x="">' + icon("file") + esc(t("bc.att_file")) + '</button></div>';
+  const thumb = a.kind === "photo" ? '<img src="' + a.data + '" alt="">' : a.kind === "video" ? '<video src="' + a.url + '#t=0.1" muted playsinline preload="metadata"></video>' : '<span class="pic">' + icon("file") + '</span>';
+  return '<div class="prev bcprev">' + thumb + '<span class="tt"><b>' + esc(a.kind === "photo" ? t("sup.k_photo") : a.name) + '</b><span id="bcP">' + esc(BC.up ? t("bc.att_ready") : bytes(a.size)) + '</span></span><button data-a="bcAttX">✕</button></div>';
 }
 function renderBroadcast(){
   const segs = [["all", "bc.all"], ["active", "bc.active"], ["inactive", "bc.inactive"], ["expiring", "bc.expiring"]];
-  $("bcCtl").innerHTML = '<label class="lbl">' + esc(t("bc.to")) + '</label><div class="grid">' + segs.map(([k, n]) => '<button class="preset' + (BC.segment === k ? " on" : "") + '" data-a="bcSeg" data-x="' + k + '" style="font-size:14px">' + esc(t(n)) + '<small>' + num(BC.counts[k] || 0) + '</small></button>').join("") + '</div>' +
-    '<div class="row mt"><span class="sm">' + esc(t("bc.button")) + '</span><button class="sw' + (BC.button ? " on" : "") + '" data-a="bcBtn" role="switch"></button></div>' +
-    '<div class="grid mt"><button class="btn o" data-a="bcSend" data-x="test">' + esc(t("bc.test")) + '</button><button class="btn" data-a="bcSend" data-x="all">' + icon("megaphone") + esc(t("bc.send", {n: num(BC.counts[BC.segment] || 0)})) + '</button></div>';
-  const st = BC.state;
-  $("bcState").innerHTML = st && (st.running || st.finished) ? '<div class="card flat mt"><div class="row"><b>' + esc(st.running ? t("bc.running") : t("bc.finished")) + '</b><span class="chip">' + num(st.sent) + ' / ' + num(st.total) + '</span></div>' +
-    '<div class="meter"><i style="width:' + (st.total ? Math.round(100 * (st.sent + st.failed) / st.total) : 0) + '%"></i></div><div class="mut sm mt">' + esc(t("bc.stats", {s: num(st.sent), f: num(st.failed)})) + '</div></div>' : '';
+  const btns = [["cabinet", "bc.b_cab"], ["renew", "bc.b_renew"], ["none", "bc.b_none"]];
+  const st = BC.state || {}, run_ = st.running;
+  $("bcCtl").innerHTML = '<div id="bcAtt">' + bcAttHtml() + '</div>' +
+    '<label class="lbl">' + esc(t("bc.btn_t")) + '</label><div class="seg bcbtns">' + btns.map(([k, n]) => '<button class="' + (BC.button === k ? "on" : "") + '" data-a="bcBtn" data-x="' + k + '">' + esc(t(n)) + '</button>').join("") + '</div>' +
+    '<label class="lbl">' + esc(t("bc.to")) + '</label><div class="grid">' + segs.map(([k, n]) => '<button class="preset' + (BC.segment === k ? " on" : "") + '" data-a="bcSeg" data-x="' + k + '" style="font-size:14px">' + esc(t(n)) + '<small>' + num(BC.counts[k] || 0) + '</small></button>').join("") + '</div>' +
+    (st.blocked_all ? '<div class="mut xs mt">' + esc(t("bc.blocked_all", {n: num(st.blocked_all)})) + '</div>' : '') +
+    '<div class="grid mt"><button class="btn o" data-a="bcSend" data-x="test"' + (run_ ? " disabled" : "") + '>' + icon("eye") + esc(t("bc.test")) + '</button><button class="btn" data-a="bcSend" data-x="all"' + (run_ ? " disabled" : "") + '>' + icon("megaphone") + '<span>' + esc(t("bc.send", {n: num(BC.counts[BC.segment] || 0)})) + '</span></button></div>' +
+    '<div class="mut xs mt">' + esc(t("bc.test_s")) + '</div>';
+  let h = "";
+  if (st.running || st.finished) {
+    const done = (st.sent || 0) + (st.failed || 0) + (st.blocked || 0), pct = st.total ? Math.round(100 * done / st.total) : 0;
+    h += '<div class="card flat mt"><div class="row"><b>' + esc(st.running ? t("bc.running") : st.test ? t("bc.test_ok") : t("bc.finished")) + '</b><span class="chip' + (st.running ? " acc" : " ok") + '">' + num(done) + ' / ' + num(st.total) + '</span></div>' +
+      '<div class="meter"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="kv k3 mt"><div><span>' + esc(t("bc.k_sent")) + '</span><b class="ok">' + num(st.sent) + '</b></div><div><span>' + esc(t("bc.k_blocked")) + '</span><b>' + num(st.blocked || 0) + '</b></div><div><span>' + esc(t("bc.k_failed")) + '</span><b>' + num(st.failed || 0) + '</b></div></div>' +
+      (st.running ? '<button class="btn d s mt" data-a="bcStop">' + icon("stop") + esc(t("bc.stop")) + '</button>' : '') + '</div>';
+  }
+  const H0 = st.history || [];
+  if (H0.length) h += '<h2>' + esc(t("bc.hist")) + '</h2><div class="lst">' + H0.map(x => '<div class="li"><span class="ti sm ' + (x.stopped ? "red" : "gray") + '">' + icon(x.kind === "video" ? "video" : x.kind === "photo" ? "image" : x.kind ? "file" : "megaphone") + '</span><span class="tt"><b>' + esc(x.text || "—") + '</b>' +
+    '<span class="mut sm">' + esc(fmtShort(x.started) + " " + fmtTime(x.started) + " · " + (x.by || "") + " · " + t({all: "bc.all", active: "bc.active", inactive: "bc.inactive", expiring: "bc.expiring"}[x.segment] || "bc.all")) + '</span>' +
+    '<span class="sm">' + esc(t("bc.h_line", {s: num(x.sent), n: num(x.total), b: num(x.blocked || 0)})) + (x.stopped ? ' · <span class="bad">' + esc(t("bc.stopped")) + '</span>' : '') + '</span></span></div>').join("") + '</div>';
+  $("bcState").innerHTML = h;
   clearTimeout(bcTimer);
-  if (st && st.running && curTab === "admin" && curView.admin === "broadcast") bcTimer = setTimeout(loadBroadcast, 2000);
+  if (st.running && curTab === "admin" && curView.admin === "broadcast") bcTimer = setTimeout(loadBroadcast, 1500);
 }
+// файл для рассылки грузим один раз: и «проверить на себе», и сама рассылка берут его по номеру
+async function bcUpload(){
+  const a = BC.att; if (!a) return "";
+  const key = a.name + a.size + a.kind;
+  if (BC.up && BC.upKey === key) return BC.up;
+  if (!LIVE) return "demo";
+  const blob = a.kind === "photo" ? dataBlob(a.data) : a.file;
+  const up = await uploadFile(blob, a.kind === "photo" ? "photo.jpg" : a.name, 0, p => { const e = $("bcP"); if (e) e.textContent = t("sup.uploading", {p: Math.round(p * 100)}); });
+  BC.up = up.id; BC.upKey = key;
+  return BC.up;
+}
+$("bcFile").onchange = async () => {
+  const f = $("bcFile").files[0]; $("bcFile").value = "";
+  if (!f) return;
+  if (f.size > 50 * 1048576) return toast(t("sup.too_big", {n: 50}), true);
+  if (BC.att && BC.att.url) URL.revokeObjectURL(BC.att.url);
+  if (/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type)) { try { BC.att = {kind: "photo", data: await shrink(f), name: f.name, size: f.size}; } catch(e){ BC.att = {kind: "file", file: f, name: f.name, size: f.size}; } }
+  else if (/^video\//.test(f.type)) BC.att = {kind: "video", file: f, name: f.name || "video.mp4", size: f.size, url: URL.createObjectURL(f)};
+  else BC.att = {kind: "file", file: f, name: f.name || "file", size: f.size};
+  BC.up = ""; renderBroadcast();
+};
+// ── Деньги: пополнения, покупки, график, лента, топ ──
+const MN = {d: null, p: "today", timer: 0};
+function mnDemo(){
+  const now = Date.now() / 1000, names = ["Тимур", "Айгерим", "Олег", "Дана", "Арман", "Марат", "Жанна"];
+  const series = Array.from({length: 30}, (_, i) => { const tp = Math.round(2000 + Math.random() * 9000); return [now - (29 - i) * 86400, tp, Math.round(tp * (.6 + Math.random() * .3)), Math.round(tp / 450)]; });
+  const feed = Array.from({length: 14}, (_, i) => { const k = ["topup", "buy", "renew", "topup", "gift_buy", "device", "refund"][i % 7]; return {uid: 555000 + i, name: names[i % 7], username: i % 2 ? names[i % 7].toLowerCase() : "", kind: k,
+    rub: k === "topup" ? [300, 500, 1000, 3000][i % 4] : k === "refund" ? 299 : [299, 799, 90, 1599][i % 4], plus: k === "topup" || k === "refund", title: {topup: "Пополнение баланса", buy: "Подписка 30 дней", renew: "Продление 90 дней", gift_buy: "Подарок: 30 дней", device: "Ещё устройство", refund: "Возврат"}[k], method: k === "topup" ? ["sbp", "card", "stars"][i % 3] : "balance", ts: now - i * 2900}; });
+  const T = (a, b, c) => ({topup: a, topups: Math.round(a / 470), sales: b, refunds: c, payouts: Math.round(c * 2)});
+  return {totals: {today: T(4200, 3890, 0), week: T(41800, 37100, 299), month: T(96400, 88100, 598), all: T(512300, 470050, 4485)}, series, feed,
+    top: names.map((n, i) => ({uid: 555000 + i, name: n, username: "", sum: 12000 - i * 1400, count: 9 - i, last: now - i * 86400})), payers: 318, avg: 612, at: now};
+}
+async function loadMoney(quiet){
+  clearTimeout(MN.timer);
+  if (!MN.d && !quiet) $("mnBody").innerHTML = '<div class="kpi">' + '<div class="skel" style="height:74px"></div>'.repeat(4) + '</div><div class="skel mt" style="height:220px"></div>';
+  try { MN.d = LIVE ? await api("/api/admin/money") : mnDemo(); }
+  catch(e){ if (!MN.d) $("mnBody").innerHTML = '<div class="card c mut">' + esc(e.message) + '</div>'; return; }
+  renderMoney();
+  if (curTab === "admin" && curView.admin === "money") MN.timer = setTimeout(() => loadMoney(true), 60000);
+}
+const OPIC = {topup: ["card", "green"], buy: ["sparkle", ""], renew: ["refresh", ""], trial: ["bolt", ""], device: ["plus", ""], gift_buy: ["gift", "gold"], refund: ["refund", "red"], gift_refund: ["refund", "red"], payout: ["wallet", "gold"]};
+const PAYM_NAME = {sbp: "СБП", card: "card", stars: "Stars", admin: "admin", balance: ""};
+function mnChart(series){
+  const W = 320, Hh = 130, n = series.length, bw = W / n, mx = Math.max(1, ...series.map(s => Math.max(s[1], s[2])));
+  let bars = "", line = "";
+  series.forEach((s, i) => {
+    const h1 = Math.round((Hh - 14) * s[1] / mx), x = i * bw + bw * .18, w = bw * .64;
+    bars += '<rect x="' + x.toFixed(1) + '" y="' + (Hh - h1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(1, h1) + '" rx="2" class="' + (i === n - 1 ? "td" : "") + '" data-i="' + i + '"/>';
+    line += (i ? "L" : "M") + (i * bw + bw / 2).toFixed(1) + " " + (Hh - Math.round((Hh - 14) * s[2] / mx)).toFixed(1);
+  });
+  return '<svg class="mnchart" viewBox="0 0 ' + W + ' ' + (Hh + 2) + '" preserveAspectRatio="none">' + bars + '<path d="' + line + '"/></svg>';
+}
+function renderMoney(){
+  const d = MN.d; if (!d) return;
+  const T = d.totals[MN.p] || d.totals.today;
+  const per = [["today", "mn.today"], ["week", "mn.week"], ["month", "mn.month"], ["all", "mn.all"]];
+  let h = '<div class="seg">' + per.map(([k, n]) => '<button class="' + (MN.p === k ? "on" : "") + '" data-a="mnP" data-x="' + k + '">' + esc(t(n)) + '</button>').join("") + '</div>';
+  h += '<div class="card glow mnhero"><span class="mut sm">' + esc(t("mn.topups")) + '</span><div class="big">' + money(T.topup) + '</div><span class="mut sm">' + esc(t("mn.count", {n: num(T.topups)})) + '</span></div>';
+  h += '<div class="kpi"><div><span>' + esc(t("mn.sales")) + '</span><b>' + money(T.sales) + '</b><em>' + esc(t("mn.sales_s")) + '</em></div><div><span>' + esc(t("mn.avg")) + '</span><b>' + money(d.avg) + '</b><em>' + esc(t("mn.payers", {n: num(d.payers)})) + '</em></div>' +
+    '<div><span>' + esc(t("mn.refunds")) + '</span><b>' + money(T.refunds) + '</b></div><div><span>' + esc(t("mn.payouts")) + '</span><b>' + money(T.payouts) + '</b></div></div>';
+  h += '<div class="card"><div class="row"><b>' + esc(t("mn.chart")) + '</b><span class="mut xs" id="mnTip">' + esc(t("mn.chart_s")) + '</span></div>' + mnChart(d.series) +
+    '<div class="mnleg"><span><i class="b"></i>' + esc(t("mn.topups")) + '</span><span><i class="l"></i>' + esc(t("mn.sales")) + '</span></div></div>';
+  h += '<h2>' + esc(t("mn.feed")) + '</h2>' + (d.feed.length ? '<div class="lst">' + d.feed.slice(0, 60).map(x => { const ic = OPIC[x.kind] || ["info", "gray"], pm = PAYM_NAME[x.method];
+    return '<button class="li" data-a="auOpen" data-x="' + x.uid + '"><span class="ti sm ' + ic[1] + '">' + icon(ic[0]) + '</span><span class="tt"><b>' + esc(x.name || ("ID " + x.uid)) + (x.username ? ' <span class="mut sm">@' + esc(x.username) + '</span>' : '') + '</b>' +
+      '<span class="mut sm">' + esc(x.title) + (pm ? ' · ' + esc(pm === "card" ? t("mn.card") : pm === "admin" ? t("mn.manual") : pm) : '') + ' · ' + esc(fmtAgo(x.ts)) + '</span></span><span class="amt ' + (x.kind === "topup" ? "ok" : x.kind.includes("refund") || x.kind === "payout" ? "bad" : "") + '">' + (x.kind === "topup" ? "+" : x.kind.includes("refund") || x.kind === "payout" ? "−" : "") + money(x.rub) + '</span></button>'; }).join("") + '</div>'
+    : '<div class="card c mut">' + esc(t("mn.empty")) + '</div>');
+  h += '<h2>' + esc(t("mn.top")) + '</h2>' + (d.top.length ? '<div class="lst">' + d.top.map((x, i) => '<button class="li" data-a="auOpen" data-x="' + x.uid + '"><span class="rank r' + (i + 1) + '">' + (i + 1) + '</span><span class="tt"><b>' + esc(x.name || ("ID " + x.uid)) + (x.username ? ' <span class="mut sm">@' + esc(x.username) + '</span>' : '') + '</b>' +
+    '<span class="mut sm">' + esc(t("mn.top_s", {n: num(x.count), d: fmtShort(x.last)})) + '</span></span><span class="amt">' + money(x.sum) + '</span></button>').join("") + '</div>' : '<div class="card c mut">' + esc(t("mn.empty")) + '</div>');
+  h += '<div class="mut xs c mt">' + esc(t("ppl.upd", {t: fmtTime(d.at)})) + '</div>';
+  $("mnBody").innerHTML = h;
+  const ch = $("mnBody").querySelector(".mnchart");
+  if (ch) ch.onclick = e => { const r = e.target.closest("rect"); if (!r) return; const sx = d.series[+r.dataset.i]; ch.querySelectorAll("rect.on").forEach(x => x.classList.remove("on")); r.classList.add("on");
+    $("mnTip").textContent = fmtShort(sx[0]) + ": " + money(sx[1]) + " · " + t("mn.sales_l") + " " + money(sx[2]); H.sel(); };
+}
+// ── Приложения: что лежит на скачивание, залить новую версию, вернуть прошлую ──
+const APPS = {d: null, busy: ""};
+async function loadApps(){
+  if (!APPS.d) $("apBody").innerHTML = '<div class="skel" style="height:150px"></div><div class="skel mt" style="height:150px"></div>';
+  try { APPS.d = LIVE ? await api("/api/admin/apps") : {apps: {android: {ok: true, size: 24800000, ts: Date.now() / 1000 - 3600, version: "1.0.12", code: 12, by: "Магга", prev: true, prev_version: "1.0.11"}, windows: {ok: false, url: ""}}, max: 200 * 1048576, links: {android: "#"}}; }
+  catch(e){ $("apBody").innerHTML = '<div class="card c mut">' + esc(e.message) + '</div>'; return; }
+  renderApps();
+}
+function renderApps(){
+  const d = APPS.d; if (!d) return;
+  const card = (w, ic, title, ext) => {
+    const a = d.apps[w] || {}, busy = APPS.busy === w;
+    return '<div class="card appcard"><div class="rowl"><span class="ti ' + (a.ok ? "green" : "gray") + '">' + icon(ic) + '</span><div class="grow col"><b>' + esc(title) + '</b>' +
+      '<span class="sm ' + (a.ok ? "ok" : "mut") + '">' + esc(a.ok ? (a.version ? t("ap.ver", {v: a.version}) : t("ap.loaded")) : t("ap.none")) + '</span></div></div>' +
+      (a.ok ? '<div class="kv k3 mt"><div><span>' + esc(t("ap.when")) + '</span><b>' + esc(fmtShort(a.ts) + " " + fmtTime(a.ts)) + '</b></div><div><span>' + esc(t("ap.size")) + '</span><b>' + esc(bytes(a.size)) + '</b></div><div><span>' + esc(t("ap.by")) + '</span><b>' + esc(a.by || "—") + '</b></div></div>' : '') +
+      (busy ? '<div class="meter mt"><i id="apBar" style="width:0%"></i></div><div class="mut sm mt" id="apP">' + esc(t("sup.uploading", {p: 0})) + '</div>'
+        : '<button class="btn mt" data-a="apPick" data-x="' + w + '" data-ext="' + ext + '">' + icon("dl") + esc(t(a.ok ? "ap.new" : "ap.first", {e: ext})) + '</button>') +
+      (a.ok && a.prev && !busy ? '<button class="btn o s mt" style="width:100%" data-a="apBack" data-x="' + w + '">' + icon("undo") + esc(t("ap.back", {v: a.prev_version || t("ap.prev")})) + '</button>' : '') +
+      (a.ok && !busy ? '<button class="linkbtn mt" data-a="download" data-x="' + w + '">' + esc(t("ap.check")) + icon("chev") + '</button>' : '') + '</div>';
+  };
+  $("apBody").innerHTML = '<div class="box sm">' + icon("info") + ' ' + esc(t("ap.note")) + '</div>' + card("android", "phone", "Android · MAGGA VPN", ".apk") + card("windows", "laptop", "Windows · MAGGA VPN", ".exe") +
+    '<div class="note mt">' + esc(t("ap.tg", {n: Math.round((d.max || 0) / 1048576)})) + '</div>';
+}
+$("apFile").onchange = async () => {
+  const fi = $("apFile"), f = fi.files[0], w = fi.dataset.w; fi.value = "";
+  if (!f || !w) return;
+  if (!LIVE) return toast(t("t.demo"));
+  APPS.busy = w; renderApps();
+  try {
+    const up = await uploadFile(f, f.name, 0, p => { const b = $("apBar"), e = $("apP"); if (b) b.style.width = Math.round(p * 100) + "%"; if (e) e.textContent = t("sup.uploading", {p: Math.round(p * 100)}); });
+    const e = $("apP"); if (e) e.textContent = t("ap.checking");
+    APPS.d = await api("/api/admin/apps", {action: "set", what: w, file: up.id});
+    H.ok(); toast(t("ap.ok"));
+  } catch(e){ toast(e.message, true); }
+  finally { APPS.busy = ""; renderApps(); }
+};
 let PROMOS = [];
 async function loadPromos(){
   try { PROMOS = LIVE ? (await api("/api/admin/promos")).promos : [{code: "SALE20", kind: "percent", value: 20, max: 100, used: 14, until: "", active: true}, {code: "MAGGA", kind: "days", value: 7, max: 0, used: 230, until: "", active: true}]; } catch(e){ PROMOS = []; }
@@ -4399,13 +5110,14 @@ async function chatAdmSheet(){
     AU = LIVE ? await api("/api/admin/user?q=" + encodeURIComponent(who)) : {id: +who, name: SUP.name, username: SUP.user, balance: 250, partner: 0, invited: 0, paid: 897, online: true, banned: !!SUP.banned, devices: [{key: "keyDemo", until: "30.03.2027", seen: Date.now() / 1000 - 40}], ops: []};
   } catch(e){ closeSheet(); return toast(e.message, true); }
   if (SUP.mode !== "admin" || SUP.uid != who) return;
-  const u = AU, until = (u.devices || []).map(d => d.until).filter(Boolean).sort().pop();
+  const dk = d => d.until_iso || String(d.until || "").split(".").reverse().join("-");  // «24.12.2026» сравнивать как текст нельзя
+  const u = AU, last = (u.devices || []).filter(d => d.until).reduce((m, d) => !m || dk(d) > dk(m) ? d : m, null), until = last ? last.until : "";
   sheet('<h2>' + esc(u.name || "—") + (u.username ? ' <span class="mut sm">@' + esc(u.username) + '</span>' : '') + '</h2>' +
     '<div class="mut sm">ID ' + u.id + ' · ' + (u.online ? '<span class="ok">● ' + esc(t("dev.online")) + '</span>' : esc(t("ppl.offline_one"))) + (u.banned ? ' · <span class="chip bad xs">🚫 ' + esc(t("ppl.ban")) + '</span>' : '') + '</div>' +
     '<div class="kv k2 mt"><div><span>' + esc(t("wal.balance")) + '</span><b>' + money(u.balance) + '</b></div><div><span>' + esc(t("ppl.paid_all")) + '</span><b>' + money(u.paid || 0) + '</b></div>' +
     '<div><span>' + esc(t("dev.title")) + '</span><b>' + (u.devices || []).filter(d => !d.free).length + '</b></div><div><span>' + esc(t("ppl.sub")) + '</span><b>' + esc(until ? t("ppl.until", {d: until}) : "—") + '</b></div></div>' +
     '<div class="grid mt2"><button class="btn o s" data-a="auCard">' + icon("user") + esc(t("ppl.card")) + '</button>' + banBtn(u) + '</div>' +
-    '<div class="note mt">' + esc(t("ppl.ban_note")) + '</div>');
+    threadActs() + '<div class="note mt">' + esc(t("ppl.ban_note")) + '</div>');
 }
 
 // ═══════════════════════ Действия ═══════════════════════
@@ -4561,6 +5273,12 @@ const ACT = {
   }),
   devMenu: el => devMenu(el.dataset.x),
   devQr: el => devQr(el.dataset.x),
+  connWhere: el => { H.sel(); connWhere(el.dataset.x); },
+  guide: el => { H.sel(); guideSheet(el.dataset.sid, el.dataset.x); },
+  gNext: btn => guideGo(btn, 1),
+  gPrev: btn => guideGo(btn, -1),
+  happOpen: el => { const d = active().find(x => x.sid === el.dataset.x); if (d && d.happ) { H.ok(); openLink(d.happ); } },
+  happCopy: el => { const d = active().find(x => x.sid === el.dataset.x); if (d && d.sub) copy(d.sub, t("g.i2c_ok")); },
   confFile: () => confFile(),
   qrLoc: el => { if (CONF && el.dataset.x !== QR_LOC) { H.sel(); devQr(CONF.sid, el.dataset.x); } },
   qrMode: el => { const v = el.dataset.x === "1"; if (CONF && v !== QR_AWG) { H.sel(); devQr(CONF.sid, QR_LOC, v); } },
@@ -4590,8 +5308,9 @@ const ACT = {
     closeSheet(); await refresh(true); H.ok(); toast(t("t.dev_off"));
   }),
   devNew: btn => run(btn, async () => {
-    if (LIVE) await api("/api/device/new", {sid: btn.dataset.x}); else Object.assign(active().find(x => x.sid === btn.dataset.x), {free: false, key: "keyNew" + Date.now().toString(36).slice(-6)});
-    await refresh(true); success(t("ok.newdev_t"), t("ok.newdev_s"), ["home", "connect"], t("a.connect_dev"));
+    const sid = btn.dataset.x;
+    if (LIVE) await api("/api/device/new", {sid}); else Object.assign(active().find(x => x.sid === sid), {free: false, key: "keyNew" + Date.now().toString(36).slice(-6)});
+    await refresh(true); H.ok(); toast(t("ok.newdev_t")); connWhere(sid);
   }),
   devAdd: () => {
     const s = subUntil(); if (!s) return;
@@ -4602,9 +5321,11 @@ const ACT = {
   },
   devAddGo: btn => run(btn, async () => {
     if (LIVE) await api("/api/device/add", {}); else { const s = subUntil(); S.balance -= S.extra_device; S.devices.push({sid: "n" + Date.now(), key: "keyAdd" + Date.now().toString(36).slice(-6), name: "", free: false, until_iso: s.until_iso, start_iso: new Date().toISOString(), device: S.devices.length + 1, pushed: true}); }
-    closeSheet(); await refresh(true); success(t("ok.newdev_t"), t("ok.newdev_s"), ["home", "connect"], t("a.connect_dev"));
+    const before = new Set(active().map(x => x.sid));
+    closeSheet(); await refresh(true); H.ok(); toast(t("ok.newdev_t"));
+    const nd = realDevs().find(x => !before.has(x.sid)); if (nd) connWhere(nd.sid);
   }),
-  connTab: el => { CONN = el.dataset.x; H.sel(); renderConnect(); },
+  connTab: el => { CONN = el.dataset.x; CONN_WG = false; H.sel(); renderConnect(); },
   connWg: el => { CONN_WG = el.dataset.x === "1"; H.sel(); renderConnect(); },
   fixOpen: el => fixOpen(el.dataset.x || ""),
   fixDev: el => fixOpen(el.dataset.x),
@@ -4624,6 +5345,42 @@ const ACT = {
   fs: el => { const on = !el.classList.contains("on"); el.classList.toggle("on", on); setFS(on, true); H.sel(); },
   supOpen: () => { SUP.mode = "user"; show("help", "chat"); },
   away: btn => toggleAway(btn),
+  autoClean: btn => toggleAuto(btn),
+  pickMedia: () => pickFile("image/*,video/*"),
+  pickFile: () => pickFile(""),
+  supTab: el => { SUP.tab = el.dataset.x; SUP.picked = true; H.sel(); renderThreads(); },
+  selX: () => { SUP.sel = null; renderThreads(); },
+  selAll: () => { const L0 = ((SUP.list || {}).threads || []).filter(threadMatch); SUP.sel = new Set(L0.map(x => x.uid)); if (!SUP.sel.size) SUP.sel = null; H.sel(); renderThreads(); },
+  selAct: btn => supAct(btn.dataset.x, null, btn),
+  selDel: btn => supAct("delete", null, btn),
+  thrAct: btn => run(btn, async () => {
+    const a = btn.dataset.x, uid = SUP.uid;
+    if (LIVE) await api("/api/admin/threads", {action: a, uids: [uid]}); else demoAct(a, [uid]);
+    if (a === "close" || a === "open") SUP.closed = a === "close";
+    if (a === "pin" || a === "unpin") SUP.pin = a === "pin";
+    if (a === "remind" || a === "unremind") SUP.remind = a === "remind";
+    chatHead(); closeSheet(); H.ok();
+    toast(t(SUP_DONE[a] || "sup.done_pin", {n: 1}));
+    if (a === "close") setView("help", "sup");
+  }),
+  thrDel: btn => {
+    if (!btn.dataset.armed) { btn.dataset.armed = "1"; btn.querySelector("b").textContent = t("sup.del_sure", {n: 1}); H.warn(); return; }
+    run(btn, async () => {
+      if (LIVE) await api("/api/admin/threads", {action: "delete", uids: [SUP.uid]}); else demoAct("delete", [SUP.uid]);
+      closeSheet(); toast(t("sup.done_delete", {n: 1})); H.ok(); setView("help", "sup");
+    });
+  },
+  msgCopy: el => { const m = SUP.msgs.find(x => String(x.id) === el.dataset.x); closeSheet(); if (m) copy(m.text || ""); },
+  msgSave: el => { const m = SUP.msgs.find(x => String(x.id) === el.dataset.x); closeSheet(); if (!m) return; if (m.f) downloadUrl(absUrl(m.f.u), m.f.name || ("file." + (m.f.k === "voice" ? "m4a" : "bin"))); else if (m.u) downloadUrl(absUrl(m.u), "photo.jpg"); },
+  msgDel: btn => {
+    if (!btn.dataset.armed) { btn.dataset.armed = "1"; btn.querySelector("b").textContent = t("sup.m_del_sure"); H.warn(); return; }
+    run(btn, async () => {
+      const id = Number(btn.dataset.x);
+      if (LIVE) applyChat(await api("/api/admin/msg", {uid: SUP.uid, id, action: "delete"}), false);
+      else { const x = DEMO.threads[SUP.uid]; if (x) x.msgs = x.msgs.filter(m => m.id !== id); applyChat(demoChat(), true); }
+      closeSheet(); H.ok(); toast(t("sup.m_deleted"));
+    });
+  },
   doc: el => { renderDoc(el.dataset.x, $("docIn"), true); show("help", "doc"); },
   delAsk: () => sheet('<div class="c"><div class="empty"><div class="ic bad">' + icon("trash") + '</div></div><h2>' + esc(t("del.title")) + '</h2></div><div class="mut" style="line-height:1.55">' + esc(t("del.text")) + '</div>' +
       '<ul class="note" style="padding-left:18px;margin:12px 0">' + ["del.l1", "del.l2", "del.l3", "del.l4"].map(k => '<li>' + esc(t(k)) + '</li>').join("") + '</ul>' +
@@ -4644,14 +5401,25 @@ const ACT = {
     renderPayouts(r); H.ok(); toast(btn.dataset.y === "paid" ? t("t.paid") : t("t.rejected")); refresh(true);
   }),
   bcSeg: el => { BC.segment = el.dataset.x; H.sel(); renderBroadcast(); },
-  bcBtn: el => { BC.button = !BC.button; renderBroadcast(); },
+  bcBtn: el => { BC.button = el.dataset.x; H.sel(); renderBroadcast(); },
+  bcPick: el => { const fi = $("bcFile"); fi.accept = el.dataset.x || ""; fi.click(); },
+  bcAttX: () => { if (BC.att && BC.att.url) URL.revokeObjectURL(BC.att.url); BC.att = null; BC.up = ""; renderBroadcast(); },
+  bcStop: btn => run(btn, async () => { if (LIVE) BC.state = await api("/api/admin/broadcast", {action: "stop"}); renderBroadcast(); }),
   bcSend: btn => run(btn, async () => {
-    const text = $("bcText").value.trim(); if (!text) return toast(t("bc.empty"), true);
+    const text = $("bcText").value.trim(); if (!text && !BC.att) return toast(t("bc.empty"), true);
     const test = btn.dataset.x === "test";
-    if (!test && !btn.dataset.sure) { btn.dataset.sure = "1"; btn.lastChild.textContent = t("bc.sure", {n: num(BC.counts[BC.segment] || 0)}); return; }
-    if (!LIVE) return toast(t("t.demo"));
-    BC.state = await api("/api/admin/broadcast", {text, segment: BC.segment, button: BC.button, test});
-    renderBroadcast(); toast(test ? t("bc.test_ok") : t("bc.started"));
+    if (!test && !btn.dataset.sure) { btn.dataset.sure = "1"; btn.querySelector("span").textContent = t("bc.sure", {n: num(BC.counts[BC.segment] || 0)}); H.warn(); return; }
+    if (!LIVE) { toast(t("t.demo")); return; }
+    const file = await bcUpload();
+    BC.state = await api("/api/admin/broadcast", {text, segment: BC.segment, button: BC.button, test, file, kind: BC.att ? BC.att.kind : ""});
+    if (!test) { $("bcText").value = ""; if (BC.att && BC.att.url) URL.revokeObjectURL(BC.att.url); BC.att = null; BC.up = ""; }
+    renderBroadcast(); H.ok(); toast(test ? t("bc.test_ok") : t("bc.started"));
+  }),
+  mnP: el => { MN.p = el.dataset.x; H.sel(); renderMoney(); },
+  apPick: el => { const fi = $("apFile"); fi.accept = el.dataset.ext; fi.dataset.w = el.dataset.x; fi.click(); },
+  apBack: btn => run(btn, async () => {
+    if (!btn.dataset.sure) { btn.dataset.sure = "1"; btn.lastChild.textContent = t("ap.back_sure"); H.warn(); return; }
+    APPS.d = LIVE ? await api("/api/admin/apps", {action: "rollback", what: btn.dataset.x}) : APPS.d; renderApps(); H.ok(); toast(t("ap.back_ok"));
   }),
   promoCreate: btn => run(btn, async () => {
     const body = {action: "create", code: $("prCode").value.trim(), kind: $("prKind").value, value: +$("prValue").value, max: +$("prMax").value || 0, until: $("prUntil").value || ""};
@@ -4697,8 +5465,13 @@ const ACT = {
 };
 
 // ═══════════════════════ Поддержка: чат клиента и ответы админа ═══════════════════════
-const SUP = { mode: "user", uid: 0, name: "", user: "", img: null, sig: "", busy: false, loading: false, seq: 0, tick: 0, away: false, urls: {}, timerOff: true, draft: "" };
+const SUP = { mode: "user", uid: 0, name: "", user: "", att: null, sig: "", busy: false, loading: false, seq: 0, tick: 0, away: false, urls: {}, timerOff: true, draft: "",
+  list: null, tab: "wait", q: "", sel: null, closed: false, pin: false, remind: false, max: 50 * 1048576, rec: null, msgs: [], auto: false };
+const SUP_DONE = {delete: "sup.done_delete", close: "sup.done_close", open: "sup.done_open", pin: "sup.done_pin", unpin: "sup.done_pin", remind: "sup.done_remind", unremind: "sup.done_remind", read: "sup.done_read"};
+const SUP_TAB = {wait: "sup.tab_wait", all: "sup.tab_all", closed: "sup.tab_closed"};
 const letter = n => esc(((n || "").trim().charAt(0) || "?").toUpperCase());
+const fmtDur = s => { s = Math.max(0, Math.round(Number(s) || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const VOICE_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
 function supStatus(online, wait){
   if (online === undefined) return;
   S.support.online = !!online;
@@ -4711,10 +5484,32 @@ function supBadges(){
   const s = S.support || {}, un = Number(s.unread) || 0, wt = Number(s.waiting) || 0;
   $("supDot").classList.toggle("on", un > 0 || (S.admin && wt > 0));
 }
+// Псевдо-волна голосового: высоты столбиков от номера сообщения (одинаковые при каждой отрисовке)
+function waveBars(seed){
+  let x = (Number(seed) || 7) * 9301 + 49297, h = "";
+  for (let i = 0; i < 26; i++) { x = (x * 9301 + 49297) % 233280; h += '<i style="height:' + (22 + Math.round(78 * x / 233280)) + '%"></i>'; }
+  return h;
+}
+function msgBody(m){
+  let h = "";
+  const f = m.f;
+  if (m.img) h += '<img class="mimg" ' + (m.u ? 'src="' + esc(absUrl(m.u)) + '"' : 'data-img="' + esc(m.img) + '"') + ' alt="" loading="lazy">';
+  else if (f) {
+    const u = esc(absUrl(f.u));
+    if (f.big) h += '<div class="mfile big">' + icon(f.k === "video" || f.k === "round" ? "video" : "file") + '<span class="tt"><b>' + esc(t("sup.big")) + '</b><span>' + esc(bytes(f.size)) + '</span></span></div>';
+    else if (f.k === "video" || f.k === "round") h += '<video class="mvid' + (f.k === "round" ? " round" : "") + '" src="' + u + '#t=0.1" controls playsinline preload="metadata"></video>';
+    else if (f.k === "voice" || f.k === "audio") h += '<div class="maud" data-src="' + u + '" data-dur="' + (Number(f.dur) || 0) + '"><button class="play" aria-label="play">' + icon("play") + '</button>' +
+      '<div class="wave">' + waveBars(m.id) + '</div><span class="d">' + (f.dur ? fmtDur(f.dur) : "") + '</span></div>' + (f.k === "audio" && f.name ? '<div class="xs mname">' + esc(f.name) + '</div>' : "");
+    else if (f.k === "sticker") h += '<div class="mstk">' + esc(f.name || "🙂") + '</div>';
+    else h += '<button class="mfile" data-fu="' + u + '" data-fn="' + esc(f.name || "file") + '">' + icon("file") + '<span class="tt"><b>' + esc(f.name || t("sup.file")) + '</b><span>' + esc(bytes(f.size || 0)) + '</span></span>' + icon("dl") + '</button>';
+  }
+  return h + (m.text ? '<span class="mtx">' + esc(m.text) + '</span>' : "");
+}
 function renderMsgs(msgs, force){
   const mine = SUP.mode === "admin" ? "a" : "u", box = $("msgs"), sc = $("scroller");
   const last = msgs[msgs.length - 1];
-  const sig = SUP.mode + SUP.uid + ":" + msgs.length + ":" + (last ? last.id : 0) + ":" + S.support.online + LANG;
+  const sig = SUP.mode + SUP.uid + ":" + msgs.map(m => m.id).join(",") + ":" + S.support.online + LANG;
+  SUP.msgs = msgs;
   if (sig === SUP.sig && !force) return;
   const near = sc.scrollHeight - sc.scrollTop - sc.clientHeight < 120;
   SUP.sig = sig;
@@ -4724,14 +5519,16 @@ function renderMsgs(msgs, force){
   for (const m of msgs) {
     const d = fmtDay(m.ts);
     if (d !== day) { h += '<div class="mday">' + esc(d) + '</div>'; day = d; }
-    h += '<div class="m ' + (m.from === mine ? "me" : "they") + '">' + (m.img ? '<img data-img="' + esc(m.img) + '" alt="">' : "") + esc(m.text || "") + '<time>' + fmtTime(m.ts) + '</time></div>';
+    const media = m.img || m.f ? " media" + (m.f && (m.f.k === "voice" || m.f.k === "audio") ? " aud" : "") + (m.f && m.f.k === "sticker" ? " stk" : "") : "";
+    h += '<div class="m ' + (m.from === mine ? "me" : "they") + media + '" data-mid="' + m.id + '">' + msgBody(m) + '<time>' + fmtTime(m.ts) + '</time></div>';
   }
   if (SUP.mode === "user" && last && last.from === "u") h += '<div class="mnote">✅ ' + esc(S.support.online ? t("sup.got_on") : t("sup.got_off", {w: S.support.wait || "…"})) + '</div>';
+  if (AUD.box && !box.contains(AUD.box)) audStop();
   box.innerHTML = h;
   box.querySelectorAll("img[data-img]").forEach(loadImg);
   if (force || near || (last && last.from === mine)) requestAnimationFrame(() => sc.scrollTop = sc.scrollHeight);
 }
-async function loadImg(el){
+async function loadImg(el){  // старые фото (без ссылки) — через API с входом
   const f = el.dataset.img;
   if (SUP.urls[f]) { el.src = SUP.urls[f]; return; }
   if (!LIVE) return;
@@ -4741,15 +5538,124 @@ async function loadImg(el){
     SUP.urls[f] = URL.createObjectURL(await r.blob()); el.src = SUP.urls[f];
   } catch(e){ el.alt = t("sup.img_fail"); }
 }
-function setComposer(can, why){ $("cwhy").hidden = !why; $("cwhy").textContent = why || ""; $("msgIn").disabled = !can; $("attBtn").disabled = !can; updateSendBtn(); }
-function updateSendBtn(){ $("sendBtn").disabled = SUP.busy || $("msgIn").disabled || (!$("msgIn").value.trim() && !SUP.img); }
+// ── Голосовые: один проигрыватель на весь чат ──
+const AUD = {el: new Audio(), box: null};
+AUD.el.preload = "metadata";
+function audStop(){ try { AUD.el.pause(); } catch(e){} if (AUD.box) { AUD.box.classList.remove("on"); AUD.box.style.setProperty("--p", "0"); AUD.box.querySelector(".play").innerHTML = icon("play"); } AUD.box = null; }
+AUD.el.addEventListener("timeupdate", () => { const b = AUD.box; if (!b) return; const d = AUD.el.duration || Number(b.dataset.dur) || 1; b.style.setProperty("--p", String(Math.min(1, AUD.el.currentTime / d))); b.querySelector(".d").textContent = fmtDur(d - AUD.el.currentTime); });
+AUD.el.addEventListener("ended", () => { const b = AUD.box; audStop(); if (b) b.querySelector(".d").textContent = fmtDur(b.dataset.dur); });
+AUD.el.addEventListener("error", () => { if (AUD.box) { toast(t("sup.aud_fail"), true); audStop(); } });
+function audToggle(box){
+  if (AUD.box === box && !AUD.el.paused) { AUD.el.pause(); box.classList.remove("on"); box.querySelector(".play").innerHTML = icon("play"); return; }
+  if (AUD.box !== box) { audStop(); AUD.box = box; AUD.el.src = box.dataset.src; }
+  box.classList.add("on"); box.querySelector(".play").innerHTML = icon("pause");
+  AUD.el.play().catch(() => { toast(t("sup.aud_fail"), true); audStop(); });
+}
+function downloadUrl(u, name){
+  const url = u + (u.includes("?") ? "&" : "?") + "dl=" + encodeURIComponent(name || "file");
+  if (tgv("8.0") && tg && typeof tg.downloadFile === "function") { try { tg.downloadFile({url, file_name: name || "file"}); return; } catch(e){} }
+  openLink(url);
+}
+// ── Поле ввода: текст, вложение (фото, видео, файл), голосовое ──
+function setComposer(can, why){ $("cwhy").hidden = !why; $("cwhy").textContent = why || ""; $("msgIn").disabled = !can; $("attBtn").disabled = !can; $("micBtn").disabled = !can; updateSendBtn(); }
+function updateSendBtn(){
+  const has = !!$("msgIn").value.trim() || !!SUP.att;
+  $("sendBtn").disabled = SUP.busy || $("msgIn").disabled || !has;
+  $("sendBtn").hidden = VOICE_OK && !has && !SUP.busy;
+  $("micBtn").hidden = !VOICE_OK || has || SUP.busy;
+}
 function autosize(){ const x = $("msgIn"); x.style.height = "auto"; x.style.height = Math.min(130, x.scrollHeight) + "px"; }
-function clearImg(){ SUP.img = null; $("prev").hidden = true; $("prevImg").removeAttribute("src"); updateSendBtn(); }
+function clearAtt(){ if (SUP.att && SUP.att.url) URL.revokeObjectURL(SUP.att.url); SUP.att = null; $("prev").hidden = true; $("prev").innerHTML = ""; updateSendBtn(); }
+function showAtt(){
+  const a = SUP.att; if (!a) return clearAtt();
+  const thumb = a.kind === "photo" ? '<img src="' + a.data + '" alt="">' : a.kind === "video" && a.url ? '<video src="' + a.url + '#t=0.1" muted playsinline preload="metadata"></video>'
+    : '<span class="pic">' + icon(a.kind === "voice" ? "mic" : "file") + '</span>';
+  $("prev").innerHTML = thumb + '<span class="tt"><b>' + esc(a.kind === "photo" ? t("sup.k_photo") : a.kind === "video" ? (a.name || t("sup.k_video")) : a.kind === "voice" ? t("sup.k_voice") + " " + fmtDur(a.dur) : a.name) + '</b>' +
+    '<span id="prevP">' + esc(a.kind === "photo" ? "" : bytes(a.size)) + '</span></span><button id="prevX" data-tl="a.remove">✕</button>';
+  $("prev").hidden = false; $("prevX").onclick = clearAtt; updateSendBtn();
+}
+function shrink(file){
+  return new Promise((ok, bad) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"), x = c.getContext("2d");
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.85));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); bad(new Error("bad image")); };
+    im.src = url;
+  });
+}
+function dataBlob(d){ const [h, b64] = d.split(","), bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], {type: (h.match(/:(.*?);/) || [])[1] || "image/jpeg"}); }
+// Файл на сервер с полосой загрузки (fetch прогресс не умеет)
+function uploadFile(blob, name, dur, onp){
+  return new Promise((ok, bad) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", CFG.api + "/api/upload");
+    x.setRequestHeader("Authorization", AUTH);
+    x.setRequestHeader("Content-Type", blob.type || "application/octet-stream");
+    x.setRequestHeader("X-Name", encodeURIComponent(name || "file"));
+    if (dur) x.setRequestHeader("X-Dur", String(Math.round(dur)));
+    x.upload.onprogress = e => { if (e.lengthComputable && onp) onp(e.loaded / e.total); };
+    x.onload = () => { let d = {}; try { d = JSON.parse(x.responseText || "{}"); } catch(e){} if (x.status === 200 && d.id) ok(d); else bad(new Error(d.error || t("err.code", {n: x.status}))); };
+    x.onerror = () => { const e = new Error(t("err.net")); e.net = true; bad(e); };
+    x.send(blob);
+  });
+}
+function pickFile(accept){ closeSheet(); const fi = $("fileIn"); fi.accept = accept; fi.click(); }
+$("attBtn").onclick = () => sheet('<h2>' + esc(t("sup.attach_t")) + '</h2><div class="lst">' +
+  '<button class="li" data-a="pickMedia"><span class="ti sm acc">' + icon("image") + '</span><span class="tt"><b>' + esc(t("sup.att_media")) + '</b><span class="mut sm">' + esc(t("sup.att_media_s")) + '</span></span></button>' +
+  '<button class="li" data-a="pickFile"><span class="ti sm blue">' + icon("file") + '</span><span class="tt"><b>' + esc(t("sup.att_file")) + '</b><span class="mut sm">' + esc(t("sup.att_file_s", {n: Math.round(SUP.max / 1048576)})) + '</span></span></button></div>');
+$("fileIn").onchange = async () => {
+  const f = $("fileIn").files[0]; $("fileIn").value = "";
+  if (!f) return;
+  if (f.size > SUP.max) return toast(t("sup.too_big", {n: Math.round(SUP.max / 1048576)}), true);
+  clearAtt();
+  if (/^image\/(jpeg|png|webp|heic|heif|gif)$/i.test(f.type) && f.type !== "image/gif") {
+    try { SUP.att = {kind: "photo", data: await shrink(f), name: f.name, size: f.size}; } catch(e){ SUP.att = {kind: "file", file: f, name: f.name || "image", size: f.size}; }
+  } else if (/^video\//.test(f.type)) SUP.att = {kind: "video", file: f, name: f.name || "video.mp4", size: f.size, url: URL.createObjectURL(f)};
+  else SUP.att = {kind: "file", file: f, name: f.name || "file", size: f.size};
+  showAtt(); $("msgIn").focus();
+};
+// Голосовое: нажал микрофон — пишем; «отправить» — уходит сразу, «✕» — отмена
+async function recStart(){
+  if (SUP.rec || SUP.busy) return;
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); }
+  catch(e){ return toast(t("sup.mic_no"), true); }
+  const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus", "audio/webm"].find(x => { try { return MediaRecorder.isTypeSupported(x); } catch(e){ return false; } }) || "";
+  let mr;
+  try { mr = type ? new MediaRecorder(stream, {mimeType: type}) : new MediaRecorder(stream); } catch(e){ stream.getTracks().forEach(x => x.stop()); return toast(t("sup.mic_no"), true); }
+  const R = SUP.rec = {mr, stream, chunks: [], t0: Date.now(), send: false, tick: 0};
+  mr.ondataavailable = e => { if (e.data && e.data.size) R.chunks.push(e.data); };
+  mr.onstop = () => {
+    stream.getTracks().forEach(x => x.stop()); clearInterval(R.tick); $("rec").hidden = true; $("app").classList.remove("recmode");
+    SUP.rec = null; updateSendBtn();
+    if (!R.send || !R.chunks.length) return;
+    const mime = (mr.mimeType || type || "audio/webm").split(";")[0], blob = new Blob(R.chunks, {type: mime});
+    const dur = (Date.now() - R.t0) / 1000;
+    if (dur < 0.8) return toast(t("sup.rec_short"));
+    clearAtt(); SUP.att = {kind: "voice", blob, name: "voice." + (mime.includes("mp4") ? "m4a" : mime.includes("ogg") ? "ogg" : "webm"), size: blob.size, dur};
+    supSend();
+  };
+  mr.start(250); H.heavy();
+  $("rec").hidden = false; $("app").classList.add("recmode"); $("recT").textContent = "0:00";
+  R.tick = setInterval(() => { const s = (Date.now() - R.t0) / 1000; $("recT").textContent = fmtDur(s); if (s >= 300) recStop(true); }, 250);
+}
+function recStop(send){ const R = SUP.rec; if (!R) return; R.send = !!send; try { R.mr.stop(); } catch(e){ R.mr.onstop(); } if (!send) H.sel(); }
+$("micBtn").onclick = recStart;
+$("recX").onclick = () => recStop(false);
+$("recOk").onclick = () => recStop(true);
 function applyChat(d, force){
-  if (SUP.mode === "admin") { SUP.name = d.name || SUP.name; SUP.user = d.username || ""; SUP.banned = !!d.banned; chatHead(); supStatus(d.online); renderMsgs(d.msgs || [], force); setComposer(true, ""); return; }
+  if (d.max) SUP.max = d.max;
+  if (SUP.mode === "admin") {
+    SUP.name = d.name || SUP.name; SUP.user = d.username || ""; SUP.banned = !!d.banned; SUP.closed = !!d.closed; SUP.pin = !!d.pin; SUP.remind = !!d.remind;
+    chatHead(); supStatus(d.online); renderMsgs(d.msgs || [], force); setComposer(true, ""); return;
+  }
   supStatus(d.online, d.wait);
   const msgs = d.msgs || [], last = msgs[msgs.length - 1];
-  Object.assign(S.support, {unread: 0, left: d.left, limit: d.limit, last: last ? {text: last.text || "📷", from: last.from} : null});
+  Object.assign(S.support, {unread: 0, last: last ? {text: last.text || (last.img ? "📷" : "📎"), from: last.from} : null});
   supBadges(); renderMsgs(msgs, force); setComposer(d.can_send, d.can_send ? "" : d.why);
   if (SUP.draft && d.can_send && !$("msgIn").value.trim()) { $("msgIn").value = SUP.draft; SUP.draft = ""; autosize(); updateSendBtn(); }
 }
@@ -4758,7 +5664,10 @@ function chatHead(){
   $("chatAva").hidden = adm; $("chatLetter").hidden = !adm; $("chatDot").hidden = adm; $("chatSt").hidden = adm; $("chatWho").hidden = !adm;
   $("chatTitle").textContent = adm ? (SUP.name || t("sup.client")) : t("sup.title");
   $("chatAdm").hidden = !adm;
-  if (adm) { $("chatLetter").innerHTML = letter(SUP.name); $("chatWho").textContent = (SUP.banned ? "🚫 " + t("ppl.ban") + " · " : "") + (SUP.user ? "@" + SUP.user + " · " : "") + "ID " + SUP.uid; }
+  if (adm) {
+    $("chatLetter").innerHTML = letter(SUP.name);
+    $("chatWho").textContent = (SUP.closed ? "✓ " + t("sup.closed_one") + " · " : "") + (SUP.remind ? "🔔 " : "") + (SUP.pin ? "📌 " : "") + (SUP.banned ? "🚫 " + t("ppl.ban") + " · " : "") + (SUP.user ? "@" + SUP.user + " · " : "") + "ID " + SUP.uid;
+  }
   $("msgIn").placeholder = adm ? t("sup.reply_ph") : t("sup.msg_ph");
   supStatus(S.support.online);
 }
@@ -4768,18 +5677,81 @@ function setAway(away){
   $("awayT").textContent = away ? t("sup.me_off") : t("sup.me_on");
   $("awayHint").textContent = away ? t("sup.me_off_s") : t("sup.me_on_s");
 }
-function applyAdmin(d){
-  supStatus(d.online); setAway(d.away);
-  const Lt = d.threads || [];
-  S.support.waiting = Lt.filter(x => x.waiting).length; supBadges();
-  $("threads").innerHTML = Lt.length ? Lt.map(x =>
-    '<button class="thr' + (x.waiting ? " wait" : "") + '" data-thread="' + x.uid + '" data-name="' + esc(x.name) + '" data-user="' + esc(x.username) + '"><span class="tav">' + letter(x.name) + '</span><span class="tt"><b>' + esc(x.name || "—") +
-    (x.username ? ' <span class="mut sm">@' + esc(x.username) + '</span>' : "") + '</b><span class="mut sm">' + (x.from === "a" ? esc(t("sup.you")) : "") + esc(x.last) + '</span></span><span class="tm">' + esc(fmtAgo(x.ts)) +
-    (x.unread ? '<span class="bdg">' + x.unread + '</span>' : x.waiting ? '<span class="gold">' + esc(t("sup.waits")) + '</span>' : "") + '</span></button>').join("")
-    : '<div class="card c"><div class="empty"><div class="ic">' + icon("chat") + '</div>' + esc(t("sup.no_threads")) + '</div></div>';
+// ── Список переписок: вкладки, поиск, выбор долгим нажатием ──
+function threadMatch(x){
+  const q = SUP.q.trim().toLowerCase().replace(/^@/, "");
+  if (q && !(String(x.uid).includes(q) || (x.name || "").toLowerCase().includes(q) || (x.username || "").toLowerCase().includes(q) || (x.last || "").toLowerCase().includes(q))) return false;
+  return SUP.tab === "wait" ? x.waiting || x.remind : SUP.tab === "closed" ? x.closed : true;
 }
-function openThread(uid, name, username){ SUP.mode = "admin"; SUP.uid = Number(uid); SUP.name = name || ""; SUP.user = username || ""; show("help", "chat"); }
-$("threads").onclick = e => { const b = e.target.closest("[data-thread]"); if (b) { H.sel(); openThread(b.dataset.thread, b.dataset.name, b.dataset.user); } };
+function applyAdmin(d){
+  supStatus(d.online); setAway(d.away); SUP.list = d; SUP.auto = !!d.autoclean;
+  S.support.waiting = (d.threads || []).filter(x => x.waiting).length; supBadges();
+  renderThreads();
+}
+function renderThreads(){
+  const d = SUP.list; if (!d) return;
+  const all = d.threads || [], c = d.counts || {wait: all.filter(x => x.waiting || x.remind).length, all: all.length, closed: all.filter(x => x.closed).length};
+  if (SUP.tab === "wait" && !c.wait && c.all && !SUP.q && !SUP.picked) SUP.tab = "all";  // все отвечены — сразу показываем все чаты
+  const tab = (k, n) => '<button class="' + (SUP.tab === k ? "on" : "") + '" data-a="supTab" data-x="' + k + '">' + esc(t(SUP_TAB[k])) + (n ? ' <span class="tn' + (k === "wait" ? " hot" : "") + '">' + n + '</span>' : '') + '</button>';
+  $("supTabs").innerHTML = tab("wait", c.wait) + tab("all", c.all) + tab("closed", c.closed);
+  const sel = SUP.sel, L0 = all.filter(threadMatch);
+  $("supSel").hidden = !sel; $("supTop").hidden = !!sel;
+  if (sel) {
+    $("selN").textContent = t("sup.sel_n", {n: sel.size});
+    const anyOpen = [...sel].some(u => { const x = all.find(y => y.uid === u); return x && !x.closed; });
+    $("selClose").innerHTML = icon(anyOpen ? "check" : "undo") + '<span>' + esc(t(anyOpen ? "sup.a_close" : "sup.a_open")) + '</span>';
+    $("selClose").dataset.x = anyOpen ? "close" : "open";
+    const anyUnpinned = [...sel].some(u => { const x = all.find(y => y.uid === u); return x && !x.pin; });
+    $("selPin").dataset.x = anyUnpinned ? "pin" : "unpin"; $("selPin").innerHTML = icon("pin") + '<span>' + esc(t(anyUnpinned ? "sup.a_pin" : "sup.a_unpin")) + '</span>';
+  }
+  const kindIc = k => k === "photo" ? "📷 " : k === "video" || k === "round" ? "🎬 " : k === "voice" ? "🎤 " : k === "file" ? "📎 " : "";
+  $("threads").innerHTML = L0.length ? L0.map(x =>
+    '<button class="thr' + (x.waiting ? " wait" : "") + (x.remind ? " rem" : "") + (x.closed ? " done" : "") + (sel && sel.has(x.uid) ? " sel" : "") + (sel ? " selm" : "") + '" data-thread="' + x.uid + '" data-name="' + esc(x.name) + '" data-user="' + esc(x.username) + '">' +
+    (sel ? '<span class="chk">' + icon("check") + '</span>' : '') +
+    '<span class="tav">' + letter(x.name) + (x.banned ? '<i class="ban">🚫</i>' : '') + '</span><span class="tt"><b>' + (x.pin ? '<span class="pinic">' + icon("pin") + '</span>' : '') + esc(x.name || "—") +
+    (x.username ? ' <span class="mut sm">@' + esc(x.username) + '</span>' : "") + '</b><span class="mut sm">' + (x.from === "a" ? esc(t("sup.you")) : "") + esc(kindIc(x.kind) && !x.last.startsWith(kindIc(x.kind).trim()) ? kindIc(x.kind) : "") + esc(x.last) + '</span></span><span class="tm">' + esc(fmtAgo(x.ts)) +
+    (x.unread ? '<span class="bdg">' + x.unread + '</span>' : x.remind ? '<span class="chip warn xs">🔔 ' + esc(t("sup.remind_s")) + '</span>' : x.waiting ? '<span class="gold">' + esc(t("sup.waits")) + '</span>' : x.closed ? '<span class="ok xs">✓ ' + esc(t("sup.closed_one")) + '</span>' : "") + '</span></button>').join("")
+    : '<div class="card c"><div class="empty"><div class="ic">' + icon("chat") + '</div>' + esc(SUP.q ? t("sup.no_found") : !all.length ? t("sup.no_threads") : SUP.tab === "wait" ? t("sup.no_wait") : t("sup.no_closed")) + '</div></div>';
+  $("autoSw").classList.toggle("on", SUP.auto); $("autoSw").setAttribute("aria-checked", String(SUP.auto));
+}
+function openThread(uid, name, username){ SUP.mode = "admin"; SUP.uid = Number(uid); SUP.name = name || ""; SUP.user = username || ""; SUP.closed = SUP.pin = SUP.remind = false; show("help", "chat"); }
+function selToggle(uid){
+  if (!SUP.sel) SUP.sel = new Set();
+  SUP.sel.has(uid) ? SUP.sel.delete(uid) : SUP.sel.add(uid);
+  if (!SUP.sel.size) SUP.sel = null;
+  H.sel(); renderThreads();
+}
+// Долгое нажатие: на чате — выбор, на сообщении — меню. Короткое — как обычно.
+function longPress(root, sel, onLong){
+  let timer = 0, x0 = 0, y0 = 0, el = null;
+  const cancel = () => { clearTimeout(timer); timer = 0; };
+  root.addEventListener("pointerdown", e => { el = e.target.closest(sel); if (!el) return; x0 = e.clientX; y0 = e.clientY; cancel(); timer = setTimeout(() => { timer = 0; el.dataset.long = "1"; H.heavy(); onLong(el); }, 480); });
+  root.addEventListener("pointermove", e => { if (timer && Math.hypot(e.clientX - x0, e.clientY - y0) > 9) cancel(); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => root.addEventListener(ev, cancel));
+  root.addEventListener("contextmenu", e => { const t0 = e.target.closest(sel); if (t0) { e.preventDefault(); if (!t0.dataset.long) { t0.dataset.long = "1"; onLong(t0); } } });
+  root.addEventListener("click", e => { const t0 = e.target.closest(sel); if (t0 && t0.dataset.long) { e.preventDefault(); e.stopPropagation(); delete t0.dataset.long; } }, true);
+}
+longPress($("threads"), "[data-thread]", b => selToggle(Number(b.dataset.thread)));
+$("threads").onclick = e => {
+  const b = e.target.closest("[data-thread]"); if (!b) return;
+  if (SUP.sel) return selToggle(Number(b.dataset.thread));
+  H.sel(); openThread(b.dataset.thread, b.dataset.name, b.dataset.user);
+};
+$("supQ").oninput = () => { SUP.q = $("supQ").value; renderThreads(); };
+async function supAct(action, uids, btn){
+  uids = uids || [...(SUP.sel || [])];
+  if (!uids.length) return;
+  if (action === "delete" && btn && !btn.dataset.armed) {
+    btn.dataset.armed = "1"; const keep = btn.innerHTML; btn.innerHTML = icon("trash") + '<span>' + esc(t("sup.del_sure", {n: uids.length})) + '</span>'; btn.classList.add("armed"); H.warn();
+    setTimeout(() => { if (btn.isConnected && btn.dataset.armed) { delete btn.dataset.armed; btn.innerHTML = keep; btn.classList.remove("armed"); } }, 4000); return;
+  }
+  await run(btn, async () => {
+    if (LIVE) applyAdmin(await api("/api/admin/threads", {action, uids}));
+    else demoAct(action, uids);
+    SUP.sel = null; renderThreads(); H.ok();
+    toast(t(SUP_DONE[action] || "sup.done_pin", {n: uids.length}));
+  });
+}
 function toggleAway(btn){
   run(btn, async () => {
     const away = !SUP.away; setAway(away); H.sel();
@@ -4787,6 +5759,39 @@ function toggleAway(btn){
     try { const d = await api("/api/admin/status", {away}); setAway(d.away); supStatus(d.online); } catch(e){ setAway(!away); throw e; }
   });
 }
+function toggleAuto(btn){
+  run(btn, async () => {
+    const on = !SUP.auto; SUP.auto = on; renderThreads(); H.sel();
+    if (LIVE) { try { const d = await api("/api/admin/status", {autoclean: on}); SUP.auto = !!d.autoclean; } catch(e){ SUP.auto = !on; renderThreads(); throw e; } }
+    toast(t(on ? "sup.auto_on" : "sup.auto_off"));
+  });
+}
+// В чате с клиентом (админ): решено, напомнить, закрепить, удалить — в меню 👤
+function threadActs(){
+  return '<div class="lst mt">' +
+    '<button class="li" data-a="thrAct" data-x="' + (SUP.closed ? "open" : "close") + '"><span class="ti sm green">' + icon(SUP.closed ? "undo" : "check") + '</span><span class="tt"><b>' + esc(t(SUP.closed ? "sup.a_open" : "sup.a_close")) + '</b><span class="mut sm">' + esc(t(SUP.closed ? "sup.a_open_s" : "sup.a_close_s")) + '</span></span></button>' +
+    '<button class="li" data-a="thrAct" data-x="' + (SUP.remind ? "unremind" : "remind") + '"><span class="ti sm gold">' + icon("bell") + '</span><span class="tt"><b>' + esc(t(SUP.remind ? "sup.a_unremind" : "sup.a_remind")) + '</b><span class="mut sm">' + esc(t("sup.a_remind_s")) + '</span></span></button>' +
+    '<button class="li" data-a="thrAct" data-x="' + (SUP.pin ? "unpin" : "pin") + '"><span class="ti sm blue">' + icon("pin") + '</span><span class="tt"><b>' + esc(t(SUP.pin ? "sup.a_unpin" : "sup.a_pin")) + '</b></span></button>' +
+    '<button class="li" data-a="thrDel"><span class="ti sm red">' + icon("trash") + '</span><span class="tt"><b class="bad">' + esc(t("sup.a_delete")) + '</b><span class="mut sm">' + esc(t("sup.a_delete_s")) + '</span></span></button></div>';
+}
+// Сообщение: долгое нажатие — скопировать, сохранить, удалить (админ)
+function msgMenu(id){
+  const m = SUP.msgs.find(x => String(x.id) === String(id)); if (!m) return;
+  const adm = SUP.mode === "admin";
+  let h = '<h2>' + esc(t("sup.msg_t")) + '</h2><div class="mut sm" style="margin:-4px 0 12px">' + esc(fmtDay(m.ts) + " · " + fmtTime(m.ts)) + '</div><div class="lst">';
+  if (m.text) h += '<button class="li" data-a="msgCopy" data-x="' + m.id + '"><span class="ti sm gray">' + icon("copy") + '</span><span class="tt"><b>' + esc(t("sup.m_copy")) + '</b></span></button>';
+  if ((m.f && !m.f.big && m.f.k !== "sticker") || (m.img && m.u)) h += '<button class="li" data-a="msgSave" data-x="' + m.id + '"><span class="ti sm gray">' + icon("dl") + '</span><span class="tt"><b>' + esc(t("sup.m_save")) + '</b></span></button>';
+  if (adm) h += '<button class="li" data-a="msgDel" data-x="' + m.id + '"><span class="ti sm red">' + icon("trash") + '</span><span class="tt"><b class="bad">' + esc(t("sup.m_del")) + '</b><span class="mut sm">' + esc(t(m.from === "a" ? "sup.m_del_both" : "sup.m_del_here")) + '</span></span></button>';
+  if (!m.text && !adm && !(m.f || m.img)) return;
+  sheet(h + '</div>');
+}
+longPress($("msgs"), ".m[data-mid]", el => msgMenu(el.dataset.mid));
+$("msgs").addEventListener("click", e => {
+  const im = e.target.closest(".m img.mimg"); if (im && im.src) { $("lightImg").src = im.src; $("lightbox").classList.add("on"); return; }
+  const pl = e.target.closest(".maud"); if (pl) { e.preventDefault(); return audToggle(pl); }
+  const fb = e.target.closest(".mfile[data-fu]"); if (fb) return downloadUrl(fb.dataset.fu, fb.dataset.fn);
+});
+$("lightbox").onclick = () => $("lightbox").classList.remove("on");
 async function supPoll(force){
   if (curTab !== "help") return;
   const v = curView.help, key = SUP.mode + SUP.uid + v, seq = SUP.seq;
@@ -4797,7 +5802,7 @@ async function supPoll(force){
   try {
     const d = v === "sup" ? await api("/api/admin/support") : SUP.mode === "admin" ? await api("/api/admin/thread?uid=" + SUP.uid) : await api("/api/support");
     if (key !== SUP.mode + SUP.uid + curView.help || curTab !== "help" || seq !== SUP.seq) return;
-    v === "sup" ? applyAdmin(d) : applyChat(d, force);
+    if (v === "sup") { if (!SUP.sel) applyAdmin(d); } else applyChat(d, force);
   } catch(e){
     if (e.net && (force || !SUP.sig) && curTab === "help") {
       if (v === "sup") $("threads").innerHTML = '<div class="card c">' + esc(t("err.net")) + '</div>';
@@ -4819,58 +5824,56 @@ function chatDown(){
   setComposer(false, "");
 }
 async function supSend(){
-  const text = $("msgIn").value.trim(), img = SUP.img;
-  if ((!text && !img) || SUP.busy) return;
+  const text = $("msgIn").value.trim(), att = SUP.att;
+  if ((!text && !att) || SUP.busy) return;
   SUP.busy = true; SUP.seq++; $("sendBtn").classList.add("busy"); updateSendBtn();
   try {
-    const d = !LIVE ? demoSend(text, img) : SUP.mode === "admin" ? await api("/api/admin/send", {uid: SUP.uid, text, image: img || ""}) : await api("/api/support/send", {text, image: img || ""});
-    if (img) { const mine = SUP.mode === "admin" ? "a" : "u", m = [...(d.msgs || [])].reverse().find(x => x.from === mine && x.img); if (m) SUP.urls[m.img] = img; }
-    $("msgIn").value = ""; autosize(); clearImg(); applyChat(d, true); H.ok();
-  } catch(e){ toast(e.message, true); }
+    let file = "", kind = "";
+    if (att && LIVE) {
+      const blob = att.kind === "photo" ? dataBlob(att.data) : (att.blob || att.file);
+      const up = await uploadFile(blob, att.kind === "photo" ? "photo.jpg" : att.name, att.dur, p => { const e = $("prevP"); if (e) e.textContent = t("sup.uploading", {p: Math.round(p * 100)}); });
+      file = up.id; kind = att.kind;
+    }
+    const body = {text, file, kind};
+    const d = !LIVE ? demoSend(text, att) : SUP.mode === "admin" ? await api("/api/admin/send", Object.assign({uid: SUP.uid}, body)) : await api("/api/support/send", body);
+    $("msgIn").value = ""; autosize(); clearAtt(); applyChat(d, true); H.ok();
+  } catch(e){ toast(e.message, true); if (SUP.att) showAtt(); }
   finally { SUP.busy = false; $("sendBtn").classList.remove("busy"); updateSendBtn(); }
 }
 $("sendBtn").onclick = supSend;
 $("msgIn").addEventListener("input", () => { autosize(); updateSendBtn(); });
 $("msgIn").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); supSend(); } });
 $("msgIn").addEventListener("focus", () => setTimeout(() => { const sc = $("scroller"); sc.scrollTop = sc.scrollHeight; }, 350));
-function shrink(file){
-  return new Promise((ok, bad) => {
-    const url = URL.createObjectURL(file), im = new Image();
-    im.onload = () => {
-      const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"), x = c.getContext("2d");
-      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
-      x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.85));
-    };
-    im.onerror = () => { URL.revokeObjectURL(url); bad(new Error("bad image")); };
-    im.src = url;
-  });
-}
-$("attBtn").onclick = () => $("fileIn").click();
-$("fileIn").onchange = async () => {
-  const f = $("fileIn").files[0]; $("fileIn").value = "";
-  if (!f) return;
-  if (!/^image\//.test(f.type)) return toast(t("sup.only_photo"), true);
-  try { SUP.img = await shrink(f); $("prevImg").src = SUP.img; $("prev").hidden = false; updateSendBtn(); $("msgIn").focus(); } catch(e){ toast(t("sup.img_fail"), true); }
-};
-$("prevX").onclick = clearImg;
-$("msgs").addEventListener("click", e => { const im = e.target.closest(".m img"); if (im && im.src) { $("lightImg").src = im.src; $("lightbox").classList.add("on"); } });
-$("lightbox").onclick = () => $("lightbox").classList.remove("on");
 const NOW = Math.floor(Date.now() / 1000);
 const DEMO = { user: [{id: 1, from: "a", text: "👋", ts: NOW - 600, img: null}],
-  threads: {1001: {name: "Алексей", username: "alex_demo", msgs: [{id: 1, from: "u", text: "Не подключается на телефоне", ts: NOW - 420, img: null}]}} };
+  threads: {1001: {name: "Алексей", username: "alex_demo", msgs: [{id: 1, from: "u", text: "Не подключается на телефоне", ts: NOW - 420, img: null}, {id: 2, from: "u", text: "", ts: NOW - 400, f: {k: "voice", dur: 7, u: ""}}]},
+            1002: {name: "Айгерим", username: "aigerim", closed: true, msgs: [{id: 1, from: "u", text: "Спасибо, всё работает!", ts: NOW - 86400, img: null}, {id: 2, from: "a", text: "Рады помочь 🙌", ts: NOW - 86000}]},
+            1003: {name: "Тимур", username: "", remind: true, msgs: [{id: 1, from: "u", text: "Оплатил, ключ не пришёл", ts: NOW - 7200}, {id: 2, from: "a", text: "Подождите 5 минут, проверяю", ts: NOW - 7100}]},
+            1004: {name: "Дана", username: "dana_k", pin: true, msgs: [{id: 1, from: "u", text: "", ts: NOW - 3600, f: {k: "video", name: "screen.mp4", size: 4200000, u: ""}}]}} };
 function demoChat(){
-  if (SUP.mode === "admin") { const x = DEMO.threads[SUP.uid] || {name: "—", username: "", msgs: []}; return {uid: SUP.uid, name: x.name, username: x.username, msgs: x.msgs, online: !SUP.away, away: SUP.away}; }
-  return {online: !SUP.away, wait: S.support.wait, msgs: DEMO.user, can_send: true, why: "", left: 3, limit: 3, admin: S.admin};
+  if (SUP.mode === "admin") { const x = DEMO.threads[SUP.uid] || {name: "—", username: "", msgs: []}; return {uid: SUP.uid, name: x.name, username: x.username, msgs: x.msgs, online: !SUP.away, away: SUP.away, closed: !!x.closed, pin: !!x.pin, remind: !!x.remind}; }
+  return {online: !SUP.away, wait: S.support.wait, msgs: DEMO.user, can_send: true, why: "", admin: S.admin};
 }
 function demoAdmin(){
-  const Lt = Object.entries(DEMO.threads).map(([uid, x]) => { const m = x.msgs[x.msgs.length - 1]; return {uid: +uid, name: x.name, username: x.username, last: m.text || "📷", from: m.from, ts: m.ts, unread: m.from === "u" ? 1 : 0, waiting: m.from === "u"}; });
-  return {online: !SUP.away, away: SUP.away, threads: Lt};
+  const Lt = Object.entries(DEMO.threads).map(([uid, x]) => { const m = x.msgs[x.msgs.length - 1]; return {uid: +uid, name: x.name, username: x.username, last: m.text || (m.f ? ({voice: "🎤 Голосовое", video: "🎬 Видео"}[m.f.k] || "📎") : "📷"), from: m.from, ts: m.ts,
+    kind: m.f ? m.f.k : "", unread: m.from === "u" && !x.closed ? 1 : 0, waiting: m.from === "u" && !x.closed, closed: !!x.closed, pin: x.pin ? 1 : 0, remind: !!x.remind}; })
+    .sort((a, b) => (b.pin - a.pin) || (b.remind - a.remind) || (b.waiting - a.waiting) || (b.ts - a.ts));
+  return {online: !SUP.away, away: SUP.away, autoclean: SUP.auto, threads: Lt};
 }
-function demoSend(text, img){
-  const list = SUP.mode === "admin" ? (DEMO.threads[SUP.uid] || {msgs: []}).msgs : DEMO.user, name = img ? "demo" + Date.now() : null;
-  if (img) SUP.urls[name] = img;
-  list.push({id: list.length + 1, from: SUP.mode === "admin" ? "a" : "u", text, img: name, ts: Math.floor(Date.now() / 1000)});
+function demoAct(action, uids){
+  for (const u of uids) { const x = DEMO.threads[u]; if (!x) continue;
+    if (action === "delete") delete DEMO.threads[u];
+    else if (action === "close" || action === "open") x.closed = action === "close";
+    else if (action === "pin" || action === "unpin") x.pin = action === "pin";
+    else if (action === "remind" || action === "unremind") x.remind = action === "remind"; }
+  applyAdmin(demoAdmin());
+}
+function demoSend(text, att){
+  const list = SUP.mode === "admin" ? (DEMO.threads[SUP.uid] || {msgs: []}).msgs : DEMO.user;
+  const m = {id: list.length + 1, from: SUP.mode === "admin" ? "a" : "u", text, img: null, ts: Math.floor(Date.now() / 1000)};
+  if (att && att.kind === "photo") { m.img = "demo" + Date.now(); m.u = att.data; }
+  else if (att) m.f = {k: att.kind, name: att.name, size: att.size, dur: att.dur, u: att.url || (att.blob ? URL.createObjectURL(att.blob) : "")};
+  list.push(m);
   return demoChat();
 }
 
@@ -4967,6 +5970,7 @@ if (DOC) {
     else if (OPEN === "friends") show("friends", "main");
     else if (["offer", "refund", "privacy", "delete"].includes(OPEN)) { renderDoc(OPEN, $("docIn"), true); show("help", "doc"); }
     else if (OPEN === "admin_payouts" && S.admin) show("admin", "payouts");
+    else if (OPEN === "admin_panel" && S.admin) show("admin", "main");
     else if (OPEN === "admin") { const u = Q0.get("uid"); if (!S.admin) show("help"); else if (u) openThread(u); else show("help", "sup"); }
     indTo(TABS.indexOf(curTab), false);
   }, Math.max(0, 1000 - (performance.now() - T0))));
