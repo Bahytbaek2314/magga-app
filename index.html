@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="18.12 03:21">
+<meta name="magga-build" content="19.12 18:19">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2682,7 +2682,7 @@ const L = {
 "g.i3": ["Разрешите VPN", "VPN-ге рұқсат беріңіз", "Allow the VPN"],
 "g.i3s": ["При первом включении iPhone спросит разрешение — нажмите «Разрешить» и подтвердите паролем или Face ID.", "Алғаш қосқанда iPhone рұқсат сұрайды — «Рұқсат ету» басып, құпиясөзбен не Face ID-мен растаңыз.", "The first time, iPhone asks for permission — tap Allow and confirm with your passcode or Face ID."],
 "g.i4": ["Выберите страну и включите", "Елді таңдап, қосыңыз", "Pick a country and turn it on"],
-"g.i4s": ["В списке — все наши страны. Срок подписки Happ покажет сам, продлили — обновится.", "Тізімде — біздің барлық елдер. Жазылым мерзімін Happ өзі көрсетеді, ұзартсаңыз — жаңарады.", "All our countries are in the list. Happ shows the subscription date and updates when you renew."],
+"g.i4s": ["В списке — все наши страны. Вы в России — выбирайте строку «для России», она лучше проходит блокировки. Срок подписки Happ покажет сам.", "Тізімде — біздің барлық елдер. Ресейде болсаңыз — «для России» жолын таңдаңыз, ол бұғаттаудан жақсы өтеді. Жазылым мерзімін Happ өзі көрсетеді.", "All our countries are in the list. In Russia, pick the «для России» line — it gets through blocks better. Happ shows the subscription date itself."],
 "g.w1": ["Скачайте MAGGA VPN для Windows", "Windows үшін MAGGA VPN жүктеңіз", "Download MAGGA VPN for Windows"],
 "g.w1s": ["Откройте скачанный файл и нажмите «Установить». Если Windows предупредит — «Подробнее» → «Выполнить в любом случае», а на вопрос о разрешении — «Да».", "Жүктелген файлды ашып, «Установить» басыңыз. Windows ескертсе — «Подробнее» → «Выполнить в любом случае», рұқсат сұраса — «Да».", "Open the downloaded file and click «Установить» (Install). If Windows warns you — “More info” → “Run anyway”; if it asks for permission — “Yes”."],
 "g.w1b": ["Скачать для Windows", "Windows үшін жүктеу", "Download for Windows"],
@@ -3881,7 +3881,7 @@ function devMenu(sid){
 // ═══════════════════════ Подключение: «Где подключаем?» и шаги с картинками ═══════════════════════
 // У каждого ключа — кнопка «Подключить»: выбираешь Android / iPhone / Windows и идёшь по шагам.
 // Android и Windows — наше приложение и ключ. iPhone — приложение Happ и ссылка-подписка (все страны сразу).
-const HAPP = {ru: "https://apps.apple.com/ru/app/happ-lite/id6799917773", gl: "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215"};
+const HAPP = {ru: "https://apps.apple.com/ru/app/happ-plus-vpn/id6808156461", gl: "https://apps.apple.com/us/app/happ-proxy-utility/id6504287215"};
 const PLATS = [["android", "phone", "Android", "pl.android_s"], ["ios", "iphone", "iPhone · iPad", "pl.ios_s"], ["windows", "laptop", "Windows", "pl.windows_s"]];
 // ── Картинки: телефон, ноутбук, экраны приложений. Цвета — из темы кабинета (классы g-*) ──
 const GPX = {
@@ -4783,7 +4783,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 18.12 03:21 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 19.12 18:19 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
