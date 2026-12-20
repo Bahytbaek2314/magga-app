@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="20.12 21:53">
+<meta name="magga-build" content="21.12 02:24">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1859,6 +1859,7 @@ const L = {
 "loc.kz": ["Алматы", "Алматы", "Almaty"],
 "loc.au": ["Сидней", "Сидней", "Sydney"],
 "loc.nl": ["Нидерланды", "Нидерланды", "Netherlands"],
+"loc.ru": ["Белые списки", "Ақ тізімдер", "Whitelist"],
 "loc.ca": ["Канада", "Канада", "Canada"],
 "loc.sg": ["Сингапур", "Сингапур", "Singapore"],
 
@@ -2500,7 +2501,7 @@ const L = {
 "awg.loc_s": ["Для каждой страны — свой файл. В AmneziaWG добавьте нужные и включайте один из них.", "Әр елге — өз файлы. AmneziaWG-қа керектерін қосып, біреуін қосыңыз.", "Each country has its own file. Add the ones you need to AmneziaWG and turn one on."],
 "awg.m_wg": ["Обычный", "Қарапайым", "Regular"],
 "awg.m_awg": ["Обход блокировок", "Бұғаттауды айналу", "Block bypass"],
-"awg.why": ["Тот же VPN, но замаскированный — для сетей, где обычный блокируют (чаще всего в России). Нужно приложение AmneziaWG.", "Сол VPN, бірақ бүркемеленген — қарапайымы бұғатталған желілер үшін (көбіне Ресейде). AmneziaWG қолданбасы керек.", "The same VPN, but disguised — for networks where regular VPN is blocked (mostly in Russia). Needs the AmneziaWG app."],
+"awg.why": ["Подключение с маскировкой — проходит блокировки. Нужно приложение AmneziaWG последней версии (старая не откроет файл).", "Бүркемеленген қосылым — бұғаттаудан өтеді. AmneziaWG қосымшасының соңғы нұсқасы керек (ескісі файлды ашпайды).", "A masked connection that gets through blocks. Needs the latest AmneziaWG app (an old version won't open the file)."],
 "awg.get": ["Скачать AmneziaWG", "AmneziaWG жүктеу", "Get AmneziaWG"],
 "awg.ru_ios": ["Нет в App Store России? Как установить", "Ресей App Store-да жоқ па? Қалай орнату", "Not in the Russian App Store? How to install"],
 "awg.none": ["На этом сервере обход блокировок ещё не включён — выберите другую страну или обычный режим.", "Бұл серверде бұғаттауды айналу әлі қосылмаған — басқа елді немесе қарапайым режимді таңдаңыз.", "Block bypass isn't on for this server yet — choose another country or regular mode."],
@@ -4051,9 +4052,9 @@ function qrSvg(text){
   return '<svg viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges"><path d="' + d + '" fill="#120a1d"/></svg>';
 }
 // ── Серверы: Алматы и другие страны. Ключ один, у каждой страны свой файл (в WireGuard — отдельный туннель) ──
-const LOC_FLAG = {kz: "🇰🇿", au: "🇦🇺", nl: "🇳🇱", ca: "🇨🇦", sg: "🇸🇬"};
-const LOC_FILE = {kz: "Almaty", au: "Sydney", nl: "Netherlands", ca: "Canada", sg: "Singapore"};
-const LOC_DEMO = {kz: "195.210.47.36", au: "139.99.171.20", nl: "81.85.76.176"};
+const LOC_FLAG = {kz: "🇰🇿", au: "🇦🇺", nl: "🇳🇱", ru: "🇷🇺", ca: "🇨🇦", sg: "🇸🇬"};
+const LOC_FILE = {kz: "Almaty", au: "Sydney", nl: "Netherlands", ru: "Whitelist", ca: "Canada", sg: "Singapore"};
+const LOC_DEMO = {kz: "195.210.47.36", au: "139.99.171.20", nl: "81.85.76.176", ru: "5.129.205.160"};
 const locsAll = () => (S.locs && S.locs.length ? S.locs : [{id: "kz", ok: true}]);
 const locName = id => L["loc." + id] ? t("loc." + id) : String(id).toUpperCase();
 const locLabel = id => (LOC_FLAG[id] || "🌍") + " " + locName(id);
@@ -4067,13 +4068,12 @@ const awgAt = loc => !!(locsAll().find(x => x.id === loc) || {}).awg;
 const awgAny = () => locsAll().some(x => x.ok && x.awg);
 async function devQr(sid, loc, awg){
   const d = active().find(x => x.sid === sid); if (!d) return;
-  const all = locsAll();
-  loc = loc || QR_LOC; if (!all.some(x => x.id === loc)) loc = "kz"; QR_LOC = loc;
-  if (awg !== undefined) QR_AWG = !!awg;
-  const mode = awgAny() ? '<div class="seg awgseg"><button class="' + (QR_AWG ? "" : "on") + '" data-a="qrMode" data-x="0">' + esc(t("awg.m_wg")) + '</button>' +
-    '<button class="' + (QR_AWG ? "on" : "") + '" data-a="qrMode" data-x="1">🛡 ' + esc(t("awg.m_awg")) + '</button></div>' : '';
+  // Обычный WireGuard в России режут — файлы и QR только с маскировкой (AmneziaWG), где она есть
+  const onlyAwg = awgAny(), all = onlyAwg ? locsAll().filter(x => x.awg) : locsAll();
+  loc = loc || QR_LOC; if (!all.some(x => x.id === loc)) loc = (all.find(x => x.ok) || all[0] || {id: "kz"}).id; QR_LOC = loc;
+  QR_AWG = onlyAwg;
   const useAwg = QR_AWG && awgAt(loc);
-  const seg = mode + (all.length > 1 ? '<div class="seg locs">' + all.map(x => '<button class="' + (x.id === loc ? "on" : "") + '" data-a="qrLoc" data-x="' + x.id + '">' +
+  const seg = (all.length > 1 ? '<div class="seg locs">' + all.map(x => '<button class="' + (x.id === loc ? "on" : "") + '" data-a="qrLoc" data-x="' + x.id + '">' +
     esc(locLabel(x.id)) + (x.ok ? '' : '<i class="locdown" title="' + esc(t("qr.loc_down")) + '"></i>') + '</button>').join("") + '</div>' +
     '<div class="mut xs locs-s">' + esc(t(useAwg ? "awg.loc_s" : "qr.loc_s")) + '</div>' : '');
   sheet('<h2>' + esc(devName(d)) + '</h2>' + seg + '<div class="pload on" style="height:260px"><div class="ring"></div></div>');
@@ -4784,7 +4784,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 20.12 21:53 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 21.12 02:24 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
