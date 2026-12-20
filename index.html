@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="21.12 02:55">
+<meta name="magga-build" content="21.12 03:27">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -903,6 +903,11 @@ textarea.bad{border-color:#ff6b81!important;animation:wdshake .35s}
 .gsvg .g-bear{fill:#fff}.gsvg .g-glass{fill:#0b0613}
 .gsvg .g-task{fill:rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){.gsvg .g-ring,.gsvg .g-float,.gsvg .g-hand{animation:none}.gsvg .g-ring{opacity:.45;transform:scale(1.25)}.gsvg .g-ring2{display:none}}
+
+/* окно устройства не должно уезжать вбок: страны переносятся на новую строку */
+.sheet{overflow-x:hidden;overflow-y:auto}
+.seg.locs{flex-wrap:wrap}
+.seg.locs button{flex:1 1 calc(50% - 4px);min-width:0;white-space:normal;line-height:1.2}
 </style>
 </head>
 <body>
@@ -1824,7 +1829,7 @@ const L = {
 "dev.today_s": ["сегодня", "бүгін", "today"],
 "dev.month_s": ["за месяц", "ай ішінде", "this month"],
 "dev.qr": ["QR / файл", "QR / файл", "QR / file"],
-"dev.qr_long": ["QR-код и файл для WireGuard", "WireGuard үшін QR-код және файл", "QR code and file for WireGuard"],
+"dev.qr_long": ["Файл и QR для AmneziaWG", "AmneziaWG үшін файл және QR", "File and QR for AmneziaWG"],
 "dev.add": ["Добавить устройство", "Құрылғы қосу", "Add a device"],
 "dev.add_s": ["Ещё один ключ до {d}", "{d} дейін тағы бір кілт", "One more key until {d}"],
 "dev.howto": ["Как подключить", "Қалай қосылуға болады", "How to connect"],
@@ -1859,8 +1864,6 @@ const L = {
 "loc.kz": ["Алматы", "Алматы", "Almaty"],
 "loc.au": ["Сидней", "Сидней", "Sydney"],
 "loc.nl": ["Нидерланды", "Нидерланды", "Netherlands"],
-"loc.ru": ["Белые списки · Алматы", "Ақ тізімдер · Алматы", "Whitelist · Almaty"],
-"loc.ra": ["Белые списки · Сидней", "Ақ тізімдер · Сидней", "Whitelist · Sydney"],
 "loc.ca": ["Канада", "Канада", "Canada"],
 "loc.sg": ["Сингапур", "Сингапур", "Singapore"],
 
@@ -2503,17 +2506,20 @@ const L = {
 "awg.m_wg": ["Обычный", "Қарапайым", "Regular"],
 "awg.m_awg": ["Обход блокировок", "Бұғаттауды айналу", "Block bypass"],
 "awg.why": ["Подключение с маскировкой — проходит блокировки. Нужно приложение AmneziaWG последней версии (старая не откроет файл).", "Бүркемеленген қосылым — бұғаттаудан өтеді. AmneziaWG қосымшасының соңғы нұсқасы керек (ескісі файлды ашпайды).", "A masked connection that gets through blocks. Needs the latest AmneziaWG app (an old version won't open the file)."],
-"awg.get": ["Скачать AmneziaWG", "AmneziaWG жүктеу", "Get AmneziaWG"],
+"awg.file": ["Скачать файл для AmneziaWG", "AmneziaWG үшін файлды жүктеу", "Download the AmneziaWG file"],
+"awg.file_s": ["Файл для AmneziaWG", "AmneziaWG файлы", "AmneziaWG file"],
+"awg.head": ["Файл {f} — для приложения AmneziaWG. Нашему приложению и Happ он не нужен.", "{f} файлы — AmneziaWG қосымшасына. Біздің қосымшаға және Happ-қа керек емес.", "The {f} file is for the AmneziaWG app. Our app and Happ don't need it."],
+"awg.get": ["Приложение AmneziaWG", "AmneziaWG қосымшасы", "AmneziaWG app"],
 "awg.ru_ios": ["Нет в App Store России? Как установить", "Ресей App Store-да жоқ па? Қалай орнату", "Not in the Russian App Store? How to install"],
 "awg.none": ["На этом сервере обход блокировок ещё не включён — выберите другую страну или обычный режим.", "Бұл серверде бұғаттауды айналу әлі қосылмаған — басқа елді немесе қарапайым режимді таңдаңыз.", "Block bypass isn't on for this server yet — choose another country or regular mode."],
-"awg.a1": ["Установите AmneziaWG и нажмите «Скачать файл» — {f} сохранится в «Загрузки»", "AmneziaWG орнатып, «Файлды жүктеу» басыңыз — {f} «Жүктеулерге» сақталады", "Install AmneziaWG and tap “Download file” — {f} is saved to Downloads"],
+"awg.a1": ["Установите AmneziaWG и нажмите «Скачать файл для AmneziaWG» — {f} сохранится в «Загрузки»", "AmneziaWG орнатып, «AmneziaWG үшін файлды жүктеу» басыңыз — {f} «Жүктеулерге» сақталады", "Install AmneziaWG and tap “Download the AmneziaWG file” — {f} is saved to Downloads"],
 "awg.a2": ["В AmneziaWG: «+» → «Импорт из файла» → {f}", "AmneziaWG-да: «+» → «Файлдан импорттау» → {f}", "In AmneziaWG: “+” → “Import from file” → {f}"],
 "awg.a3": ["Разрешите VPN и включите переключатель", "VPN-ге рұқсат беріп, ауыстырғышты қосыңыз", "Allow VPN and flip the switch"],
 "awg.i1": ["Установите AmneziaWG и отправьте файл в чат с ботом", "AmneziaWG орнатып, файлды ботпен чатқа жіберіңіз", "Install AmneziaWG and send the file to the bot chat"],
 "awg.i2": ["Нажмите на {f} в чате → «Поделиться» → AmneziaWG", "Чаттағы {f} басыңыз → «Бөлісу» → AmneziaWG", "Tap {f} in the chat → Share → AmneziaWG"],
 "awg.i3": ["Разрешите добавить VPN и включите переключатель", "VPN қосуға рұқсат беріп, ауыстырғышты қосыңыз", "Allow adding the VPN and flip the switch"],
 "awg.p1": ["Установите AmneziaWG на компьютер", "Компьютерге AmneziaWG орнатыңыз", "Install AmneziaWG on the computer"],
-"awg.p2": ["«Скачать файл», затем в AmneziaWG: «Добавить туннель» → «Импорт из файла» → {f}. На телефоне — отсканируйте QR", "«Файлды жүктеу», сосын AmneziaWG-да: «Туннель қосу» → «Файлдан импорттау» → {f}. Телефонда — QR-ды сканерлеңіз", "“Download file”, then in AmneziaWG: “Add tunnel” → “Import from file” → {f}. On a phone, scan the QR"],
+"awg.p2": ["«Скачать файл для AmneziaWG», затем в AmneziaWG: «Добавить туннель» → «Импорт из файла» → {f}. На телефоне — отсканируйте QR", "«AmneziaWG үшін файлды жүктеу», сосын AmneziaWG-да: «Туннель қосу» → «Файлдан импорттау» → {f}. Телефонда — QR-ды сканерлеңіз", "“Download the AmneziaWG file”, then in AmneziaWG: “Add tunnel” → “Import from file” → {f}. On a phone, scan the QR"],
 "awg.p3": ["Нажмите «Подключить»", "«Қосылу» басыңыз", "Click “Activate”"],
 "awg.card_t": ["Не подключается? Обход блокировок", "Қосылмай ма? Бұғаттауды айналу", "Won't connect? Block bypass"],
 "awg.card_s": ["Если обычный VPN не соединяется (чаще всего в России) — подключитесь через AmneziaWG: это тот же VPN, но его не узнают блокировки.", "Қарапайым VPN қосылмаса (көбіне Ресейде) — AmneziaWG арқылы қосылыңыз: бұл сол VPN, бірақ бұғаттаулар оны танымайды.", "If regular VPN won't connect (mostly in Russia), connect via AmneziaWG: the same VPN, but blocks don't recognize it."],
@@ -2655,7 +2661,7 @@ const L = {
 "pl.android_s": ["Приложение MAGGA VPN · ключ", "MAGGA VPN қолданбасы · кілт", "MAGGA VPN app · key"],
 "pl.ios_s": ["Через приложение Happ · все страны сразу", "Happ қолданбасы арқылы · барлық елдер бірден", "Via the Happ app · all countries at once"],
 "pl.windows_s": ["Программа MAGGA VPN · ключ", "MAGGA VPN бағдарламасы · кілт", "MAGGA VPN program · key"],
-"pl.other": ["Mac и другое: WireGuard (файл или QR)", "Mac және басқа: WireGuard (файл немесе QR)", "Mac and others: WireGuard (file or QR)"],
+"pl.other": ["Mac и другое: файл для AmneziaWG", "Mac және басқа: AmneziaWG үшін файл", "Mac and others: a file for AmneziaWG"],
 "g.step": ["Шаг {i} из {n}", "{n} ішінен {i}-қадам", "Step {i} of {n}"],
 "g.next": ["Дальше", "Әрі қарай", "Next"],
 "g.done": ["Готово", "Дайын", "Done"],
@@ -2685,7 +2691,7 @@ const L = {
 "g.i3": ["Разрешите VPN", "VPN-ге рұқсат беріңіз", "Allow the VPN"],
 "g.i3s": ["При первом включении iPhone спросит разрешение — нажмите «Разрешить» и подтвердите паролем или Face ID.", "Алғаш қосқанда iPhone рұқсат сұрайды — «Рұқсат ету» басып, құпиясөзбен не Face ID-мен растаңыз.", "The first time, iPhone asks for permission — tap Allow and confirm with your passcode or Face ID."],
 "g.i4": ["Выберите страну и включите", "Елді таңдап, қосыңыз", "Pick a country and turn it on"],
-"g.i4s": ["В списке — все наши страны. Вы в России — выбирайте строку «для России», она лучше проходит блокировки. Срок подписки Happ покажет сам.", "Тізімде — біздің барлық елдер. Ресейде болсаңыз — «для России» жолын таңдаңыз, ол бұғаттаудан жақсы өтеді. Жазылым мерзімін Happ өзі көрсетеді.", "All our countries are in the list. In Russia, pick the «для России» line — it gets through blocks better. Happ shows the subscription date itself."],
+"g.i4s": ["В списке — наши страны, по одной строке. Выберите любую и включите — блокировки в России она проходит сама. Срок подписки Happ покажет сам.", "Тізімде — біздің елдер, әрқайсысы бір жол. Кез келгенін таңдап қосыңыз — Ресейдегі бұғаттаудан өзі өтеді. Жазылым мерзімін Happ өзі көрсетеді.", "Our countries are in the list, one line each. Pick any and turn it on — it gets through blocks in Russia by itself. Happ shows the subscription date itself."],
 "g.w1": ["Скачайте MAGGA VPN для Windows", "Windows үшін MAGGA VPN жүктеңіз", "Download MAGGA VPN for Windows"],
 "g.w1s": ["Откройте скачанный файл и нажмите «Установить». Если Windows предупредит — «Подробнее» → «Выполнить в любом случае», а на вопрос о разрешении — «Да».", "Жүктелген файлды ашып, «Установить» басыңыз. Windows ескертсе — «Подробнее» → «Выполнить в любом случае», рұқсат сұраса — «Да».", "Open the downloaded file and click «Установить» (Install). If Windows warns you — “More info” → “Run anyway”; if it asks for permission — “Yes”."],
 "g.w1b": ["Скачать для Windows", "Windows үшін жүктеу", "Download for Windows"],
@@ -4053,9 +4059,9 @@ function qrSvg(text){
   return '<svg viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges"><path d="' + d + '" fill="#120a1d"/></svg>';
 }
 // ── Серверы: Алматы и другие страны. Ключ один, у каждой страны свой файл (в WireGuard — отдельный туннель) ──
-const LOC_FLAG = {kz: "🇰🇿", au: "🇦🇺", nl: "🇳🇱", ru: "🇷🇺", ra: "🇷🇺", ca: "🇨🇦", sg: "🇸🇬"};
-const LOC_FILE = {kz: "Almaty", au: "Sydney", nl: "Netherlands", ru: "Whitelist-Almaty", ra: "Whitelist-Sydney", ca: "Canada", sg: "Singapore"};
-const LOC_DEMO = {kz: "195.210.47.36", au: "139.99.171.20", nl: "81.85.76.176", ru: "5.129.205.160", ra: "5.129.205.160"};
+const LOC_FLAG = {kz: "🇰🇿", au: "🇦🇺", nl: "🇳🇱", ca: "🇨🇦", sg: "🇸🇬"};
+const LOC_FILE = {kz: "Almaty", au: "Sydney", nl: "Netherlands", ca: "Canada", sg: "Singapore"};
+const LOC_DEMO = {kz: "195.210.47.36", au: "139.99.171.20"};
 const locsAll = () => (S.locs && S.locs.length ? S.locs : [{id: "kz", ok: true}]);
 const locName = id => L["loc." + id] ? t("loc." + id) : String(id).toUpperCase();
 const locLabel = id => (LOC_FLAG[id] || "🌍") + " " + locName(id);
@@ -4089,18 +4095,21 @@ async function devQr(sid, loc, awg){
   CONF.sid = sid; CONF.loc = loc; CONF.awg = useAwg;
   const fname = CONF.file_name || locFile(loc);
   const qr = '<div class="qr">' + qrSvg(CONF.conf) + '</div>';
-  const extra = '<div class="grid"><button class="btn o" data-a="confFile">' + icon("dl") + esc(t("qr.file")) + '</button><button class="btn o" data-a="confCopy">' + icon("copy") + esc(t("qr.copy")) + '</button></div>';
+  const extra = useAwg  // файл для AmneziaWG — своя кнопка во всю ширину, чтобы было ясно, что скачивается
+    ? '<button class="btn o" data-a="confFile">' + icon("dl") + esc(t("awg.file")) + '</button><button class="btn o mt2" data-a="confCopy">' + icon("copy") + esc(t("qr.copy")) + '</button>'
+    : '<div class="grid"><button class="btn o" data-a="confFile">' + icon("dl") + esc(t("qr.file")) + '</button><button class="btn o" data-a="confCopy">' + icon("copy") + esc(t("qr.copy")) + '</button></div>';
   const away = MOBILE && devHint(d) && devHint(d) !== PLAT;  // настраивают другое устройство — ему нужен QR с этого экрана
   if (useAwg) {  // обход блокировок: приложение AmneziaWG и файл «MAGGA-AWG-…»
     const pl = away ? devHint(d) : PLAT, store = AWG_STORE[pl] || AWG_STORE.windows;
-    const main = pl === "android" && !away ? '<button class="btn mt2" data-a="confFile">' + icon("dl") + esc(t("qr.file")) + '</button>'
+    const main = pl === "android" && !away ? '<button class="btn mt2" data-a="confFile">' + icon("dl") + esc(t("awg.file")) + '</button>'
       : MOBILE && !away ? '<button class="btn mt2" data-a="confChat">' + icon("send") + esc(t("qr.chat")) + '</button>' : qr + extra;
     const steps = (pl === "android" ? ["awg.a1", "awg.a2", "awg.a3"] : pl === "ios" ? ["awg.i1", "awg.i2", "awg.i3"] : ["awg.p1", "awg.p2", "awg.p3"])
       .map((k, i) => '<div><span>' + (i + 1) + '</span>' + esc(t(k, {f: fname})) + '</div>').join("");
-    sheet('<h2>' + esc(devName(d)) + '</h2>' + seg + '<div class="box sm awgbox">🛡 ' + esc(t("awg.why")) + '</div>' + main +
+    sheet('<h2>' + esc(devName(d)) + '</h2><div class="mut sm" style="margin:-4px 0 12px">' + esc(t("awg.head", {f: fname})) + '</div>' + seg +
+      '<div class="box sm awgbox">🛡 ' + esc(t("awg.why")) + '</div>' + main +
       '<div class="wd-steps">' + steps + '</div>' +
       '<div class="grid mt"><button class="btn s o" data-a="link" data-x="' + store + '">' + icon("ext") + esc(t("awg.get")) + '</button>' +
-      (MOBILE && !away ? (pl === "android" ? '<button class="btn s o" data-a="confChat">' + icon("send") + esc(t("qr.chat")) + '</button>' : '<button class="btn s o" data-a="confFile">' + icon("dl") + esc(t("qr.file")) + '</button>')
+      (MOBILE && !away ? (pl === "android" ? '<button class="btn s o" data-a="confChat">' + icon("send") + esc(t("qr.chat")) + '</button>' : '<button class="btn s o" data-a="confFile">' + icon("dl") + esc(t("awg.file_s")) + '</button>')
         : '<button class="btn s o" data-a="confChat">' + icon("send") + esc(t("qr.chat")) + '</button>') + '</div>' +
       (pl === "ios" ? '<button class="linkbtn mt" data-a="link" data-x="' + AWG_STORE.ru_ios + '">' + esc(t("awg.ru_ios")) + icon("chev") + '</button>' : '') +
       (MOBILE && !away ? '<details class="qrmore mt2"><summary>' + icon("qr") + esc(t("qr.other")) + icon("down") + '</summary>' + qr + extra + '</details>' : '') +
@@ -4785,7 +4794,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 21.12 02:55 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 21.12 03:27 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
