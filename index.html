@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="19.12 18:19">
+<meta name="magga-build" content="20.12 21:53">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1858,6 +1858,7 @@ const L = {
 "qr.loc_down": ["Сервер сейчас не отвечает", "Сервер қазір жауап бермейді", "The server isn't responding right now"],
 "loc.kz": ["Алматы", "Алматы", "Almaty"],
 "loc.au": ["Сидней", "Сидней", "Sydney"],
+"loc.nl": ["Нидерланды", "Нидерланды", "Netherlands"],
 "loc.ca": ["Канада", "Канада", "Canada"],
 "loc.sg": ["Сингапур", "Сингапур", "Singapore"],
 
@@ -4050,9 +4051,9 @@ function qrSvg(text){
   return '<svg viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges"><path d="' + d + '" fill="#120a1d"/></svg>';
 }
 // ── Серверы: Алматы и другие страны. Ключ один, у каждой страны свой файл (в WireGuard — отдельный туннель) ──
-const LOC_FLAG = {kz: "🇰🇿", au: "🇦🇺", ca: "🇨🇦", sg: "🇸🇬"};
-const LOC_FILE = {kz: "Almaty", au: "Sydney", ca: "Canada", sg: "Singapore"};
-const LOC_DEMO = {kz: "195.210.47.36", au: "139.99.171.20"};
+const LOC_FLAG = {kz: "🇰🇿", au: "🇦🇺", nl: "🇳🇱", ca: "🇨🇦", sg: "🇸🇬"};
+const LOC_FILE = {kz: "Almaty", au: "Sydney", nl: "Netherlands", ca: "Canada", sg: "Singapore"};
+const LOC_DEMO = {kz: "195.210.47.36", au: "139.99.171.20", nl: "81.85.76.176"};
 const locsAll = () => (S.locs && S.locs.length ? S.locs : [{id: "kz", ok: true}]);
 const locName = id => L["loc." + id] ? t("loc." + id) : String(id).toUpperCase();
 const locLabel = id => (LOC_FLAG[id] || "🌍") + " " + locName(id);
@@ -4783,7 +4784,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 19.12 18:19 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 20.12 21:53 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
