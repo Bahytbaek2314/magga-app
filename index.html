@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="magga-build" content="21.12 05:13">
+<meta name="magga-build" content="22.12 22:30">
 <meta name="description" content="MAGGA VPN — личный кабинет: подписка, устройства, баланс, документы.">
 <title>MAGGA VPN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1725,7 +1725,7 @@ const L = {
 "home.ends_soon": ["Скоро закончится", "Жақында аяқталады", "Ending soon"],
 "home.until": ["до {d}", "{d} дейін", "until {d}"],
 "home.warn_text": ["Продлите сейчас — ключи останутся прежними", "Қазір ұзартыңыз — кілттер сол күйі қалады", "Renew now — your keys stay the same"],
-"home.trial_t": ["Пробная неделя", "Сынақ аптасы", "Trial week"],
+"home.trial_t": ["Пробный период", "Сынақ мерзімі", "Trial period"],
 "home.trial_s": ["Попробуйте MAGGA VPN почти бесплатно", "MAGGA VPN-ді тегін дерлік байқап көріңіз", "Try MAGGA VPN almost for free"],
 "home.traffic": ["трафик", "трафик", "traffic"],
 "home.trial_go": ["Активировать за {p} ₽", "{p} ₽-ге іске қосу", "Activate for {p} ₽"],
@@ -1848,7 +1848,7 @@ const L = {
 "dev.until": ["до {d}", "{d} дейін", "until {d}"],
 "dev.none": ["Пока нет устройств", "Әзірге құрылғы жоқ", "No devices yet"],
 "dev.none_s": ["Оформите подписку — и подключите телефон, компьютер или планшет", "Жазылым рәсімдеңіз — телефон, компьютер не планшет қосыңыз", "Get a subscription to connect your phone, computer or tablet"],
-"dev.try": ["Пробная неделя за {p} ₽", "{p} ₽-ге сынақ аптасы", "Trial week for {p} ₽"],
+"dev.try": ["Попробовать за {p} ₽", "{p} ₽-ге байқап көру", "Try for {p} ₽"],
 "dev.gift": ["Подарить подписку", "Жазылым сыйлау", "Gift a subscription"],
 "dev.gift_s": ["Другу или близким — по ссылке", "Досыңызға не жақындарыңызға — сілтеме арқылы", "To a friend or family — via a link"],
 "dev.today": ["Сегодня", "Бүгін", "Today"],
@@ -1947,8 +1947,8 @@ const L = {
 "ok.buy_s": ["Ключи уже в «Устройствах» и в чате с ботом. Подключитесь за минуту.", "Кілттер «Құрылғыларда» және ботта. Бір минутта қосылыңыз.", "Your keys are in Devices and in the bot chat. Connect in a minute."],
 "ok.renew_t": ["Подписка продлена", "Жазылым ұзартылды", "Subscription renewed"],
 "ok.renew_s": ["Теперь до {d}. Ключи прежние — ничего менять не нужно.", "Енді {d} дейін. Кілттер сол күйі — ештеңе өзгертпеңіз.", "Now valid until {d}. Keys stay the same — nothing to change."],
-"ok.trial_t": ["Пробная неделя началась!", "Сынақ аптасы басталды!", "Your trial week has started!"],
-"ok.trial_s": ["{d} дней безлимитного VPN. Подключите устройство.", "{d} күн шексіз VPN. Құрылғыны қосыңыз.", "{d} days of unlimited VPN. Connect your device."],
+"ok.trial_t": ["Пробный период начался!", "Сынақ мерзімі басталды!", "Your trial has started!"],
+"ok.trial_s": ["{d} безлимитного VPN. Подключите устройство.", "{d} шексіз VPN. Құрылғыны қосыңыз.", "{d} of unlimited VPN. Connect your device."],
 "ok.gift_t": ["Подарок готов!", "Сыйлық дайын!", "Your gift is ready!"],
 "ok.gift_s": ["MAGGA VPN на {p}. Отправьте ссылку тому, кого хотите порадовать.", "{p} MAGGA VPN. Сілтемені қуантқыңыз келген адамға жіберіңіз.", "MAGGA VPN for {p}. Send the link to someone you'd like to make happy."],
 "ok.gift_n": ["Ссылка всегда есть в «Баланс» → «Мои подарки».", "Сілтеме әрдайым «Баланс» → «Менің сыйлықтарым» бөлімінде.", "The link is always in Balance → My gifts."],
@@ -2005,7 +2005,7 @@ const L = {
 "op.topup": ["Пополнение баланса", "Балансты толықтыру", "Balance top-up"],
 "op.buy": ["Подписка · {p}", "Жазылым · {p}", "Subscription · {p}"],
 "op.renew": ["Продление · {p}", "Ұзарту · {p}", "Renewal · {p}"],
-"op.trial": ["Пробная неделя", "Сынақ аптасы", "Trial week"],
+"op.trial": ["Пробный период", "Сынақ мерзімі", "Trial"],
 "op.device": ["Дополнительное устройство", "Қосымша құрылғы", "Extra device"],
 "op.gift_buy": ["Подарок · {p}", "Сыйлық · {p}", "Gift · {p}"],
 "op.gift_get": ["Получен подарок · {p}", "Сыйлық алынды · {p}", "Gift received · {p}"],
@@ -2116,7 +2116,7 @@ const L = {
 "ref.h2": ["Друг заходит в бота и оформляет подписку", "Досыңыз ботқа кіріп, жазылым рәсімдейді", "Your friend opens the bot and subscribes"],
 "ref.h3": ["Вам — {p}% с каждой его оплаты, сразу и навсегда", "Сізге — оның әр төлемінен {p}%, бірден және мәңгі", "You get {p}% of each payment, instantly and forever"],
 "ref.h4": ["Выводите от {m} ₽ или оплачивайте ими свою подписку", "{m} ₽-ден шығарыңыз немесе өз жазылымыңызды төлеңіз", "Withdraw from {m} ₽ or pay for your own subscription"],
-"ref.share_text": ["Быстрый VPN, который просто работает 🐻 Неделя за 10 ₽", "Жай ғана жұмыс істейтін жылдам VPN 🐻 Бір апта 10 ₽", "A fast VPN that just works 🐻 One week for 10 ₽"],
+"ref.share_text": ["Быстрый VPN, который просто работает 🐻 {d} за {p} ₽", "Жай ғана жұмыс істейтін жылдам VPN 🐻 {d} — {p} ₽", "A fast VPN that just works 🐻 {d} for {p} ₽"],
 "ps.pending": ["на рассмотрении", "қаралуда", "pending"],
 "ps.paid": ["выплачено", "төленді", "paid"],
 "ps.rejected": ["отклонено", "қабылданбады", "declined"],
@@ -2175,7 +2175,7 @@ const L = {
 "sup.waits": ["ждёт", "күтуде", "waiting"],
 "sup.no_threads": ["Пока никто не писал", "Әзірге ешкім жазбады", "Nobody has written yet"],
 "faq.connect": ["Как подключиться?", "Қалай қосылуға болады?", "How do I connect?"],
-"faq.connect_a": ["1. Оформите подписку или пробную неделю.\n2. Откройте «Помощь» → «Подключение» — там пошагово для вашей системы.\n3. На Android вставьте ключ в приложение MAGGA VPN. На iPhone и Mac — добавьте файл настроек в WireGuard.", "1. Жазылым немесе сынақ аптасын рәсімдеңіз.\n2. «Көмек» → «Қосылу» ашыңыз — онда жүйеңізге қадамдап жазылған.\n3. Android-та кілтті MAGGA VPN қолданбасына қойыңыз. iPhone мен Mac-та — баптау файлын WireGuard-қа қосыңыз.", "1. Get a subscription or the trial week.\n2. Open Help → Setup for step-by-step instructions for your system.\n3. On Android paste the key into the MAGGA VPN app. On iPhone and Mac, add the settings file to WireGuard."],
+"faq.connect_a": ["1. Оформите подписку или пробный период.\n2. Откройте «Помощь» → «Подключение» — там пошагово для вашей системы.\n3. На Android вставьте ключ в приложение MAGGA VPN. На iPhone и Mac — добавьте файл настроек в WireGuard.", "1. Жазылым немесе сынақ мерзімін рәсімдеңіз.\n2. «Көмек» → «Қосылу» ашыңыз — онда жүйеңізге қадамдап жазылған.\n3. Android-та кілтті MAGGA VPN қолданбасына қойыңыз. iPhone мен Mac-та — баптау файлын WireGuard-қа қосыңыз.", "1. Get a subscription or the trial.\n2. Open Help → Setup for step-by-step instructions for your system.\n3. On Android paste the key into the MAGGA VPN app. On iPhone and Mac, add the settings file to WireGuard."],
 "faq.nowork": ["VPN включён, но интернет не работает", "VPN қосулы, бірақ интернет жоқ", "VPN is on but there's no internet"],
 "faq.nowork_a": ["Откройте «Помощь» → «Не подключается?» — кабинет за минуту проверит, видит ли сервер ваше устройство, и подскажет, что делать. Чаще всего помогает сменить интернет (Wi-Fi ↔ мобильный) или страну сервера. Убедитесь, что подписка активна, и выключите другие VPN. Не помогло — напишите в чат поддержки.", "«Көмек» → «Қосылмай тұр ма?» ашыңыз — кабинет сервер құрылғыңызды көретінін бір минутта тексеріп, не істеу керегін айтады. Көбіне интернетті (Wi-Fi ↔ мобильді) немесе сервер елін ауыстыру көмектеседі. Жазылымның белсенді екеніне көз жеткізіп, басқа VPN-дерді өшіріңіз. Көмектеспесе — қолдау чатына жазыңыз.", "Open Help → “Won't connect?” — the cabinet checks in a minute whether the server sees your device and tells you what to do. Switching networks (Wi-Fi ↔ mobile) or the server country helps most often. Make sure your subscription is active and turn off other VPNs. Still stuck? Message support."],
 "faq.devices": ["Сколько устройств можно подключить?", "Қанша құрылғы қосуға болады?", "How many devices can I connect?"],
@@ -2857,6 +2857,11 @@ function left(iso){
   const ms = new Date(iso) - Date.now();
   return { ms, days: Math.ceil(ms / 86400000), hours: Math.ceil(ms / 3600000) };
 }
+// Пора предупреждать о конце: за 3 дня, а у коротких подписок (пробная на 3 дня) — за сутки, а не с первой секунды
+function endsSoon(d){
+  const total = (new Date(d.until_iso) - new Date(d.start_iso || d.until_iso)) / 86400000;
+  return left(d.until_iso).days <= (total > 0 && total < 4 ? 1 : 3);
+}
 function countdown(ts){
   let s = Math.max(0, Math.round(ts - Date.now() / 1000));
   const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); const m = Math.max(1, Math.ceil((s % 3600) / 60));
@@ -3072,7 +3077,7 @@ let S = {
   ref_pct: 25, ref_days: 5, ref_days_got: 0, ref_bank: 0, is_partner: false, pship: {status: ""}, partner_admin: false, partner_apps: 0,
   free_used: false, history: [], ops: [], keys: [], devices: [], gifts: [], wheel: {can: false, next: 0, sub: false, prizes: [0, 1, 2, 3, 7], last: null, won: 0},
   achievements: [], days_total: 0, joined: 0, ref_link: "", bot: CFG.bot, prices: {30: 299, 90: 799, 180: 1599, 360: 2999}, extra_device: 90, max_devices: 10, devices_in_price: 2,
-  topups: [100, 300, 500, 1000], topup_min: 10, topup_max: 20000, trial: {days: 7, price: 10, devices: 1}, card: false, downloads: {android: null, windows: null},
+  topups: [100, 300, 500, 1000], topup_min: 10, topup_max: 20000, trial: {days: 3, price: 10, devices: 1}, card: false, downloads: {android: null, windows: null},
   support: {online: false, wait: "", unread: 0, waiting: 0, last: null, left: 3, limit: 3, email: SELLER.email}, payouts_waiting: 0,
 };
 let TRAFFIC = {}, PARTNER = null, LOADED = false;
@@ -3098,7 +3103,7 @@ function demoState(){
       {id: 33, ts: ts(-1.2), kind: "topup", rub: 500, method: "card"},
       {id: 30, ts: ts(-9), kind: "gift_buy", rub: -299, days: 30, devs: 1},
       {id: 22, ts: ts(-41), kind: "buy", rub: -479, days: 30, devs: 3, promo: "SALE20", pct: 20, full: 599},
-      {id: 12, ts: ts(-70), kind: "trial", rub: -10, days: 7, devs: 1},
+      {id: 12, ts: ts(-70), kind: "trial", rub: -10, days: 3, devs: 1},
     ],
     gifts: [{code: "GDEMO12345", days: 30, devs: 1, ts: ts(-9), rub: 299, used: false, used_name: "", link: "https://t.me/" + CFG.bot + "?start=gift_GDEMO12345", note: ""}],
     wheel: {can: true, next: 0, sub: true, prizes: [0, 1, 2, 3, 7], last: 2, won: 2}, fortune: foDemoInfo(),
@@ -3252,7 +3257,7 @@ function renderTop(){
   $("meLetter").textContent = (name.trim()[0] || "M").toUpperCase();
   const s = subUntil();
   $("topSub").textContent = !LOADED ? "" : s ? t("top.until", {d: fmtDate(s.until_iso, {day: "numeric", month: "short"})}) : t("top.nosub");
-  $("topSub").className = "xs " + (s ? (left(s.until_iso).days <= 3 ? "bad" : "ok") : "mut");
+  $("topSub").className = "xs " + (s ? (endsSoon(s) ? "bad" : "ok") : "mut");
   const n = S.admin ? (Number(S.payouts_waiting) || 0) : 0;
   $("meBdg").hidden = !n; $("meBdg").textContent = n;
   $("frDot").classList.toggle("on", Number(S.ref_bank) > 0 || (S.partner_admin && Number(S.partner_apps) > 0));
@@ -3267,9 +3272,9 @@ function ring(pct, warn){
          '" stroke-dashoffset="' + c.toFixed(1) + '" data-off="' + off.toFixed(1) + '"/></svg>';
 }
 function heroHtml(){
-  const s = subUntil(), T = S.trial || {days: 7, price: 10};
+  const s = subUntil(), T = S.trial || {days: 3, price: 10};
   if (s) {
-    const L2 = left(s.until_iso), total = Math.max(1, (new Date(s.until_iso) - new Date(s.start_iso)) / 86400000), warn = L2.days <= 3;
+    const L2 = left(s.until_iso), total = Math.max(1, (new Date(s.until_iso) - new Date(s.start_iso)) / 86400000), warn = endsSoon(s);
     const big = L2.days > 1 ? L2.days : Math.max(1, L2.hours), unit = L2.days > 1 ? t("u.days", {n: big}) : t("u.hours", {n: big});
     const nd = realDevs().length, fr = active().length - nd;
     return '<div class="card hero c' + (warn ? " warnh" : "") + '">' +
@@ -3883,7 +3888,7 @@ function devHint(d){
 }
 function renderDevices(){
   const A = active(), s = subUntil();
-  let h = hrow(t("dev.title"), s ? '<span class="chip ' + (left(s.until_iso).days <= 3 ? "bad" : "ok") + '">' + esc(t("dev.until", {d: fmtDate(s.until_iso, {day: "numeric", month: "short"})})) + '</span>' : "");
+  let h = hrow(t("dev.title"), s ? '<span class="chip ' + (endsSoon(s) ? "bad" : "ok") + '">' + esc(t("dev.until", {d: fmtDate(s.until_iso, {day: "numeric", month: "short"})})) + '</span>' : "");
   if (!LOADED) { $("devBody").innerHTML = h + '<div class="orb skel" style="border-radius:50%"></div><div class="dev skel" style="height:140px"></div>'; return; }
   if (!A.length) {
     h += '<div class="card c"><div class="empty"><div class="ic">' + icon("devices") + '</div><b>' + esc(t("dev.none")) + '</b><div class="mut sm" style="margin-top:6px">' + esc(t("dev.none_s")) + '</div></div>' +
@@ -3960,7 +3965,7 @@ function devCard(d){
        '<span class="sm ' + (on ? "ok" : "mut") + '">' + esc(st.text + where) + (d.pushed ? "" : ' · ' + esc(t("dev.pending"))) + '</span></div>' +
        '<button class="ib" data-a="devMenu" data-x="' + d.sid + '" data-tl="a.more">' + icon("dots") + '</button></div>' +
        '<button class="kc-key" data-a="copyKey" data-x="' + esc(d.key) + '"><span class="kk">' + icon("key") + '</span><span class="tt"><span class="mut xs">' + esc(t("kc.key")) + ' · ' + esc(t("dev.until", {d: fmtDate(d.until_iso, {day: "numeric", month: "short"})})) +
-       (lf.days <= 3 ? ' · <span class="bad">' + esc(t("kc.soon", {n: Math.max(0, lf.days)})) + '</span>' : '') + '</span><b class="mono">' + esc(d.key) + '</b></span>' + icon("copy") + '</button>';
+       (endsSoon(d) ? ' · <span class="bad">' + esc(t("kc.soon", {n: Math.max(0, lf.days)})) + '</span>' : '') + '</span><b class="mono">' + esc(d.key) + '</b></span>' + icon("copy") + '</button>';
   if (x) {
     const vals = (x.days || []).slice(-14).map(r => (r[1] || 0) + (r[2] || 0)), mx = Math.max(1, ...vals);
     h += '<div class="tr"><span>' + icon("dn") + ' <b>' + bytes(x.today[0]) + '</b> ' + esc(t("dev.today_s")) + '</span><span>' + icon("up") + ' <b>' + bytes(x.today[1]) + '</b></span><span>' + esc(t("dev.month_s")) + ' <b>' + bytes(x.month[0] + x.month[1]) + '</b></span></div>';
@@ -4886,7 +4891,7 @@ function renderProfile(){
        '<button class="li" data-go="help/docs"><span class="ti sm gray">' + icon("doc") + '</span><span class="tt"><b>' + esc(t("docs.title")) + '</b></span>' + icon("chev", "ch") + '</button>' +
        '<button class="li" data-a="supOpen"><span class="ti sm gray">' + icon("chat") + '</span><span class="tt"><b>' + esc(t("sup.chat")) + '</b></span>' + icon("chev", "ch") + '</button></div>';
   h += '<h2>' + esc(t("prof.danger")) + '</h2><button class="btn d" data-a="delAsk">' + icon("trash") + esc(t("del.btn")) + '</button>';
-  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 21.12 05:13 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
+  h += '<div class="mut xs c" style="margin:22px 0 6px">' + esc(t("prof.version")) + ' 22.12 22:30 · ' + esc(PLAT) + (tg && tg.version ? " · Telegram " + esc(tg.version) : "") + '</div>';
   $("profBody").innerHTML = h;
 }
 
@@ -5260,7 +5265,7 @@ const ACT = {
   trial: btn => run(btn, async () => {
     if (!LIVE) { S.free_used = true; S.balance -= S.trial.price; S.devices = [{sid: "t1", key: "keyDemoTrial1", name: "", free: false, until_iso: new Date(Date.now() + S.trial.days * 864e5).toISOString(), start_iso: new Date().toISOString(), device: 1, devices: 1, pushed: true, days: S.trial.days}]; }
     else await api("/api/trial", {});
-    await refresh(true); success(t("ok.trial_t"), t("ok.trial_s", {d: S.trial.days}), ["home", "connect"], t("a.connect_dev"));
+    await refresh(true); success(t("ok.trial_t"), t("ok.trial_s", {d: days(S.trial.days)}), ["home", "connect"], t("a.connect_dev"));
   }),
   topupFor: el => { const need = +el.dataset.x; if (need) $("amount").value = Math.max(need - (Number(S.balance) || 0), S.topup_min); payBack = need ? [curTab, curView[curTab]] : null; show("wallet", "pay"); },
   preset: el => { $("amount").value = el.dataset.x; H.sel(); renderPay(); },
@@ -5320,7 +5325,7 @@ const ACT = {
     const r = LIVE ? await api("/api/withdraw", body) : {amount: S.partner};
     closeSheet(); await refresh(true); loadPartner(); H.ok(); confetti(); toast(t("t.wd_sent", {s: money(r.amount)}));
   }),
-  refShare: () => share(refLink(), t("ref.share_text")),
+  refShare: () => share(refLink(), t("ref.share_text", {d: days(S.trial.days), p: S.trial.price})),
   refClaim: btn => run(btn, async () => {
     if (!LIVE) return toast(t("t.demo"));
     const r = await api("/api/ref/claim", {});
